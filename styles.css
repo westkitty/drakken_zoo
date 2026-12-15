@@ -83,3 +83,13 @@ input[type=range],input[type=checkbox]{accent-color:#5aa9d6}
  .witness-actions button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Museum-style locomotion controls; keep mouse capture and touch independent. */
+#flightStatus{color:#c6a866;white-space:nowrap}
+#lookStatus{color:#c8ceda;font-size:.68rem;white-space:nowrap}
+.touch .pad{grid-template-columns:repeat(2,minmax(44px,3.3rem));}
+.touch .pad button{min-height:44px;padding:.35rem;font-size:1rem}
+.touch .pad [data-action="run"]{grid-column:1/-1}
+.touch .pad [data-action="jump"],.touch .pad [data-action="descend"]{font-size:.8rem}
+.touch .pad button:active{background:#536477;border-color:#5aa9d6}
+@media(max-width:650px){#lookStatus{display:none}.bottom div:first-child{flex-wrap:wrap}.touch{bottom:10.3rem}.touch .pad{gap:.2rem}.touch .pad button{min-height:44px}}

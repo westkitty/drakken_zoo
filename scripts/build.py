@@ -7,7 +7,7 @@ if target.exists():
         raise RuntimeError("Unsafe output path")
     shutil.rmtree(target)
 target.mkdir()
-for name in ("index.html","styles.css","app.js","simulation.js","world.js",".nojekyll"):
+for name in ("index.html","styles.css","app.js","simulation.js","locomotion.js","world.js",".nojekyll"):
     shutil.copyfile(root / name, target / name)
 vendor = target / "vendor"
 vendor.mkdir(exist_ok=True)

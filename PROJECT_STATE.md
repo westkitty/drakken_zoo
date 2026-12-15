@@ -26,3 +26,7 @@ Read the [feature ledger](FEATURE_MATRIX.md) and [evidence](EVIDENCE.md) before 
 ## Monumental reserve uplift
 
 The existing survey circuit now has a 52 m arrival threshold, detailed industrial architecture, individually differentiated research apparatus and a living maintenance carriage. A diegetic access record and civic witness mode expose actual service loss and sequential restoration in the model city, with journal evidence and a low-stimulation alternative. See EVIDENCE.md for the bounded tests and remaining deployment, route and device checks. All full creature habitats remain blocked on source qualification.
+
+## Control overhaul
+
+Museum of Me input conventions are implemented in the reserve. Shift sprint now reaches 48 m/s; Space supports one air jump; an arrival flight pad launches into bounded survey airspace. Local model and browser checks pass. Headless pointer capture unavailable; drag fallback verified. See EVIDENCE.md.

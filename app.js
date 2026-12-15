@@ -1,17 +1,21 @@
 import {SITES,NAMES,COORDS,solve,routeTo,initialNetwork,defaultSave,readSave,saveState,canWalk,siteNear,tourWaypoints,floorHeight} from './simulation.js';
+import {MOVEMENT,FLIGHT_PAD,BINDINGS,EDGE_ACTIONS,keyCode,InputState,createPlayer,padDistance,onPad,settlePlayer,launchPlayer,stepPlayer} from './locomotion.js';
 const $=id=>document.getElementById(id);
 const qaMode=new URLSearchParams(location.search).get('qa')==='1';
 let storage;try{storage=localStorage}catch{storage={getItem:()=>null,setItem:()=>{throw Error('storage unavailable')}}}
 let state=readSave(storage),result=solve(state.network),visible=[...result.powered],before=null,transition=null,world=null,renderFailure=false,entered=false,zoom=false;
 let witnessData=null;
-let player={x:0,z:271,yaw:0,pitch:.09},keys=new Set(),tour=[],tourTarget=null,last=0,stepCarry=0,noticeUntil=0,selectedSite=null,uiClock=0,lastLocation='',audio=null,hum=null,gain=null;
+let player=createPlayer(),input=new InputState(),tour=[],tourTarget=null,last=0,stepCarry=0,noticeUntil=0,selectedSite=null,uiClock=0,lastLocation='',audio=null,hum=null,gain=null;
 const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
 const calm=()=>state.prefs.calm||motionMedia.matches;
 function notify(text){$('notice').textContent=text;noticeUntil=performance.now()+4500;}
 function persist(){if(!saveState(storage,state))notify('Browser storage is unavailable. Export your journal to keep records.')}
-const openPanel=id=>{keys.clear();if(!$(id).open)$(id).showModal();};
+function releaseLook(){if(document.pointerLockElement===$('world'))document.exitPointerLock?.();}
+function focusWorld(){if(entered&&!activePanel())$('world').focus({preventScroll:true});}
+const openPanel=id=>{input.clear();releaseLook();if(!$(id).open)$(id).showModal();};
 const activePanel=()=>document.querySelector('dialog[open]');
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>{input.clear();focusWorld();});
 function visit(s){if(!state.visits.includes(s.id)){state.visits.push(s.id);persist();notify('Precinct surveyed · '+s.name);}}
 function log(title,note){state.journal.push({title,note,date:new Date().toISOString()});state.journal=state.journal.slice(-100);persist();notify('Observation recorded.');}
 function applyPrefs(){const p=state.prefs;$('lighting').value=p.lighting;$('quality').value=p.quality;$('sensitivity').value=p.sensitivity;$('calm').checked=p.calm;$('touchEnabled').checked=p.touch;$('sound').checked=p.sound;$('touch').classList.toggle('active',p.touch);world?.quality(p.quality);world?.lighting(p.lighting,calm());if(!p.sound&&gain)gain.gain.setTargetAtTime(0,audio.currentTime,.12);}
@@ -25,24 +29,31 @@ $('touchEnabled').onchange=e=>updatePref('touch',e.target.checked);
 $('sound').onchange=e=>{updatePref('sound',e.target.checked);if(e.target.checked)enableAudio();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notify('Fullscreen is not available here.')}};
 motionMedia.addEventListener?.('change',()=>applyPrefs());
-function enter(){entered=true;$('intro').hidden=true;$('world').focus();enableAudio();notify('Follow the avenue or select a precinct on the map.');}
+function enter(event){entered=true;$('intro').hidden=true;focusWorld();enableAudio();notify('WASD / arrows move. Shift runs. Space jumps. Flight pad ahead, on the right.');if(event?.isTrusted&&!matchMedia('(pointer:coarse)').matches)requestLook();}
+
 $('enter').onclick=enter;
 $('mapBtn').onclick=()=>{renderMap();openPanel('mapPanel')};
 $('settingsBtn').onclick=()=>{applyPrefs();openPanel('settingsPanel')};
 $('journalBtn').onclick=()=>{renderJournal();openPanel('journalPanel')};
 $('fallbackMap').onclick=$('mapBtn').onclick;$('fallbackLab').onclick=()=>openLab();
-$('recoverBtn').onclick=()=>{$('witness').hidden=true;player={x:0,z:271,yaw:0,pitch:.09};tour=[];tourTarget=null;notify('Returned to arrival.');};
-$('zoomBtn').onclick=()=>{zoom=!zoom;$('zoomBtn').setAttribute('aria-pressed',String(zoom));$('zoomBtn').textContent=zoom?'Close binoculars':'Binoculars';};
+$('recoverBtn').onclick=()=>{$('witness').hidden=true;player=createPlayer();input.clear();tour=[];tourTarget=null;focusWorld();notify('Returned to arrival.');};
+$('zoomBtn').onclick=()=>{zoom=!zoom;$('zoomBtn').setAttribute('aria-pressed',String(zoom));$('zoomBtn').textContent=zoom?'Close binoculars':'Binoculars';focusWorld();};
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('photoBtn').onclick=()=>{if(!world){notify('Photography requires the 3D renderer.');return;}try{const a=document.createElement('a');a.href=world.capture();a.download='draxis-observation-'+Date.now()+'.png';a.click();log('Photograph captured',siteNear(player.x,player.z)?.name||'Public avenue');}catch{notify('Photography could not be completed.')}};
 function renderJournal(){const box=$('journalList');box.replaceChildren();if(!state.journal.length){box.textContent='No observations recorded. Survey a precinct or record an electrical experiment.';return;}for(const item of [...state.journal].reverse()){const a=document.createElement('article'),h=document.createElement('b'),p=document.createElement('p'),t=document.createElement('small');h.textContent=item.title;p.textContent=item.note;t.textContent=item.date;a.append(h,p,t);box.append(a);}}
 $('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network},null,2),'draxis-field-journal.json','application/json');
 function renderMap(){const px=x=>210+x*1.1,pz=z=>330+z*1.08;let svg='<svg viewBox="0 0 420 640" role="img" aria-label="Map of twelve paired observation precincts, arrival at bottom"><rect width="420" height="640" fill="#0e1d1e"/><path d="M210 45 V623" stroke="#879c90" stroke-width="26" fill="none"/><path d="M210 45 V623" stroke="#d0b67b" stroke-width="1.3" stroke-dasharray="9 8"/>';
  for(const s of SITES){const x=px(s.side*112),y=pz(s.z),color='#'+s.color.toString(16).padStart(6,'0');svg+='<path d="M210 '+y+' H'+x+'" stroke="#83938a" stroke-width="10"/><rect x="'+(x-61)+'" y="'+(y-32)+'" width="122" height="64" fill="'+color+'" fill-opacity=".25" stroke="'+color+'"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="#e5e6da" font-size="12">'+s.id+' / '+s.name.split(' ')[0]+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#b9c9c3" font-size="10">'+(state.visits.includes(s.id)?'SURVEYED':s.id==='038'?'ACTIVE LAB':'SURVEY ONLY')+'</text>';}
+ svg+='<circle cx="'+px(FLIGHT_PAD.x)+'" cy="'+pz(FLIGHT_PAD.z)+'" r="5" fill="#5aa9d6" stroke="#f1f3f8"/><text x="'+(px(FLIGHT_PAD.x)+11)+'" y="'+(pz(FLIGHT_PAD.z)-3)+'" fill="#c8ceda" font-size="11">FLIGHT PAD</text>';
  svg+='<circle cx="'+px(player.x)+'" cy="'+pz(player.z)+'" r="6" fill="#f6d992" stroke="#fff" stroke-width="2"/><text x="210" y="632" fill="#cbb783" text-anchor="middle" font-size="12">ARRIVAL</text></svg>';$('mapGraphic').innerHTML=svg;
  const list=$('mapSites');list.replaceChildren();for(const s of SITES){const b=document.createElement('button'),sm=document.createElement('small');b.textContent=s.id+' · '+s.name;sm.textContent=s.title+(state.visits.includes(s.id)?' / surveyed':'');b.append(sm);b.onclick=()=>startTour(s);list.append(b);}
 }
-function startTour(s){if($('mapPanel').open)$('mapPanel').close();if(!world){selectedSite=s;if(s.id==='038')openLab();else openSurvey(s);return;}tour=tourWaypoints(player.x,player.z,s);tourTarget=s;notify('Guided walk to '+s.name+'. Press a movement key to take control.');$('world').focus();}
+function startTour(s){if($('mapPanel').open)$('mapPanel').close();if(!world){selectedSite=s;if(s.id==='038')openLab();else openSurvey(s);return;}// A map-guided walk explicitly returns flight/jump to a valid ground route.
+ if(player.flight||!player.grounded){
+   const safe=world.canOccupy(player.x,floorHeight(player.x,player.z),player.z)?{x:player.x,z:player.z}:player.lastSafe;
+   settlePlayer(player,safe.x,safe.z);
+ }
+ input.clear();tour=tourWaypoints(player.x,player.z,s);tourTarget=s;notify('Guided walk to '+s.name+'. Press a movement key to take control.');$('world').focus();}
 $('cancelTour').onclick=()=>{tour=[];tourTarget=null;$('mapPanel').close();notify('Guided walk cancelled.');};
 const SURVEY_NOTES={
  '001':['Exposed strata and heavy sample rigs','A continent is not merely the surface on which something lives. It can be the material a terraforming function acts upon.'],
@@ -61,7 +72,10 @@ const SURVEY_NOTES={
  $('archiveBtn').onclick=()=>{$('mapPanel').close();$('archiveProgress').textContent=state.visits.length+' of 12 architectural precincts surveyed. '+(state.visits.includes('038')?'Civic test bed visited.':'Civic test bed not yet visited.');openPanel('archivePanel');};
  $('archiveCity').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='038'));};
 $('surveyRecord').onclick=()=>{if(selectedSite)log(selectedSite.name,'Architectural survey of '+selectedSite.title+'; specimen not present.');$('surveyPanel').close();};
-function interact(){const s=siteNear(player.x,player.z);if(s){visit(s);if(s.id==='038')openLab();else openSurvey(s);}else{$('mapBtn').click();}}
+function interact(){
+ if(player.flight){player.landing=true;input.clear();notify('Descending to the public route. Move to cancel landing.');focusWorld();return;}
+ if(world&&player.grounded&&padDistance(player)<4.5){if(launchPlayer(player)){tour=[];tourTarget=null;notify('Flight enabled. Look up + forward, or hold Space to climb. Ctrl / C descends.');focusWorld();}return;}
+ const s=siteNear(player.x,player.z);if(s){visit(s);if(s.id==='038')openLab();else openSurvey(s);}else{$('mapBtn').click();}}
 $('interact').onclick=interact;
 for(let i=0;i<NAMES.length;i++){const o=document.createElement('option');o.value=i;o.textContent=NAMES[i];$('district').append(o);}
 function openLab(){renderLab();openPanel('labPanel');}
@@ -86,7 +100,7 @@ function beginTransfer(witness=false){
  if(transition)return;
  before={network:structuredClone(state.network),result};
  state.network.mode=1-state.network.mode;result=solve(state.network);persist();$('comparison').hidden=true;
- if(witness){$('witnessRecord').textContent='Record this transfer';witnessData={before:before.result,after:result,mode:state.network.mode,capacity:state.network.capacity,finished:false};$('labPanel').close();$('witness').hidden=false;$('witnessRecord').disabled=true;keys.clear();tour=[];tourTarget=null;player.yaw=Math.PI/2;player.pitch=-.16;}
+ if(witness){$('witnessRecord').textContent='Record this transfer';witnessData={before:before.result,after:result,mode:state.network.mode,capacity:state.network.capacity,finished:false};$('labPanel').close();$('witness').hidden=false;$('witnessRecord').disabled=true;input.clear();tour=[];tourTarget=null;player.yaw=Math.PI/2;player.pitch=-.16;}
  if(calm()){visible=[...result.powered];world?.network(result,visible);renderLab();if(witnessData&&witness){witnessData.finished=true;updateWitness('complete');}notify('Network reconfigured.');return;}
  transition={time:0,index:0,order:result.order.filter(i=>result.powered[i]),delay:witness?1.15:.19,witness};
  visible=Array(12).fill(false);world?.network(result,visible);renderLab();$('labStatus').textContent='Feeder isolated. City is dark; restoring service in transmission order.';
@@ -120,22 +134,89 @@ function updateNetwork(dt){
  if(witness&&witnessData){if(finished)witnessData.finished=true;updateWitness(finished?'complete':'restoring');}
  if($('labPanel').open||finished){renderLab();if(transition)$('labStatus').textContent='Restoring service · '+visible.filter(Boolean).length+' districts illuminated.';}
 }
-function move(dx,dz){const nx=player.x+dx,nz=player.z+dz;if(canWalk(nx,player.z))player.x=nx;if(canWalk(player.x,nz))player.z=nz;}
-function simulate(dt){updateNetwork(dt);if(!entered||activePanel())return;if(tour.length){const w=tour[0],dx=w.x-player.x,dz=w.z-player.z,d=Math.hypot(dx,dz);if(d<.3){player.x=w.x;player.z=w.z;tour.shift();if(!tour.length&&tourTarget){player.yaw=-tourTarget.side*Math.PI/2;player.pitch=tourTarget.id==='038'?-.13:.1;visit(tourTarget);notify('Arrived · '+tourTarget.name);tourTarget=null;}}else{const step=Math.min(d,35*dt);player.yaw=Math.atan2(-dx,-dz);move(dx/d*step,dz/d*step);}return;}
- const turn=(keys.has('arrowleft')?1:0)-(keys.has('arrowright')?1:0);player.yaw+=turn*dt*1.65*state.prefs.sensitivity/3;player.pitch=Math.max(-1.25,Math.min(1.25,player.pitch+((keys.has('arrowup')?1:0)-(keys.has('arrowdown')?1:0))*dt*1.1));
- const f=(keys.has('w')?1:0)-(keys.has('s')?1:0),r=(keys.has('d')?1:0)-(keys.has('a')?1:0),speed=keys.has('shift')?24:10,mag=Math.max(1,Math.hypot(f,r));move((-Math.sin(player.yaw)*f+Math.cos(player.yaw)*r)*speed*dt/mag,(-Math.cos(player.yaw)*f-Math.sin(player.yaw)*r)*speed*dt/mag);
- const s=siteNear(player.x,player.z);if(s)visit(s);
+function moveTour(dx,dz){
+ const nx=player.x+dx,nz=player.z+dz;
+ if(canWalk(nx,player.z))player.x=nx;
+ if(canWalk(player.x,nz))player.z=nz;
+ settlePlayer(player);
 }
-function locationUI(now){if(now-uiClock<150)return;uiClock=now;const s=siteNear(player.x,player.z);const label=s?s.name:'Arrival and archive avenue';if(label!==lastLocation){const loc=$('location');loc.querySelector('b').textContent=label;loc.querySelector('span').textContent=s?s.title+' · '+(s.id==='038'?'Network analogue online':'Specimen unavailable'):'Public survey paths / twelve precincts';$('contextText').textContent=s?s.id+' · '+s.title:'Explore the reserve';$('interact').textContent=s?s.id==='038'?'Open electrical lab':'Inspect precinct':'Open map';lastLocation=label;}
- $('coord').textContent=Math.round(player.x)+' E / '+Math.round(-player.z)+' N · meters';$('visits').textContent=state.visits.length+' / 12 bays surveyed';if(noticeUntil&&now>noticeUntil){$('notice').textContent='';noticeUntil=0;}
+const stopTour=()=>{tour=[];tourTarget=null;};
+function simulate(dt){
+ updateNetwork(dt);if(!entered||activePanel())return;
+ if(tour.length){
+   const w=tour[0],dx=w.x-player.x,dz=w.z-player.z,d=Math.hypot(dx,dz);
+   if(d<.3){settlePlayer(player,w.x,w.z);tour.shift();if(!tour.length&&tourTarget){player.yaw=-tourTarget.side*Math.PI/2;player.pitch=tourTarget.id==='038'?-.13:.1;visit(tourTarget);notify('Arrived · '+tourTarget.name);tourTarget=null;}}
+   else{const step=Math.min(d,35*dt);player.yaw=Math.atan2(-dx,-dz);moveTour(dx/d*step,dz/d*step);}
+   return;
+ }
+ const down=a=>input.down(a);
+ const turn=Number(down('lookLeft'))-Number(down('lookRight')),tilt=Number(down('lookUp'))-Number(down('lookDown'));
+ player.yaw+=turn*dt*110*Math.PI/180;
+ player.pitch=Math.max(-1.5,Math.min(1.5,player.pitch+tilt*dt*110*Math.PI/180));
+ const ev=stepPlayer(player,{forward:down('forward'),back:down('back'),left:down('left'),right:down('right'),run:down('run'),ascend:down('jump'),descend:down('descend'),jumpPress:input.consume('jump')},dt,world?.canOccupy,{autoPad:!!world});
+ if(ev.launched)notify('Flight enabled. W follows your view. Space climbs; Ctrl / C descends.');
+ if(ev.landed)notify('Landed. Walking controls restored.');
+ if(ev.blockedLanding)notify('A structure blocks the descent. Move into clear air, then descend.');
+ const s=siteNear(player.x,player.z);if(s&&!player.flight&&player.grounded)visit(s);
+}
+function locationUI(now){
+ if(now-uiClock<100)return;uiClock=now;
+ const s=siteNear(player.x,player.z),near=padDistance(player)<4.5;
+ const label=player.flight?'Aerial survey':s?s.name:near?'Arrival flight pad':'Arrival and archive avenue';
+ if(label!==lastLocation){const loc=$('location');loc.querySelector('b').textContent=label;loc.querySelector('span').textContent=player.flight?'Space climb / Ctrl or C descend · W follows view':s?s.title+' · '+(s.id==='038'?'Network analogue online':'Specimen unavailable'):near?'Step onto the illuminated pad to launch.':'Public survey paths / twelve precincts';
+ $('contextText').textContent=player.flight?'Flight active':s?s.id+' · '+s.title:near?'Aerial survey / launch pad':'Explore the reserve';
+ $('interact').textContent=player.flight?'Land here':s?s.id==='038'?'Open electrical lab':'Inspect precinct':near?'Activate flight pad':'Open map';lastLocation=label;}
+ $('flightStatus').textContent=player.flight?'FLIGHT · '+Math.round(player.y)+' m altitude':player.grounded?(input.down('run')?'SPRINT':'WALK'):'AIR · '+(player.airJumps?'2/2 jumps':'1/2 jumps');
+ $('coord').textContent=Math.round(player.x)+' E / '+Math.round(-player.z)+' N · meters';$('visits').textContent=state.visits.length+' / 12 bays surveyed';
+ if(noticeUntil&&now>noticeUntil){$('notice').textContent='';noticeUntil=0;}
  if(audio&&gain){const g=state.prefs.sound?Math.max(0,1-Math.hypot(player.x+54,player.z-126)/100)*.045:0;gain.gain.setTargetAtTime(g*(.25+.75*visible.filter(Boolean).length/12),audio.currentTime,.25);}
 }
-function frame(now){const delta=Math.min(.1,(now-last)/1000||0);last=now;stepCarry=Math.min(.2,stepCarry+delta);while(stepCarry>=1/60){simulate(1/60);stepCarry-=1/60;}if(world){world.camera.position.set(player.x,2.4+floorHeight(player.x,player.z),player.z);world.camera.rotation.set(player.pitch,player.yaw,0,'YXZ');const fov=zoom?26:67;if(world.camera.fov!==fov){world.camera.fov=fov;world.camera.updateProjectionMatrix();}world.render(now);if(qaMode&&now-uiClock>=150){const r=world.renderer.info;document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}locationUI(now);requestAnimationFrame(frame);}
-const moveKeys=new Set(['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown','shift']);
-window.addEventListener('keydown',e=>{if(!entered||activePanel()||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;const k=e.key.toLowerCase();if(moveKeys.has(k)){e.preventDefault();keys.add(k);tour=[];tourTarget=null;}else if(k==='m'&&!e.repeat)$('mapBtn').click();else if(k==='e'&&!e.repeat)interact();});
-window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();if(document.hidden){tour=[];tourTarget=null;}});
-let drag=null;const canvas=$('world');canvas.addEventListener('pointerdown',e=>{if(!entered||activePanel())return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);tour=[];tourTarget=null;});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const scale=.0028*state.prefs.sensitivity/3;player.yaw-=(e.clientX-drag.x)*scale;player.pitch=Math.max(-1.25,Math.min(1.25,player.pitch-(e.clientY-drag.y)*scale));drag.x=e.clientX;drag.y=e.clientY;});for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>drag=null);
-for(const b of document.querySelectorAll('[data-key]')){const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(k);tour=[];tourTarget=null;});for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,()=>keys.delete(k));b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();keys.add(k);}});b.addEventListener('keyup',()=>keys.delete(k));}
+function frame(now){
+ const delta=last?Math.min(.25,Math.max(0,(now-last)/1000)):0;last=now;stepCarry=Math.min(.25,stepCarry+delta);
+ while(stepCarry+1e-9>=1/60){simulate(1/60);stepCarry-=1/60;}
+ if(world){world.camera.position.set(player.x,MOVEMENT.eye+player.y,player.z);world.camera.rotation.set(player.pitch,player.yaw,0,'YXZ');const fov=zoom?26:67;if(world.camera.fov!==fov){world.camera.fov=fov;world.camera.updateProjectionMatrix();}world.render(now);
+ if(qaMode){const r=world.renderer.info;document.getElementById('world').dataset.player=JSON.stringify({...player,pointerLocked:document.pointerLockElement===canvas});if(now-uiClock>=100)document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}
+ locationUI(now);requestAnimationFrame(frame);
+}
+function textControl(target){return target instanceof Element&&!!target.closest('input,select,textarea,[contenteditable="true"]');}
+function semanticControl(target){return target instanceof Element&&!!target.closest('button,a,[role="button"],[role="link"]');}
+const moveActions=new Set(['forward','back','left','right','lookLeft','lookRight','lookUp','lookDown','run','jump','descend']);
+function handleEdge(a){
+ if(a==='interact')interact();else if(a==='map')$('mapBtn').click();else if(a==='journal')$('journalBtn').click();else if(a==='settings')$('settingsBtn').click();
+ if(a!=='jump')input.consume(a);
+}
+window.addEventListener('keydown',e=>{
+ if(!entered||activePanel()||textControl(e.target)||e.metaKey||e.altKey)return;
+ const code=keyCode(e),a=BINDINGS[code];if(!a)return;
+ if((code==='Space'||code==='Enter')&&semanticControl(e.target))return;
+ e.preventDefault();
+ if(input.press('key:'+code,a,e.repeat)){if(moveActions.has(a))stopTour();if(EDGE_ACTIONS.has(a))handleEdge(a);}
+});
+window.addEventListener('keyup',e=>input.release('key:'+keyCode(e)));
+window.addEventListener('blur',()=>{input.clear();drag=null;});
+document.addEventListener('visibilitychange',()=>{input.clear();drag=null;last=0;stepCarry=0;if(document.hidden)stopTour();});
+let drag=null,dragMoved=false;const canvas=$('world');
+function requestLook(){
+ if(!entered||activePanel()||!world||matchMedia('(pointer:coarse)').matches||document.pointerLockElement===canvas)return;
+ focusWorld();
+ try{const request=canvas.requestPointerLock?.();request?.catch?.(()=>{});}catch{}
+}
+function applyLook(dx,dy){const scale=.0022*state.prefs.sensitivity/3;player.yaw-=dx*scale;player.pitch=Math.max(-1.5,Math.min(1.5,player.pitch-dy*scale));stopTour();}
+canvas.addEventListener('pointerdown',e=>{if(!entered||activePanel()||document.pointerLockElement===canvas||e.button!==0)return;focusWorld();drag={id:e.pointerId,x:e.clientX,y:e.clientY};dragMoved=false;canvas.setPointerCapture?.(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(dx||dy){dragMoved=true;applyLook(dx,dy);}drag.x=e.clientX;drag.y=e.clientY;});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,()=>drag=null);
+canvas.addEventListener('click',e=>{if(!dragMoved&&e.pointerType!=='touch')requestLook();dragMoved=false;});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas&&!activePanel())applyLook(e.movementX,e.movementY);});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas){input.clear();drag=null;} $('lookStatus').textContent=document.pointerLockElement===canvas?'Mouse look · Esc releases':'Click world to mouse-look';});
+document.addEventListener('pointerlockerror',()=>{$('lookStatus').textContent='Drag to look · Q/E turn';});
+for(const b of document.querySelectorAll('[data-action]')){
+ const a=b.dataset.action;const press=source=>{if(!entered||activePanel())return;if(input.press(source,a)){stopTour();if(EDGE_ACTIONS.has(a))handleEdge(a);}};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);press('touch:'+e.pointerId);});
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>input.release('touch:'+e.pointerId));
+ b.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();press('button:'+a);}});
+ b.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.stopPropagation();input.release('button:'+a);}});
+ b.addEventListener('blur',()=>input.release('button:'+a));
+}
 function failRenderer(){renderFailure=true;world=null;$('fallback').hidden=false;notify('3D unavailable. The map and research experiment remain usable.');}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failRenderer();});canvas.addEventListener('webglcontextrestored',()=>location.reload());
 try{const module=await import('./world.js');world=module.createWorld(canvas);world.network(result,visible);window.addEventListener('resize',()=>world?.resize());}catch(e){console.warn('3D initialization unavailable',e.message);failRenderer();}

@@ -32,3 +32,12 @@ Baseline public tree: c11f21abf6d4acadca851e46ec6a13772d351d2a. The existing rou
 - Browser QA evidence is local-only under .local-uplift-evidence (not published). Test modes: DRAXIS_TEST_MODE=witness, survey-a through survey-d, perf. The perf comparison uses a local baseline build with diagnostic instrumentation only.
 
 No creature geometry, canonical historical event, capture method, or visual approval is claimed. Existing 200-feature contract stays in force; the design uplift does not promote blocked creature-dependent features. Pages deployment and independent hosted visitor validation are separate gates.
+
+## 2026-12-14 — Control overhaul
+
+Museum reference: westkitty/museum-of-me-vnext at 474f4ee0974ee28082b1d26251afa16569dfa0db, src/player/Input.ts and PlayerController.ts. Adapted controls to DRAXIS scale; sprint 48 m/s measured in runtime.
+
+- npm test: 12/12 (including independent key sources, one airborne jump, no auto-repeat, normalized diagonal sprint, flight pad rearm, collision and altitude bound, guided suppression). Python repository tests: 8/8. Build and JS syntax checks passed.
+- Brave controls scenario: real DevTools keyboard/touch input, arrows translate, Shift reaches 48 and releases to 10, Q/E yaw, double jump, held Space does not autojump, pad contact launches, Space ascent, pitch-directed flight, Ctrl landing, map/journal keys, drag look, emulated touch locomotion. Zero script or network errors.
+- Existing Brave smoke and witness scenarios passed, including Gridsaint route, electrical transfer, journal reload and calm-mode alternative.
+- Separate mouse-lock scenario: POINTER_LOCK_UNAVAILABLE in headless Brave; no exception. Drag fallback tested. Real desktop capture is not certified.

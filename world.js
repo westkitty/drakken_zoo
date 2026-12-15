@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
+import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
 export function createWorld(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -29,11 +30,26 @@ export function createWorld(canvas){
  const boxGeo=new T.BoxGeometry(1,1,1),cylGeo=new T.CylinderGeometry(1,1,1,16),sphereGeo=new T.SphereGeometry(1,14,10),coneGeo=new T.ConeGeometry(1,1,5);
  const staticInstances=new Map(),dummy=new T.Object3D();
  function instance(geo,m,x,y,z,sx,sy,sz,rot=0){const key=geo.uuid+m.uuid;if(!staticInstances.has(key))staticInstances.set(key,{geo,m,items:[]});dummy.position.set(x,y,z);dummy.scale.set(sx,sy,sz);dummy.rotation.set(0,rot,0);dummy.updateMatrix();staticInstances.get(key).items.push(dummy.matrix.clone());}
- const box=(x,y,z,sx,sy,sz,m=stone,r=0)=>instance(boxGeo,m,x,y,z,sx,sy,sz,r);
+ const collisionBoxes=[];
+ const box=(x,y,z,sx,sy,sz,m=stone,r=0)=>{
+   instance(boxGeo,m,x,y,z,sx,sy,sz,r);
+   const hx=(Math.abs(Math.cos(r))*sx+Math.abs(Math.sin(r))*sz)/2,hz=(Math.abs(Math.sin(r))*sx+Math.abs(Math.cos(r))*sz)/2;
+   if(x-hx<61&&x+hx>-61&&z-hz<275&&z+hz>-264&&y+sy/2>.22&&y-sy/2<71)
+    collisionBoxes.push({minX:x-hx,maxX:x+hx,minY:y-sy/2,maxY:y+sy/2,minZ:z-hz,maxZ:z+hz});
+ };
  const cyl=(x,y,z,r,h,m=stone)=>instance(cylGeo,m,x,y,z,r,h,r);
  function mesh(geo,m,x,y,z,parent=scene){const o=new T.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);return o;}
  function sign(text,sub,x,y,z,angle,width=23){const c=document.createElement('canvas');c.width=1024;c.height=256;const ctx=c.getContext('2d');ctx.fillStyle='#151a2b';ctx.fillRect(0,0,1024,256);ctx.strokeStyle='#c6a866';ctx.lineWidth=4;ctx.strokeRect(12,12,1000,232);ctx.fillStyle='#c6a866';ctx.font='bold 24px sans-serif';ctx.fillText(sub.toUpperCase(),42,62);ctx.fillStyle='#f1f3f8';ctx.font='bold 55px Georgia';let size=55;while(ctx.measureText(text).width>925){ctx.font='bold '+(--size)+'px Georgia'}ctx.fillText(text,42,142);ctx.fillStyle='#c8ceda';ctx.font='22px sans-serif';ctx.fillText('DRAXIS  /  PUBLIC SURVEY',42,205);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const o=mesh(new T.PlaneGeometry(width,width/4),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),x,y,z);o.rotation.y=angle;return o;}
  box(0,-1,0,420,1.8,670,base);box(0,-.22,0,38,.45,554,road);
+ // Flush public flight pad, offset from the guided central walking route.
+ const padBase=mesh(new T.CylinderGeometry(FLIGHT_PAD.radius,FLIGHT_PAD.radius,.12,48),dark,FLIGHT_PAD.x,.06,FLIGHT_PAD.z);
+ const padRing=mesh(new T.TorusGeometry(FLIGHT_PAD.radius-.14,.075,8,48),signal,FLIGHT_PAD.x,.14,FLIGHT_PAD.z);padRing.rotation.x=Math.PI/2;
+ const padInner=mesh(new T.TorusGeometry(1.9,.045,6,40),warmLamp,FLIGHT_PAD.x,.14,FLIGHT_PAD.z);padInner.rotation.x=Math.PI/2;
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;box(FLIGHT_PAD.x+Math.cos(a)*2.24,.13,FLIGHT_PAD.z+Math.sin(a)*2.24,.32,.045,.66,signal,a);}
+ const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=256;const lc=labelCanvas.getContext('2d');lc.clearRect(0,0,512,256);lc.textAlign='center';lc.fillStyle='#f1f3f8';lc.font='bold 60px Georgia';lc.fillText('FLIGHT',256,115);lc.font='30px sans-serif';lc.fillText('STEP ON TO LAUNCH',256,170);
+ const labelTex=new T.CanvasTexture(labelCanvas);labelTex.colorSpace=T.SRGBColorSpace;const padLabel=mesh(new T.PlaneGeometry(4.6,2.3),new T.MeshBasicMaterial({map:labelTex,transparent:true,depthWrite:false}),FLIGHT_PAD.x,.145,FLIGHT_PAD.z);padLabel.rotation.x=-Math.PI/2;
+ sign('FLIGHT PAD','PUBLIC AERIAL SURVEY / STEP ON',14.1,3.5,FLIGHT_PAD.z-2.8,-Math.PI/2,6);
+
  for(let z=-258;z<=268;z+=12){box(0,.015,z,.25,.035,5,pale);for(const side of [-1,1]){box(side*16,.035,z,.35,.07,8,gold);if(!SITES.some(s=>s.side===side&&Math.abs(s.z-z)<17)){cyl(side*18.6,3.2,z,0.28,6.4,bronze);box(side*18.6,6.5,z,1.9,.24,1.9,gold);}}}
  for(const side of [-1,1])for(let z=-257;z<274;z+=4){if(SITES.some(s=>s.side===side&&Math.abs(s.z-z)<16))continue;box(side*19,1,z,1,2,4,dark);box(side*19,2.1,z,1.5,.25,4,bronze);}
  // Arrival portico, scale cues, monumental spine.
@@ -264,5 +280,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

@@ -145,8 +145,8 @@ id,requirement,status,evidence_or_limit
 144,Bookmarked routes,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 145,First-person exploration,IMPLEMENTED AND VERIFIED,Keyboard walk and continuous guided first-person journey in Brave
 146,Third-person scale comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-147,Keyboard and mouse,PARTIALLY IMPLEMENTED,"Keyboard movement verified; pointer drag implemented, not independently verified"
-148,Mobile touch,PARTIALLY IMPLEMENTED,Touch controls visible in mobile emulation; touch movement and hardware not fully verified
+147,Keyboard and mouse,PARTIALLY IMPLEMENTED,"Museum keyboard scheme, sprint, double jump and drag look verified; desktop mouse capture unverified"
+148,Mobile touch,PARTIALLY IMPLEMENTED,Emulated touch movement verified; physical device and all touch actions not fully verified
 149,Gamepad,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 150,Camera comfort,PARTIALLY IMPLEMENTED,Sensitivity and FOV controls implemented
 151,Migraine Mode,PARTIALLY IMPLEMENTED,"Persistent calm mode, reduced exposure and sequencing; full migraine audit pending"

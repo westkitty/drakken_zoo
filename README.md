@@ -8,7 +8,8 @@ An exploratory Starsilk containment reserve, by Stinky Weasel Productions. Walk 
 
 Expected Pages URL: https://westkitty.github.io/drakken_zoo/ (deployment must be verified separately).
 
-- WASD to walk; arrow keys or pointer drag to look. Shift for brisk walking. E inspects the nearby precinct, M opens the map.
+- WASD or arrow keys move. Click the world for mouse look (Escape releases), drag if capture is unavailable, or use Q/E and Page Up/Down to look. Hold either Shift to sprint at 48 m/s. Space jumps; press again in the air to double jump. F/Enter interacts, M opens the map, J opens the journal, and O opens settings.
+- The illuminated flight pad is just ahead and to the right of arrival. Step onto it to launch. W/S follow the camera pitch; Space climbs, Ctrl/C descends, Shift accelerates flight. Descend to the public route to land, or use F/Enter or Land here. Return to arrival always recovers normal walking. Flight is bounded to public survey airspace.
 - Select a precinct on the map for a continuous guided walk. Any movement input takes control back.
 - Visit Gridsaint, walk up the elevated survey approach, and open the electrical laboratory. Alter demand and supply, prioritize a district, change the feeder, compare network states and record observations.
 - Use the journal, binoculars, photography and preferences. The journal, visits, settings and network configuration save locally; photographs download to the device.

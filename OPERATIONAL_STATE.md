@@ -12,3 +12,10 @@ Invariants: keep specimen-absent status explicit, all 200 requirements individua
 Next: verify publication and live path; expand bounded analogues, then canonical creature production when qualified. Full release remains incomplete.
 
 Visual uplift: monumental architecture, differentiated inanimate apparatus across twelve precincts, local material/sky rendering, static shadow map, district-instanced windows, maintenance carriage, access record, and civic witness interaction. Original runtime smoke and witness flow passed; Group D traversal passed. Other route groups and final live Pages verification are outstanding; no new canonical visual approvals. Draw-call comparisons are bounded workload evidence, not FPS certification.
+
+## Revision 4 — Museum-style controls
+
+- Prior live baseline: 9a3b4387d17506e01ca0896c6575d598b1ffa8ab. All twelve precinct routes and hosted witness flow had passed the previous release checks.
+- Added Museum-style movement, sprint 48 m/s (previously 24), double jump, arrival flight pad, bounded flight and landing, and touch run/jump/descent controls. No changes to canon, approved assets, electrical solver or save format.
+- Verified locally: twelve model tests, eight repository checks, Brave control sequence, emulated touch movement, original guided walk and laboratory, journal/settings and witness sequence. Headless Brave did not grant pointer lock; drag and keyboard look passed. Physical-device mouse capture and flight through every possible architectural gap remain unverified.
+- Release gate: publish exact tested tree, verify Pages and hosted controls.

@@ -23,7 +23,7 @@ try{
  const wait=async(expr,max=18000)=>{const start=Date.now();while(Date.now()-start<max){if(await js(expr))return;await sleep(100)}throw Error('Timeout '+expr+' | '+await js('document.body.innerText.slice(0,500)'));};
  const click=id=>js('document.getElementById('+JSON.stringify(id)+').click()');
  const input=(id,value,evt='input')=>js('(()=>{const e=document.getElementById('+JSON.stringify(id)+'); e.value='+JSON.stringify(value)+';e.dispatchEvent(new Event('+JSON.stringify(evt)+',{bubbles:true}));})()');
- const key=(type,key,code)=>cmd('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:key.toUpperCase().charCodeAt(0)});
+ const key=(type,key,code)=>cmd('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:({Space:32,ShiftLeft:16,ShiftRight:16,ControlLeft:17,ControlRight:17,ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,PageUp:33,PageDown:34,Enter:13}[code]||key.toUpperCase().charCodeAt(0))});
  await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:base+'?qa=1'});await wait("document.getElementById('district')?.options.length===12 && document.getElementById('coord').textContent.includes('meters')");
  const renderer=await js("!document.getElementById('fallback').hidden ? 'fallback' : 'webgl'");assert.equal(renderer,'webgl');
@@ -32,7 +32,46 @@ try{
  const collectFrames=()=>js(`new Promise(resolve=>{let last=0;const values=[];function frame(t){if(last)values.push(t-last);last=t;if(values.length<30)requestAnimationFrame(frame);else{values.sort((a,b)=>a-b);resolve({medianMs:Math.round(values[15]*100)/100,p95Ms:Math.round(values[28]*100)/100,maxMs:Math.round(values.at(-1)*100)/100,render:JSON.parse(document.getElementById('world').dataset.render||'{}')});}}requestAnimationFrame(frame);})`);
  const coords=()=>js("document.getElementById('coord').textContent");
  const goto=async(name,x,z)=>{await click('mapBtn');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes("+JSON.stringify(name)+")).click()");await wait("document.getElementById('coord').textContent.startsWith("+JSON.stringify(x+' E / '+(-z)+' N')+")",30000);await sleep(300);return coords();};
- if(mode.startsWith('survey-')){
+ if(mode==='mouse-lock'){
+   await click('enter');
+   const player=()=>js("JSON.parse(document.getElementById('world').dataset.player||'{}')");
+   await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x:640,y:360,button:'left',buttons:1,clickCount:1});
+   await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:640,y:360,button:'left',buttons:0,clickCount:1});
+   await sleep(700);
+   const locked=await js("document.pointerLockElement===document.getElementById('world')");
+   if(locked){
+     const yaw=(await player()).yaw;
+     await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:680,y:360,buttons:0});
+     await wait("Math.abs(JSON.parse(document.getElementById('world').dataset.player).yaw-"+yaw+")>.02",4000);
+     await js("document.exitPointerLock()");
+     await wait("document.pointerLockElement===null");
+   }
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:locked?'PASS':'POINTER_LOCK_UNAVAILABLE',locked,exceptions,errors,logs},null,2));
+ } else if(mode==='controls'){
+   await click('enter');await click('recoverBtn');
+   const player=()=>js("JSON.parse(document.getElementById('world').dataset.player||'{}')");
+   const waitP=expr=>wait("(()=>{const p=JSON.parse(document.getElementById('world').dataset.player||'{}');return "+expr+"})()",12000);
+   const tap=async(k,c)=>{await key('keyDown',k,c);await key('keyUp',k,c)};
+   const recover=async()=>{await click('recoverBtn');await waitP("p.x===0&&p.z===271&&p.grounded")};
+   await key('keyDown','ArrowUp','ArrowUp');await waitP("p.z<266&&Math.abs(p.vz)>=9");await key('keyUp','ArrowUp','ArrowUp');await waitP("Math.hypot(p.vx,p.vz)<.1");assert(Math.abs((await player()).yaw)<.001);
+   await key('keyDown','w','KeyW');await key('keyDown','Shift','ShiftLeft');await waitP("Math.hypot(p.vx,p.vz)>47");const sprint=Math.hypot((await player()).vx,(await player()).vz);await key('keyUp','Shift','ShiftLeft');await waitP("Math.abs(p.vz+10)<.1");await key('keyUp','w','KeyW');
+   await recover();await key('keyDown','ArrowRight','ArrowRight');await waitP("p.x>3");await key('keyUp','ArrowRight','ArrowRight');assert(Math.abs((await player()).yaw)<.001);
+   await key('keyDown','q','KeyQ');await waitP("p.yaw>.2");await key('keyUp','q','KeyQ');await key('keyDown','e','KeyE');await waitP("p.yaw<0");await key('keyUp','e','KeyE');
+   await recover();await tap(' ','Space');await waitP("!p.grounded&&p.y>.15");await tap(' ','Space');await waitP("p.airJumps===1&&!p.grounded");await tap(' ','Space');await waitP("p.grounded&&p.airJumps===0");
+   await key('keyDown',' ','Space');await waitP("!p.grounded");await waitP("p.grounded");await sleep(500);assert((await player()).grounded);await key('keyUp',' ','Space');
+   await recover();await key('keyDown','ArrowRight','ArrowRight');await waitP("p.x>=6");await key('keyUp','ArrowRight','ArrowRight');await waitP("Math.abs(p.vx)<.1");await key('keyDown','w','KeyW');await waitP("p.flight");await key('keyUp','w','KeyW');await waitP("p.y>.7");await screenshot('control-flight-launch');
+   const low=(await player()).y;await key('keyDown',' ','Space');await waitP("p.y>"+(low+6));await key('keyUp',' ','Space');await screenshot('control-flight-high');
+   await key('keyDown','PageUp','PageUp');await waitP("p.pitch>.5");await key('keyUp','PageUp','PageUp');const high=(await player()).y;await key('keyDown','w','KeyW');await waitP("p.y>"+(high+2));await key('keyUp','w','KeyW');
+   await key('keyDown','Control','ControlLeft');await waitP("p.grounded&&!p.flight");await key('keyUp','Control','ControlLeft');await sleep(400);assert(!(await player()).flight);
+   await recover();await tap('m','KeyM');assert(await js("document.getElementById('mapPanel').open"));await js("document.getElementById('mapPanel').close()");await sleep(150);await tap('j','KeyJ');assert(await js("document.getElementById('journalPanel').open"));await js("document.getElementById('journalPanel').close()");
+   await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x:640,y:360,button:'left',buttons:1,clickCount:1});await cmd('Input.dispatchMouseEvent',{type:'mouseMoved',x:700,y:375,button:'left',buttons:1});await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',x:700,y:375,button:'left',buttons:0,clickCount:1});await waitP("Math.abs(p.yaw)>.05");
+   await recover();await click('settingsBtn');await js("document.getElementById('touchEnabled').checked||document.getElementById('touchEnabled').click()");await js("document.getElementById('settingsPanel').close()");
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});await sleep(200);
+   const point=await js("(()=>{const b=document.querySelector('[data-action=forward]').getBoundingClientRect();return{x:b.x+b.width/2,y:b.y+b.height/2}})()");
+   await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,id:1}]});await waitP("p.z<268");await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await waitP("Math.abs(p.vz)<.1");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));console.log(JSON.stringify({mode,status:'PASS',sprint,verified:['arrow keys translate','shift sprint 48','release shift restores walk','Q/E yaw','Space double jump','held Space no auto jump','automatic pad launch','Space ascent','pitch-directed flight','Ctrl landing','map and journal keys','drag look','emulated touch movement'],exceptions,errors,logs},null,2));
+ } else if(mode.startsWith('survey-')){
    await click('enter');await screenshot('arrival-day');
    const all=[['Magma Pleuron',-54,-210],['Fault-Tongue',54,-210],['Cloudmaw',-54,-126],['Vortenbray',54,-126],['Verdgorge',-54,-42],['Terragullet',54,-42],['Abyssoriel',-54,42],['Glacierthroat',54,42],['Gridsaint',-54,126],['Spiremolt',54,126],['Lyriboris',-54,210],['Lexiclast',54,210]];
    const groups={'survey-a':all.slice(0,3),'survey-b':all.slice(3,6),'survey-c':all.slice(6,9),'survey-d':all.slice(9,12)};const part=groups[mode];assert(part,'Unknown survey group');

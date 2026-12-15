@@ -20,3 +20,8 @@
 - Public access records and survey notes distinguish design geometry, research questions and unrepresented specimens. All visual source and canon boundaries are preserved.
 - Render workload measured at two matching camera positions; draw calls reduced but geometric detail and texture memory increased. Headless frame scheduling prevents a credible frame-rate verdict.
 - Resume from this checkpoint by testing remaining guided routes and the live deployment, then resolving canonical creature approvals. All 200 requirements remain tracked; this is not the full reserve release.
+
+## 2026-12-14 — Museum-style locomotion
+
+- Reference inspected at Museum of Me 474f4ee0974ee28082b1d26251afa16569dfa0db. WASD/arrows move; Q/E and Page Up/Down look; F/Enter interacts. DRAXIS sprint doubled to 48 m/s. Space double jump, launch pad ahead/right of arrival, pitch-directed flight with Space and Ctrl/C, auto-landing, recovery and guided-path isolation.
+- Preserved precincts, solver and storage. Runtime control scenario and original smoke/witness passed; headless mouse lock unavailable, fallback drag verified. No new creature assets or canon changes.
