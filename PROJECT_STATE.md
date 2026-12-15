@@ -1,34 +1,24 @@
-# Project state
+# DRAXIS project state
 
-This record ships with [westkitty/Project-Template](https://github.com/westkitty/Project-Template). Use it to resume work. Replace the angle-bracket placeholders for a repository created from the template.
+- Repository: westkitty/drakken_zoo (1497069238), public, main.
+- Original verified baseline: 14f7c7d3ed58dcf82d09ac31b3abe0b3adac5191.
+- Current scope: first infrastructure survey and isolated Gridsaint electrical analogue. Not the complete reserve.
+- Target Pages: https://westkitty.github.io/drakken_zoo/ — not yet verified at this checkpoint.
+- Date: 2026-12-14 America/Detroit.
 
-| Item | Value |
-| --- | --- |
-| Project | `<PROJECT_NAME>` |
-| Summary | `<PROJECT_PURPOSE>` |
-| Repository | `<REPOSITORY_URL>` |
-| Owner | `<OWNER>` |
-| Status | Template starter. Project-specific work begins after setup. |
-| Branch | Repository's configured default branch |
-| Live URL | `<LIVE_URL>` |
-| Last updated | `<YYYY-MM-DD>` |
+## Working locally
 
-## Current checklist
+Pinned Three.js build; continuous public paths to 12 architectural precincts; an elevated Gridsaint survey approach and real electrical graph with allocation, topology, network comparison and recovery; map guidance; preferences and persistent visit/journal/network state; keyboard, mouse drag and touch interface; low-stimulation option; photo download; explicit WebGL fallback.
 
-- [ ] Set project identity, maintainer, and private security reporting route.
-- [ ] Validate the customized starter and record the result.
-- [ ] If publishing, select **GitHub Actions** under **Settings → Pages**, deploy, and verify the live URL.
-- [ ] If using a board, link it to this repository and record its URL.
+## Canon and asset gate
 
-## Completed in the template
-
-- Static web starter, local preview instructions, and automated checks.
-- Issue and pull request templates, release checklist, and documentation for deploying and tracking work.
-
-## Known limitations
-
-Pages source selection is a repository setting outside the repository source files. Project boards and deployment protection rules are also managed in GitHub. Check those settings for each new repository.
+The earlier Phase 0 qualification found all twelve catalog entries, retrieved 24 exact archive files, and could not establish registered approved visual references. Gridsaint and Lyriboris have unresolved anatomy/source discrepancies. No private files or unapproved creature representations are published. The owner's continuation directive permits canon-neutral infrastructure and isolated simulations to proceed independently.
 
 ## Resume
 
-Confirm the repository and default branch, read this checklist and the latest [evidence](EVIDENCE.md), then run local validation. Pick the next unchecked item and record its outcome here and in the [feature matrix](FEATURE_MATRIX.md).
+1. Verify the current remote commit and Pages workflow/configuration and independently load the published visitor journey.
+2. Expand isolated simulations and verify all survey routes in the browser, without inventing anatomy or canon.
+3. Resolve visual reference approval and implement the complete Gridsaint habitat (six distinct interactions and canonical physical presence).
+4. Expand all eleven remaining full habitats, living systems, archives and 200-feature scope. Continue updating individual statuses, tests and evidence.
+
+Read the [feature ledger](FEATURE_MATRIX.md) and [evidence](EVIDENCE.md) before promoting any capability. Deployment, full release and actual-device performance are separate gates.

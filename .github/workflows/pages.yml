@@ -24,12 +24,15 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Validate repository
-        run: python3 -m unittest discover -s tests -v
-      - name: Stage public files
         run: |
-          mkdir -p dist-pages
-          install -m 0644 index.html styles.css app.js .nojekyll dist-pages/
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m unittest discover -s tests -v
+          npm test
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist-pages

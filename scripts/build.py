@@ -1,0 +1,17 @@
+from pathlib import Path
+import shutil
+root = Path(__file__).resolve().parents[1]
+target = root / "dist-pages"
+if target.exists():
+    if target.is_symlink() or not target.is_dir():
+        raise RuntimeError("Unsafe output path")
+    shutil.rmtree(target)
+target.mkdir()
+for name in ("index.html","styles.css","app.js","simulation.js","world.js",".nojekyll"):
+    shutil.copyfile(root / name, target / name)
+vendor = target / "vendor"
+vendor.mkdir(exist_ok=True)
+for name in ("three.module.js","three.core.js"):
+    shutil.copyfile(root / "node_modules" / "three" / "build" / name, vendor / name)
+shutil.copyfile(root / "node_modules" / "three" / "LICENSE", vendor / "LICENSE")
+print("Public site built: dist-pages (only explicit runtime files)")

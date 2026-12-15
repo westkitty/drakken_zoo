@@ -1,54 +1,30 @@
-# Project Template
+# DRAXIS — The Captive Titans
 
-A framework-neutral starting point for a GitHub project. It pairs an editable static site with issue forms, pull request and release checklists, test automation, and a record of what has been verified.
+An exploratory Starsilk containment reserve, by Stinky Weasel Productions. Walk a connected institutional research circuit and investigate a working electrical-distribution analogue in the Obedient City. The reserve premise is hypothetical; it does not establish canonical capture history.
 
-## Create a repository
+**Current release scope: infrastructure survey and Gridsaint electrical analogue.** The 12 observation precincts have navigable public routes and distinct infrastructure, not completed creature habitats. Living specimen depictions and actual specimen-specific behavior are withheld until visual source qualification is established.
 
-1. On the [template repository](https://github.com/westkitty/Project-Template), choose **Use this template → Create a new repository**. Set your project name and visibility, then clone the new repository.
-2. Customize the starter using the checklist below.
-3. Preview locally and run validation before publishing.
+## Visit
 
-### Customize
+Expected Pages URL: https://westkitty.github.io/drakken_zoo/ (deployment must be verified separately).
 
-- [ ] Replace `<PROJECT_NAME>` and `<PROJECT_PURPOSE>` in the starter HTML (written there as HTML entities). Set its title, theme color, and appropriate next steps.
-- [ ] Rewrite this README for your project. Set the repository URL, owner, status, and date in [PROJECT_STATE.md](PROJECT_STATE.md).
-- [ ] Set `<SECURITY_CONTACT>` to a private reporting route and define supported versions in [SECURITY.md](SECURITY.md).
-- [ ] Review the MIT license, templates, and any tests that need to change with your project. Update the issue chooser’s documentation link if you want it to point to your repository. Keep the existing copyright and license notice with substantial portions of this template.
-- [ ] If you publish a site, set the Pages source, verify the deployment, and record its live URL and evidence.
-- [ ] If you track work in GitHub Projects, link a board using the setup guide.
+- WASD to walk; arrow keys or pointer drag to look. Shift for brisk walking. E inspects the nearby precinct, M opens the map.
+- Select a precinct on the map for a continuous guided walk. Any movement input takes control back.
+- Visit Gridsaint, walk up the elevated survey approach, and open the electrical laboratory. Alter demand and supply, prioritize a district, change the feeder, compare network states and record observations.
+- Use the journal, binoculars, photography and preferences. The journal, visits, settings and network configuration save locally; photographs download to the device.
 
-## Preview and validate
+## Develop
 
-From the repository root with Python 3 installed:
+Node 22+ and Python 3 are required. The pinned Three.js package is installed at build time; there are no external runtime asset dependencies.
 
 ```sh
-python3 -m http.server --bind 127.0.0.1 8000
-```
-
-Open <http://127.0.0.1:8000/>. Edit `index.html`, `styles.css`, or `app.js` and reload. The starter has no build step or external runtime dependency.
-
-```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
 python3 -m unittest discover -s tests -v
+npm run build
+python3 -m http.server --bind 127.0.0.1 --directory dist-pages 8000
 ```
 
-Tests use the Python standard library. If Ruby with its bundled Psych YAML parser is present, the suite also parses the workflow and issue-template YAML. Otherwise it reports that syntax check as skipped. The validation workflow runs on pushes and pull requests.
+Open http://127.0.0.1:8000/ after building. To exercise the subpath visitor journey using a locally installed Chromium-family browser, run `BROWSER_BIN="/path/to/browser" node scripts/browser-smoke.mjs` after building.
 
-## Publish to GitHub Pages
-
-In the new repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Pages settings are repository-level configuration. A repository created from this template needs its own source selection even though it inherits the workflow.
-
-The deployment workflow uses the repository's configured default branch instead of a hardcoded branch name. Push to that branch or select it in **Actions → Deploy GitHub Pages → Run workflow**. Verify the URL shown in the successful deployment. The [deployment guide](docs/DEPLOYMENT.md) covers the artifact contents, environment, and troubleshooting.
-
-## Documentation
-
-| File | Use |
-| --- | --- |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Acceptance criteria, focused changes, and review |
-| [SECURITY.md](SECURITY.md) | Private reporting and supported versions |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current status, open work, and where to resume |
-| [FEATURE_MATRIX.md](FEATURE_MATRIX.md) | Capabilities and verification status |
-| [EVIDENCE.md](EVIDENCE.md) | Reproducible validation and deployment records |
-| [Deployment](docs/DEPLOYMENT.md) | Pages settings, publishing, and live checks |
-| [GitHub Projects](docs/GITHUB_PROJECTS.md) | Board fields, views, and issue workflow |
-| [Release checklist](.github/RELEASE_CHECKLIST.md) | Checks before and after publication |
-| [MIT license](LICENSE) | License and copyright notice |
+See [current state](PROJECT_STATE.md), [feature matrix](FEATURE_MATRIX.md), [evidence](EVIDENCE.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [project bible](drakken_zoo_bible.md). The full 200-feature target is not fulfilled by this release.

@@ -1,41 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142d28">
-  <title>Project Template · Static Starter</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131e20">
+<meta name="description" content="DRAXIS — an exploratory Starsilk reserve and isolated research laboratory.">
+<title>DRAXIS | The Captive Titans</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <main id="content" tabindex="-1">
-    <header class="hero">
-      <div class="container">
-        <p class="eyebrow">Static starter preview</p>
-        <h1>&lt;PROJECT_NAME&gt;</h1>
-        <p class="purpose">&lt;PROJECT_PURPOSE&gt;</p>
-        <a class="setup-link" href="#setup">Go to setup checklist <span aria-hidden="true">↓</span></a>
-      </div>
-    </header>
-    <section id="setup" aria-labelledby="setup-title">
-      <div class="container">
-        <h2 id="setup-title">Set up your project</h2>
-        <ol class="checklist" role="list">
-          <li>
-            <label><input type="checkbox"> <span><strong>Add your project details</strong><span>Replace the example name and purpose, then set the page title and theme color.</span></span></label>
-          </li>
-          <li>
-            <label><input type="checkbox"> <span><strong>Preview and validate</strong><span>Check the page at narrow and wide widths, then run the Python validation suite.</span></span></label>
-          </li>
-          <li>
-            <label><input type="checkbox"> <span><strong>Publish and verify</strong><span>Select GitHub Actions in Settings → Pages, then open the deployment URL.</span></span></label>
-          </li>
-        </ol>
-        <p class="progress" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
+<main id="content">
+<canvas id="world" aria-label="Three-dimensional reserve. Use arrow keys to look and WASD to walk, or use the navigation controls." tabindex="0"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header class="mast"><div class="identity"><span class="mark">D</span><div><b>DRAXIS</b><small>THE CAPTIVE TITANS</small></div></div><div class="top-actions"><button id="mapBtn" aria-controls="mapPanel" title="Reserve map (M)">Map</button><button id="journalBtn" aria-controls="journalPanel">Journal</button><button id="settingsBtn" aria-controls="settingsPanel">Settings</button></div></header>
+<div class="location" id="location"><small>PUBLIC RESEARCH CIRCUIT</small><b>Arrival concourse</b><span>Walk the survey route.</span></div>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<div id="crosshair" aria-hidden="true">+</div>
+<div id="context" class="context"><span id="contextText">Arrival / orientation</span><button id="interact" type="button">Open orientation</button></div>
+<footer class="bottom"><div><span id="coord">0 m</span><span id="visits">0 / 12 bays surveyed</span></div><div><button id="zoomBtn">Binoculars</button><button id="photoBtn">Photograph</button><button id="recoverBtn">Return to arrival</button></div></footer>
+<div id="touch" class="touch" aria-label="Movement controls"><div class="pad"><button data-key="w" aria-label="Walk forward">▲</button><button data-key="a" aria-label="Walk left">◀</button><button data-key="s" aria-label="Walk backward">▼</button><button data-key="d" aria-label="Walk right">▶</button></div><div class="pad look"><button data-key="arrowleft" aria-label="Turn left">↶</button><button data-key="arrowright" aria-label="Turn right">↷</button></div></div>
+<section id="intro" class="intro" aria-labelledby="introTitle">
+<div class="intro-copy"><p class="overline">STARSILK / PUBLIC RESEARCH ACCESS</p><h1 id="introTitle">The Captive<br>Titans.</h1><p class="intro-sub">A monumental reserve for the study of living instruments of planetary transformation.</p><div class="intro-rule"></div><p class="phase">Infrastructure access · research analogues</p><p>The twelve observation precincts are open for architectural survey. Living specimens remain unavailable pending visual qualification. The Obedient City contains an operational, isolated electrical-network analogue.</p><button id="enter" class="primary">Enter the reserve <span>→</span></button><p class="small">WASD · arrow keys / drag to look · E to inspect · M map. Touch controls are available.</p></div>
+<div class="intro-side"><span>DRAXIS / 001</span><span>HYPOTHETICAL CONTAINMENT RESERVE</span><span>“Your fate is in our hands.”</span></div>
+</section>
+<dialog id="mapPanel"><div class="panel-head"><div><p class="overline">CIRCULATION / 01</p><h2>Reserve survey</h2></div><button data-close aria-label="Close map">×</button></div><p>Choose a precinct for a continuous guided walk along public paths. No specimens are on display yet.</p><div id="mapGraphic"></div><div id="mapSites"></div><button id="cancelTour" class="secondary">Cancel guided walk</button></dialog>
+<dialog id="labPanel"><div class="panel-head"><div><p class="overline">ISOLATED CIVIC TEST BED / 038</p><h2>The Obedient City</h2></div><button data-close aria-label="Close laboratory">×</button></div><p>Gridsaint is associated with electrical distribution. This is an experimental network analogue, not a depiction of the living specimen or an established canonical procedure.</p>
+<div id="labStats" class="statline"></div><div id="networkMap" aria-label="Network topology"></div>
+<div class="formgrid"><label>Priority district / inspect<select id="district"></select></label><label>Supply budget <output id="capacityVal"></output><input id="capacity" type="range" min="12" max="100" step="4"></label><label>District demand <output id="demandVal"></output><input id="demand" type="range" min="2" max="24" step="2"></label><label class="check"><input type="checkbox" id="service"> Request district service</label></div>
+<div class="lab-buttons"><button id="route" class="primary">Reconfigure network</button><button id="resetLab">Reset test bed</button><button id="compare">Compare previous state</button><button id="record">Record observation</button></div>
+<p id="labStatus" role="status" aria-live="polite"></p><div id="dependency"></div><div id="comparison" hidden></div><p class="small">Close the console to watch the actual city lights and transmission paths. All numerical values are fictional model units.</p></dialog>
+<dialog id="surveyPanel"><div class="panel-head"><div><p class="overline">OBSERVATION RECORD</p><h2 id="surveyTitle">Precinct</h2></div><button data-close aria-label="Close observation">×</button></div><div id="surveyBody"></div><button id="surveyRecord" class="primary">Record architectural survey</button></dialog>
+<dialog id="journalPanel"><div class="panel-head"><div><p class="overline">FIELD RECORD / LOCAL</p><h2>Observation journal</h2></div><button data-close aria-label="Close journal">×</button></div><p>Records stay in this browser. No account or external service is required.</p><div id="journalList"></div><button id="exportJournal">Export journal</button></dialog>
+<dialog id="settingsPanel"><div class="panel-head"><div><p class="overline">VISITOR PREFERENCES</p><h2>Comfort &amp; controls</h2></div><button data-close aria-label="Close settings">×</button></div><div class="formgrid"><label>Lighting<select id="lighting"><option value="day">Day survey</option><option value="night">After hours</option></select></label><label>Rendering quality<select id="quality"><option value="low">Low</option><option value="balanced">Balanced</option><option value="high">High</option></select></label><label>Look sensitivity<input type="range" id="sensitivity" min="1" max="5" step="1"></label><label class="check"><input type="checkbox" id="calm"> Low-stimulation mode</label><label class="check"><input type="checkbox" id="touchEnabled"> Always show movement buttons</label><label class="check"><input type="checkbox" id="sound"> Electrical ambience (opt in)</label></div><p class="small">Low stimulation removes flashing effects and smooths network changes. Escape closes panels. W/S forward/back, A/D strafe, arrows turn, Shift brisk walk, E inspect.</p><button id="fullscreen">Toggle fullscreen</button></dialog>
+<div id="fallback" class="fallback" hidden><h2>3D rendering unavailable</h2><p>The survey map and the electrical experiment remain available.</p><button id="fallbackMap">Open reserve map</button><button id="fallbackLab">Open electrical laboratory</button></div>
+</main>
 </body>
 </html>

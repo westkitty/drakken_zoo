@@ -1,27 +1,21 @@
-# Evidence
+# DRAXIS validation record
 
-Add a record when you verify a change. Capture the exact commit and target environment. Use **PASS**, **FAIL**, **BLOCKED**, or **NOT RUN**, and state the scope of each result.
+## 2026-12-14 — foundation (Big Mac, macOS arm64)
 
-| Field | What to record |
-| --- | --- |
-| Date | Calendar date and time zone |
-| Change | Issue, pull request, commit or release, and the behavior verified |
-| Environment | OS, runtime and browser versions, URL or fixture when relevant |
-| Commands | Exact commands and the working directory, or reproducible UI steps |
-| Result | Outcome and checks covered |
-| Artifact | Actions run, deployment URL, log, screenshot, or other reviewable evidence |
-| Known limitations | Checks outside the scope, unresolved failures, and dependencies |
+Baseline: 14f7c7d3ed58dcf82d09ac31b3abe0b3adac5191. Initial template checks: seven pass; YAML subchecks fail on older Psych without safe_load_file. Corrected parser compatibility without disabling YAML parsing.
 
-## Initial template evidence
+Commands:
+- npm ci --ignore-scripts --no-audit --no-fund
+- npm test — deterministic route/network/save tests, including 200 generated allocation cases.
+- python3 -m unittest discover -s tests -v — inherited template and YAML checks.
+- npm run build — explicit static publish allowlist.
+- node --check app.js; node --check world.js; git diff --check
+- node scripts/browser-smoke.mjs — real headless Brave, local Pages-like /drakken_zoo/ path.
 
-| Field | Initial record |
-| --- | --- |
-| Date | 2026-12-09 (America/Detroit) |
-| Change | Static starter, GitHub workflows, tests, and project guides in the commit introducing this record |
-| Environment | macOS 27.2.1, Python 3.13 and 3.15, Ruby/Psych 5.3.1, Node 26, Chrome 158, actionlint 1.7.11 |
-| Commands | `python3 -m unittest discover -s tests -v`, `actionlint`, and `node --check app.js` from the repository root. Serve the four staged site files under a repository subpath, then load the page and use Tab and Space to reach and check a setup item. |
-| Result | PASS locally. Eight tests passed with YAML parsing enabled. Both workflows passed actionlint. At 320 and 1440 pixels Chrome loaded the page and local assets, honored the motion preference, fit the viewport, and updated the checklist through keyboard input. |
-| Artifact | Starter files and tests in this commit. GitHub stores the hosted workflow runs and Pages deployment history. |
-| Known limitations | This local record covers a Chrome run with emulated viewport sizes. Capture hosted and project-board verification for each repository separately. |
+Browser passes: WebGL, keyboard travel, 12 map destinations, full continuous guided walk to Gridsaint at (-54,126), changing supply, feeder reconfiguration, comparison, local journal after reload, lighting and calm preference after reload, mobile-emulated map width 390px without document or dialog overflow, touch controls visible; zero script exceptions and network loading failures. Initial screenshot inspection identified signage and facade issues; corrected them and added elevated observation approach. Subsequent screenshots inspected for further visual obstruction. Actual mobile hardware, touch locomotion, controller, long-session performance, all twelve full creature habitats and live Pages are not certified.
 
-A repository created from this template starts with its own unverified configuration. Record the first validation run, browser preview, and any live deployment for that repository using the fields above.
+The network is a fictional analogue, not a physical electrical engineering model or a claim of canonical Gridsaint anatomy. Prior research source art was not published.
+
+## Deployment
+
+Pending remote publication and live verification. Do not treat an uploaded commit or successful workflow alone as proof of a working published site.

@@ -123,7 +123,7 @@ class TemplateTests(unittest.TestCase):
             with self.subTest(path=path):
                 parsed = subprocess.run(
                     [ruby, "-rpsych", "-rjson", "-e",
-                     "puts JSON.generate(Psych.safe_load_file(ARGV.fetch(0)))", path],
+                     "puts JSON.generate(Psych.safe_load(File.read(ARGV.fetch(0))))", path],
                     cwd=ROOT, capture_output=True, text=True,
                 )
                 self.assertEqual(parsed.returncode, 0, parsed.stderr)
