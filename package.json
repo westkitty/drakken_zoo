@@ -1,0 +1,23 @@
+{
+  "name": "draxis-captive-titans",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An explorable Starsilk reserve of twelve planetary terraforming entities.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/three": "0.187.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  }
+}

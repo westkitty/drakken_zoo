@@ -9,3 +9,9 @@ node_modules/
 dist/
 dist-pages/
 coverage/
+
+test-results/
+playwright-report/
+*.local
+artifacts/
+evidence/runtime/
