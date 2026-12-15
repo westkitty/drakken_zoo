@@ -22,3 +22,7 @@ The earlier Phase 0 qualification found all twelve catalog entries, retrieved 24
 4. Expand all eleven remaining full habitats, living systems, archives and 200-feature scope. Continue updating individual statuses, tests and evidence.
 
 Read the [feature ledger](FEATURE_MATRIX.md) and [evidence](EVIDENCE.md) before promoting any capability. Deployment, full release and actual-device performance are separate gates.
+
+## Monumental reserve uplift
+
+The existing survey circuit now has a 52 m arrival threshold, detailed industrial architecture, individually differentiated research apparatus and a living maintenance carriage. A diegetic access record and civic witness mode expose actual service loss and sequential restoration in the model city, with journal evidence and a low-stimulation alternative. See EVIDENCE.md for the bounded tests and remaining deployment, route and device checks. All full creature habitats remain blocked on source qualification.

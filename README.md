@@ -28,3 +28,7 @@ python3 -m http.server --bind 127.0.0.1 --directory dist-pages 8000
 Open http://127.0.0.1:8000/ after building. To exercise the subpath visitor journey using a locally installed Chromium-family browser, run `BROWSER_BIN="/path/to/browser" node scripts/browser-smoke.mjs` after building.
 
 See [current state](PROJECT_STATE.md), [feature matrix](FEATURE_MATRIX.md), [evidence](EVIDENCE.md), [architecture](docs/ARCHITECTURE.md), [deployment](docs/DEPLOYMENT.md), and [project bible](drakken_zoo_bible.md). The full 200-feature target is not fulfilled by this release.
+
+## Monumental reserve visual uplift
+
+Read the public access record from the map. In the civic gallery, open the electrical laboratory, choose the supply budget, then select **Witness transfer from gallery**. Observe the model city lose and regain allocated service; record the transfer or return to the console. In low-stimulation mode the same result is presented without a staged blackout. The twelve precincts are architectural surveys, not completed creature exhibits.

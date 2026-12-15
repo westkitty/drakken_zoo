@@ -17,3 +17,9 @@ The reserve is a non-canonical hypothetical institutional experience. Its twelve
 ## Limits
 
 No approved creature form, speculative creature behavior, fictional capture histories, orbital transit, full terrain transformations, actual historical archive, controller support, physical mobile validation, or measured long-session performance. Continuous route proofs cover logical paths for all twelve sites; browser proof covers the arrival and Gridsaint journey. Future geometry collision, sector streaming, richer scientific simulations and data provenance must be introduced without regressing that journey.
+
+## Monumental visual pass
+
+World-space architecture and procedural materials use the existing WebGL renderer: a shared manufactured finish, stratified horizon geometry, static directional shadow map (disabled in low quality), shared geometry and district-instanced electrical windows. Per-site apparatus remains visibly inanimate and outside public route bounds. An autonomous maintenance carriage is presentation-only and freezes in low-stimulation mode. No new external dependency or art license is required.
+
+The civic witness sequence is driven by existing graph allocation and transmission order. It closes the lab dialog, displays actual illuminated districts and service loss as a separate captioned observation, and records the before/after allocation in the existing journal. Reduced motion skips the staged blackout without skipping the result. The ordinary console transfer remains available; returning to the console requires the civic gallery. An optional access record uses measured design geometry and canonical distinctions, while each other survey identifies visible equipment and a research question without claiming a demonstrated creature capability.

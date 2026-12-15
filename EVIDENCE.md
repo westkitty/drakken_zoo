@@ -19,3 +19,16 @@ The network is a fictional analogue, not a physical electrical engineering model
 ## Deployment
 
 Pending remote publication and live verification. Do not treat an uploaded commit or successful workflow alone as proof of a working published site.
+
+## 2026-12-14 — Monumental reserve visual and interaction uplift
+
+Baseline public tree: c11f21abf6d4acadca851e46ec6a13772d351d2a. The existing routes, graph solver, storage schema and dependency pin were preserved. No private assets or new dependencies were introduced.
+
+- Final source checks: 6 Node tests (including 200 allocation cases), 8 Python tests, static build, syntax and diff whitespace checks passed.
+- Headless Brave: original smoke journey passed after the material, architecture and witness interface changes. The witness-specific journey passed after individual apparatus upgrades: access record and guided travel, blackout at 36-unit budget, restoration to 4/12, unserved service names, journal record and reload, and immediate low-stimulation transfer. No script exceptions or failed network loads. Final minor console boundary fix is source-checked.
+- Group D browser journey passed: Lyriboris, Lexiclast and Spiremolt; each observation record opened and recorded. The earlier six-destination southern traversal produced screenshots but exceeded the remote execution deadline before its final assertions. Other route groups require final independent browser proof.
+- Visual inspection: arrival, civic gallery, witness restoration and mobile after-hours view. Actual gameplay screenshots were used; rendering is not a mockup.
+- Matched instrumented Brave viewpoints: arrival 766 -> 319 draw calls and 45,180 -> 121,722 triangles; civic gallery 745 -> 242 calls and 30,296 -> 80,494 triangles. Textures 15 -> 43. Headless frame callbacks were limited to approximately 200 ms for both versions; this is not a device FPS benchmark. Static shadow maps, instanced windows and low quality shadow disable bound cost; actual device and long-session performance remain unverified.
+- Browser QA evidence is local-only under .local-uplift-evidence (not published). Test modes: DRAXIS_TEST_MODE=witness, survey-a through survey-d, perf. The perf comparison uses a local baseline build with diagnostic instrumentation only.
+
+No creature geometry, canonical historical event, capture method, or visual approval is claimed. Existing 200-feature contract stays in force; the design uplift does not promote blocked creature-dependent features. Pages deployment and independent hosted visitor validation are separate gates.

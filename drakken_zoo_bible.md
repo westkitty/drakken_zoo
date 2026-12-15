@@ -11,3 +11,12 @@
 - Inherited test defect on older macOS Psych fixed by parsing file contents through safe_load rather than safe_load_file.
 - Protected behavior: real movement, network allocation, journal persistence, accurate provisional labels, local dependencies, no private source publication.
 - Resume at deployment verification and independent simulations; specimen-specific fidelity, all remaining full habitats, 200-feature completion, and physical mobile proof remain pending.
+
+## 2026-12-14 — Monumental reserve uplift
+
+- Parent public commit: c11f21abf6d4acadca851e46ec6a13772d351d2a.
+- Design decision: create awe through a physically navigable 52 m arrival threshold, containment architecture, human-scale references, differentiated experimental apparatus, service infrastructure and an inhabited-feeling maintenance rail. Do not use decorative monster replacements.
+- The Obedient City's new gallery witness mode makes service loss and restoration visible in the actual city. It records actual solver outputs and preserves the original console, routes, journal and low-stimulation alternative.
+- Public access records and survey notes distinguish design geometry, research questions and unrepresented specimens. All visual source and canon boundaries are preserved.
+- Render workload measured at two matching camera positions; draw calls reduced but geometric detail and texture memory increased. Headless frame scheduling prevents a credible frame-rate verdict.
+- Resume from this checkpoint by testing remaining guided routes and the live deployment, then resolving canonical creature approvals. All 200 requirements remain tracked; this is not the full reserve release.
