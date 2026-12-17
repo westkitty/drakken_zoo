@@ -25,7 +25,7 @@ The other 46 operating strains have documented names and family placement; their
 
 ## Owner approval (2026-12-17)
 
-The project owner approved all twelve precinct identities for public display as procedural 3D models; the private reference illustrations are not published. A strain is shown as a living resident only when it is also listed in `RESIDENTS` in `specimens.js` with a ported model file and a recorded source commit. Current residents: Magma Pleuron, Gridsaint and Lyriboris (westkitty/Dex_Sculpt@838cbc5). The section below records the earlier, stricter gate for history.
+The project owner approved all twelve precinct identities for public display as procedural 3D models; the private reference illustrations are not published. A strain is shown as a living resident only when it is also listed in `RESIDENTS` in `specimens.js` with a ported model file and a recorded source commit. Current residents: all twelve precinct identities. Magma Pleuron, Gridsaint and Lyriboris are ported from westkitty/Dex_Sculpt@838cbc5. Fault-Tongue, Cloudmaw, Vortenbray, Verdgorge, Terragullet, Abyssoriel, Glacierthroat, Spiremolt and Lexiclast are original procedural models built for this reserve from the anatomy described on their Starsilk plates (structure line and artwork) and their dossier entries; no reference pixels are embedded or published. The section below records the earlier, stricter gate for history.
 
 ## Promotion gate (superseded 2026-12-17)
 

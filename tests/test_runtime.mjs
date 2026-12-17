@@ -397,15 +397,16 @@ test('expanded source register has 58 unique operating strains, eight families a
  assert.deepEqual(eligible,RESIDENTS.map(r=>r.name).sort());assert.equal(OWNER_APPROVAL.date,'2026-12-17');
  assert(SPECIMENS.filter(s=>!s.siteId).every(s=>!qualification(s).eligible));
  assert.equal(qualification({pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false,'an anonymous record without an installed model never qualifies');
- assert.equal(qualification({name:'Cloudmaw',siteId:'009',pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false,'approval alone without a model does not qualify');
+ assert.equal(qualification({name:'Granithelion',siteId:null,pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false,'approval alone without a model does not qualify');
 });
 test('every resident model is a real precinct identity, shipped by the build and imports only the vendored three module',()=>{
  const build=readFileSync(new URL('../scripts/build.py',import.meta.url),'utf8');assert.match(build,/drakken/);
  for(const r of RESIDENTS){
-  const site=SPECIMENS.find(s=>s.name===r.name);assert.equal(site?.siteId,r.siteId);assert.match(r.source,/^westkitty\/Dex_Sculpt@[0-9a-f]{7}/);
+  const site=SPECIMENS.find(s=>s.name===r.name);assert.equal(site?.siteId,r.siteId);assert.match(r.source,/^westkitty\/(Dex_Sculpt@[0-9a-f]{7} |drakken_zoo original procedural model from Starsilk plate \d{3} )/);
   const url=new URL('../'+r.module,import.meta.url);assert(existsSync(url),r.module);const code=readFileSync(url,'utf8');
-  assert.deepEqual([...code.matchAll(/^import .* from "([^"]+)"/gm)].map(m=>m[1]),['../vendor/three.module.js']);assert.match(code,new RegExp('export\\s*\\{[^}]*'+r.factory));
+  const deps=[...code.matchAll(/^import .* from ["']([^"']+)["']/gm)].map(m=>m[1]);assert.equal(deps.length,1,r.module);assert(['../vendor/three.module.js','./kit.js'].includes(deps[0]),r.module+' imports '+deps[0]);assert.match(code,new RegExp('export\\s*(\\{[^}]*|function\\s+)'+r.factory+'\\b'));
  }
+ assert.deepEqual(RESIDENTS.map(r=>r.siteId).sort(),SPECIMENS.filter(s=>s.siteId).map(s=>s.siteId).sort(),'every research precinct has a living resident');
  const habitat=readFileSync(new URL('../drakken-habitat.js',import.meta.url),'utf8');for(const r of RESIDENTS)assert(habitat.includes(r.factory)&&habitat.includes("'"+r.siteId+"'"));
 });
 test('contact prints are bounded, scoped, migratable and reject malformed records',()=>{

@@ -2,7 +2,7 @@
 
 An exploratory Starsilk containment reserve, by Stinky Weasel Productions. Walk a connected institutional research circuit and investigate a working electrical-distribution analogue in the Obedient City. The reserve premise is hypothetical; it does not establish canonical capture history.
 
-**Released scope: twelve independent research analogues, research passport, strain register, field photography and the first living residents.** On 2026-12-17 the project owner approved all twelve precinct identities for public display as procedural 3D models (reference illustrations stay private). Magma Pleuron (001), Gridsaint (038) and Lyriboris (032) are now on display above their laboratories, ported from westkitty/Dex_Sculpt@838cbc5. The other nine precincts remain laboratory analogues until their models are built.
+**Released scope: twelve independent research analogues, research passport, strain register, field photography and all twelve living residents.** On 2026-12-17 the project owner approved all twelve precinct identities for public display as procedural 3D models (reference illustrations stay private). Every precinct now has its drakken on display beside its laboratory. Magma Pleuron, Gridsaint and Lyriboris are ported from westkitty/Dex_Sculpt@838cbc5; the other nine are original procedural models in `drakken/`, built on a shared kit (`drakken/kit.js`) from each creature's Starsilk plate and dossier entry.
 
 ## Visit
 
