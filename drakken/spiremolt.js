@@ -1,7 +1,7 @@
 // Spiremolt (DRK-039): original procedural model for DRAXIS, 2026-12-17.
 // Basis: owner-approved Starsilk plate 039 and dossier drk-spiremolt — a pale segmented crawler
 // with mirrored plates and tower-bud protrusions blooming from its back; it makes cities molt upward.
-import { THREE, residentModel, rng, v } from './kit.js';
+import { THREE, residentModel, rng, v, FORWARD } from './kit.js';
 
 const LENGTH = 46, SEGMENTS = 20, LEG_PAIRS = 18;
 
@@ -42,27 +42,44 @@ export function createSpiremoltModel() {
     k.scatter({ count: buds.length * 2, geometry: new THREE.BoxGeometry(1, 1, 1), material: lit, place: (i, t, p, q, s) => {
       const b = buds[i >> 1], f = (i & 1) ? 0.7 : 0.4; spine(b.u, t, pos); p.copy(pos).add(v(b.dx, width(b.u) * 0.85 + b.h * f, b.dz)); s.set(b.r * 2.1, 0.25, b.r * 2.1);
     } });
-    // Head: mirrored wedge with lensed eyes and mandibles.
+    // Head: a mirrored wedge. Source B describes no eyes or mandibles, so none are added.
     const head = new THREE.Group();
     k.anatomy.add(head);
     const skull = k.mesh(new THREE.ConeGeometry(2.6, 6, 6).rotateX(-Math.PI / 2), plate, head);
     skull.position.z = -2.4;
     skull.scale.set(1, 0.6, 1);
-    const mandibles = [];
-    for (const sx of [-1, 1]) {
-      const m = k.mesh(new THREE.ConeGeometry(0.35, 3.6, 5).rotateX(-Math.PI / 2), under, head);
-      m.position.set(sx * 1.4, -0.7, -4.6);
-      mandibles.push({ m, sx });
-      for (let e = 0; e < 3; e++) { const lens = k.mesh(new THREE.SphereGeometry(0.32, 10, 8), k.glow(0x9fd6ff, 1), head); lens.position.set(sx * (0.9 + e * 0.35), 0.75, -3.2 + e * 0.6); }
-    }
     const tmp = new THREE.Vector3(), ahead = new THREE.Vector3(), look = new THREE.Vector3();
     k.onUpdate((t) => {
       spine(0, t, tmp); spine(0.03, t, ahead);
       head.position.copy(tmp);
       head.lookAt(look.copy(tmp).multiplyScalar(2).sub(ahead));
       head.rotateY(Math.PI);
-      for (const { m, sx } of mandibles) m.rotation.y = sx * (0.2 + 0.15 * Math.sin(t * 2));
     });
+    // Source B: "It sheds translucent husks that harden into new spires, balconies, and observation
+    // growths where they land." Each husk peels from a dorsal plate, falls, lands, and hardens into a
+    // spire that holds for a while before the cycle repeats elsewhere along the body.
+    const husk = k.std(0xf4efe4, { opacity: 0.45, rough: 0.15, metal: 0.3, emissive: 0x6a6252, ei: 0.3, side: THREE.DoubleSide });
+    const hardened = k.std(0xe3dccd, { metal: 0.55, rough: 0.22, emissive: 0x2a261e, ei: 0.3 });
+    const HUSKS = 6, hrand = rng(3940), husks = Array.from({ length: HUSKS }, (_, i) => ({ u: 0.2 + (i / HUSKS) * 0.7, side: i % 2 ? 1 : -1, phase: hrand(), h: 5 + hrand() * 7 }));
+    const bodyAt = new THREE.Vector3(), landAt = new THREE.Vector3();
+    // Landing spots are fixed on the ground beneath the rest pose; the husk itself peels from the live body.
+    const huskState = (i, t) => { const hk = husks[i], c = (t * 0.07 + hk.phase) % 1; spine(hk.u, t, bodyAt); spine(hk.u, 0, landAt); return { hk, c }; };
+    k.scatter({ count: HUSKS, geometry: new THREE.CylinderGeometry(1, 1, 1, 8, 1, true, 0, Math.PI).rotateZ(Math.PI / 2), material: husk, place: (i, t, p, q, s) => {
+      const { hk, c } = huskState(i, t);
+      // 0-0.15 peeling on the back, 0.15-0.35 falling, then gone (it has become the spire below).
+      if (c > 0.35) { s.setScalar(0.001); return; }
+      const fall = Math.max(0, (c - 0.15) / 0.2), w = width(hk.u);
+      const fromX = bodyAt.x + hk.side * w * 0.4, toX = landAt.x + hk.side * (w * 0.4 + 5), fromY = bodyAt.y + w * 0.9;
+      p.set(fromX + (toX - fromX) * fall, fromY * (1 - fall * fall), bodyAt.z + (landAt.z - bodyAt.z) * fall);
+      q.setFromAxisAngle(FORWARD, hk.side * (0.4 + fall * 2.2));
+      s.set(w * 0.9, w * 0.6, segLen * 0.9);
+    } });
+    k.scatter({ count: HUSKS, geometry: new THREE.CylinderGeometry(0.35, 1, 1, 6).translate(0, 0.5, 0), material: hardened, place: (i, t, p, q, s) => {
+      const { hk, c } = huskState(i, t);
+      const grow = c < 0.35 ? 0 : Math.min(1, (c - 0.35) / 0.15), fade = c > 0.92 ? (1 - c) / 0.08 : 1;
+      p.set(landAt.x + hk.side * (width(hk.u) * 0.4 + 5), 0, landAt.z);
+      s.set(1.4, hk.h * grow * fade + 0.001, 1.4);
+    } });
     // Survey glints: drifting signal motes rising off the spires.
     k.motes({ count: 120, color: 0xffd9a0, size: 0.45, opacity: 0.7, fn: (i, t, o) => {
       const b = buds[i % buds.length], f = (t * 0.25 + i * 0.137) % 1;

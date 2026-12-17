@@ -1,7 +1,7 @@
 // Terragullet (DRK-019): original procedural model for DRAXIS, 2026-12-17.
 // Basis: owner-approved Starsilk plate 019 and dossier drk-terragullet — a lumbering, jawless
 // worm with rotating grinders and bio-compost chambers that leaves terraformed belts behind it.
-import { THREE, residentModel, rng, v } from './kit.js';
+import { THREE, residentModel, rng, v, UP } from './kit.js';
 
 const LENGTH = 50, SEGMENTS = 16, R = 4.4;
 
@@ -55,11 +55,26 @@ export function createTerragulletModel() {
       maw.rotateY(Math.PI);
       rings.forEach((ring, r) => { ring.rotation.z = t * (r % 2 ? 0.9 : -0.7) * (1 + r * 0.3); });
     });
-    // The terraformed belt left behind: rows of luminous coded wheat.
-    const rand = rng(1919);
-    const crops = Array.from({ length: 160 }, (_, i) => ({ x: (rand() - 0.5) * 16, z: LENGTH * 0.45 + rand() * 18, h: 0.8 + rand() * 1.6 }));
-    k.scatter({ count: crops.length, geometry: new THREE.ConeGeometry(0.22, 1, 4), material: compost, parent: k.effects, place: (i, t, p, q, s) => {
-      const c = crops[i]; p.set(c.x, c.h / 2, c.z); s.set(1, c.h * (0.9 + 0.1 * Math.sin(t * 1.5 + i)), 1);
+    // Source B: "The ground beneath it crumbles, consumed and excreted as glowing loam. Glyphs form
+    // in its waste-trails." A loam belt trails behind the tail; glyph marks surface in it in sequence.
+    const loam = k.std(0x2b2012, { emissive: 0x6fd13a, ei: 0.35, rough: 1, metal: 0 });
+    const trail = k.mesh(new THREE.BoxGeometry(14, 0.3, 22), loam, k.anatomy);
+    trail.position.set(0, 0.15, LENGTH * 0.5 + 11);
+    const rand = rng(1919), glyphs = [];
+    for (let row = 0; row < 7; row++) for (let col = 0; col < 4; col++) {
+      // Each glyph is a small cluster of strokes: bars and hooks in a 3x3 cell.
+      const strokes = [];
+      for (let k2 = 0; k2 < 3 + Math.floor(rand() * 3); k2++) strokes.push({ x: Math.floor(rand() * 3) - 1, z: Math.floor(rand() * 3) - 1, vertical: rand() > 0.5 });
+      glyphs.push({ x: -4.8 + col * 3.2, z: LENGTH * 0.5 + 2.5 + row * 2.9, strokes, phase: row * 0.6 + col * 0.15 });
+    }
+    const strokes = glyphs.flatMap((g, gi) => g.strokes.map((st) => ({ g: gi, ...st })));
+    k.scatter({ count: strokes.length, geometry: new THREE.BoxGeometry(1, 0.1, 0.22), material: k.glow(0xb6ff6a, 0.9), parent: k.effects, place: (i, t, p, q, s) => {
+      const st = strokes[i], g = glyphs[st.g];
+      // Glyphs surface in sequence behind the worm, then fade back into the loam.
+      const life = (t * 0.25 - g.phase) % 4.2, shown = life > 0 && life < 3.2 ? Math.min(1, life * 2, (3.2 - life) * 2) : 0;
+      p.set(g.x + st.x * 0.7, 0.33, g.z + st.z * 0.7);
+      q.setFromAxisAngle(UP, st.vertical ? Math.PI / 2 : 0);
+      s.set(0.75 * shown + 0.001, 1, shown + 0.001);
     } });
     k.motes({ count: 160, color: 0xa8ff70, size: 0.45, opacity: 0.7, fn: (i, t, o) => {
       const f = (t * 0.3 + i * 0.173) % 1;

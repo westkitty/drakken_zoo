@@ -29,10 +29,15 @@ export function createAbyssorielModel() {
         offset: (u) => { const w = width(0.06 + u * 0.88); return v(row * w * 0.45, w * 0.4, 0); },
         scale: (u, t, i) => { const w = width(0.06 + u * 0.88); return v(1 + w * 0.1, (row === 0 ? 2.4 : 1.3) * w * heights[i + (row + 1) * SEGMENTS], 1 + w * 0.1); } });
     }
+    // Source B: "Its spine glows with dim barcode fissures." Thin cold bars of irregular width down the keel.
+    const fissure = k.std(0x05080c, { emissive: 0x5fa8ff, ei: 0.4, rough: 0.4 });
+    const frand = rng(2223), fwidths = Array.from({ length: 40 }, () => (frand() > 0.3 ? 0.15 + frand() * 0.6 : 0.01));
+    k.chain({ count: 40, geometry: new THREE.BoxGeometry(1, 0.12, 1), material: fissure, path: (u, t, o) => spine(0.04 + u * 0.9, t, o),
+      offset: (u) => v(0, width(0.04 + u * 0.9) * 0.47, 0), scale: (u, t, i) => v(width(0.04 + u * 0.9) * 0.2, 1, fwidths[i]) });
     // Buttress arches underneath, glowing with hydrothermal heat.
     k.chain({ count: 12, geometry: new THREE.TorusGeometry(1, 0.08, 5, 16, Math.PI), material: vent, path: (u, t, o) => spine(0.12 + u * 0.7, t, o),
       offset: (u) => v(0, -width(0.12 + u * 0.7) * 0.2, 0), roll: () => Math.PI, scale: (u) => width(0.12 + u * 0.7) * 0.85 });
-    // Crowned head with red pressure slits.
+    // Crowned head; the jaws below unfold downward.
     const head = new THREE.Group();
     k.anatomy.add(head);
     const skull = k.mesh(new THREE.SphereGeometry(1, 14, 10), glass, head);
@@ -43,10 +48,21 @@ export function createAbyssorielModel() {
       spike.position.set((i - 3) * 0.9, 1.6, -1.5 - Math.abs(i - 3) * 0.3);
       spike.rotation.x = 0.5;
     }
-    for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) {
-      const slit = k.mesh(new THREE.BoxGeometry(0.12, 0.12, 1.3), k.glow(0xff4020, 1), head);
-      slit.position.set(sx * (2.6 - i * 0.25), 0.35, -5.5 + i * 1.1);
+    // Source B: "its jaws unfold like a trench opening downward into red bioluminescent depth."
+    // Four jaw plates hinge at the underside of the skull and fold down around a red-lit throat.
+    const jaws = [];
+    for (let j = 0; j < 4; j++) {
+      const hinge = new THREE.Group();
+      const a = (j / 4) * Math.PI * 2 + Math.PI / 4;
+      hinge.position.set(Math.cos(a) * 1.4, -1.2, -4 + Math.sin(a) * 1.8);
+      head.add(hinge);
+      const plate = k.mesh(new THREE.BoxGeometry(1.8, 0.35, 3.4), ridge, hinge);
+      plate.position.set(Math.cos(a) * 0.9, 0, Math.sin(a) * 1.4);
+      plate.rotation.y = -a;
+      jaws.push({ hinge, a });
     }
+    const depth = k.mesh(new THREE.CylinderGeometry(1.6, 0.3, 4, 12, 1, true), k.glow(0xff2a10, 0.85), head);
+    depth.position.set(0, -2.6, -4);
     const tmp = new THREE.Vector3(), ahead = new THREE.Vector3(), look = new THREE.Vector3();
     k.onUpdate((t) => {
       spine(0, t, tmp); spine(0.03, t, ahead);
@@ -54,6 +70,10 @@ export function createAbyssorielModel() {
       head.lookAt(look.copy(tmp).multiplyScalar(2).sub(ahead));
       head.rotateY(Math.PI);
       vent.emissiveIntensity = 1.3 + 0.5 * Math.sin(t * 1.3);
+      const unfold = 0.25 + 0.55 * Math.max(0, Math.sin(t * 0.35));
+      for (const { hinge, a } of jaws) { hinge.rotation.x = Math.sin(a) * unfold; hinge.rotation.z = -Math.cos(a) * unfold; }
+      depth.scale.y = 0.3 + unfold;
+      fissure.emissiveIntensity = 0.35 + 0.25 * Math.sin(t * 0.8);
     });
     // Hydrothermal embers rising from the vents beneath the hull.
     k.motes({ count: 220, color: 0xff5a2a, size: 0.55, opacity: 0.8, fn: (i, t, o) => {

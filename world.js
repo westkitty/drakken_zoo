@@ -128,8 +128,10 @@ export function createWorld(canvas){
      box(side*53.5,h-.25,z,13,.5,26,lightStone);
      for(const dz of [-13,13]){
        const rail=mesh(boxGeo,bronze,side*33,h/2+1.05,z+dz);rail.scale.set(Math.hypot(28,h),.28,.28);rail.rotation.z=angle;
-       box(side*53.5,h+1.1,z+dz,13,.26,.26,bronze);
-       for(let q=0;q<7;q++){const d=19+q*6,hh=Math.min(h,Math.max(0,(d-19)/28*h));box(side*d,hh/2,z+dz,1.2,Math.max(.2,hh),1.2,stone);box(side*d,hh+.7,z+dz,.25,1.4,.25,bronze);}
+       // Gridsaint's gallery opens on its +z side onto the acknowledgment gantry (x -50.5 to -60).
+       const gantryGap=s.id==='038'&&dz>0;
+       if(gantryGap)box(side*48.75,h+1.1,z+dz,3.5,.26,.26,bronze);else box(side*53.5,h+1.1,z+dz,13,.26,.26,bronze);
+       for(let q=0;q<7;q++){const d=19+q*6;if(gantryGap&&d>50)continue;const hh=Math.min(h,Math.max(0,(d-19)/28*h));box(side*d,hh/2,z+dz,1.2,Math.max(.2,hh),1.2,stone);box(side*d,hh+.7,z+dz,.25,1.4,.25,bronze);}
      }
      for(const d of [24,34,44,54])for(const dz of [-9,9]){const hh=Math.min(h,(d-19)/28*h);box(side*d,hh/2,z+dz,2,hh,2,stone);}
      box(side*60.3,h+1.3,z,.16,.11,26,pale);box(side*60.3,h+.55,z,.12,.1,26,bronze);for(let k=-12;k<=12;k+=3)box(side*60.3,h+.65,z+k,.18,1.3,.18,bronze);
@@ -735,13 +737,21 @@ export function createWorld(canvas){
    const line=mesh(new T.TubeGeometry(path,12,.075,5,false),lineOff,0,0,0,city);lineMeshes.push({a,b,line});
  }
  const pylon=mesh(new T.CylinderGeometry(.75,2.5,33,8),bronze,0,16.5,0,city);const collar=mesh(new T.TorusGeometry(5,.75,8,24),gold,0,27,0,city);collar.rotation.x=Math.PI/2;
- sign('NETWORK TEST CITY','ISOLATED ANALOGUE / NO SPECIMEN',-63,19,cz+23,Math.PI/2,16);
+ sign('NETWORK TEST CITY','ISOLATED ANALOGUE / SPECIMEN 038 SUSPENDED ABOVE',-63,19,cz+23,Math.PI/2,16);
  // Physical transmission infrastructure makes the miniature city legible in context.
  for(let q=0;q<7;q++){const zz=cz-27+q*9;
   box(-140,13,zz,3,26,2,steel);box(-140,26,zz,6,1.2,3.4,bronze);
   for(let k=0;k<3;k++)cyl(-140,26.5+k*.55,zz,.75,.23,ceramic);
  }
  box(-140,27.8,cz,3.8,.8,65,slate);
+ // Acknowledgment gantry (feature 054): a 12 m walkway from the civic gallery through the canyon between
+ // district rows (z 141-147) to within ~20 m of Gridsaint's suspended spine. Walkable bounds are in
+ // simulation.js; beyond x = -61 they, not collision boxes, keep visitors on the deck.
+ box(-85.5,11.75,144,77,.5,6,lightStone);box(-55,11.75,140.5,10,.5,3.2,lightStone);
+ for(const zz of [141.15,146.85]){const from=zz<144?-61:-47;box((from-124)/2,13.1,zz,from+124,.26,.26,bronze);}
+ box(-124.1,13.1,144,.26,.26,6,bronze);
+ for(let gx=-66;gx>=-122;gx-=14)for(const zz of [141.6,146.4])box(gx,5.8,zz,.7,11.6,.7,steel);
+ sign('ACKNOWLEDGMENT GANTRY','038 / CLOSE OBSERVATION',-62,15.2,147.2,Math.PI,7);
  box(-70,1,cz,9,2,62,dark);for(let q=0;q<10;q++)box(-70,2.15,cz-27+q*6,5,.22,.55,bronze);
  for(let q=0;q<4;q++){const zz=cz-25+q*16;box(-74,.6,zz,4,1.2,3.6,oxide);box(-74,1.45,zz,3.4,.5,3.1,steel);}
  // Slow maintenance carriage moves along real rails, not in visitor circulation.
@@ -757,11 +767,13 @@ export function createWorld(canvas){
  for(const {geo,m,items} of staticInstances.values()){const im=new T.InstancedMesh(geo,m,items.length);for(let i=0;i<items.length;i++)im.setMatrixAt(i,items[i]);im.instanceMatrix.needsUpdate=true;im.computeBoundingSphere();im.castShadow=true;im.receiveShadow=true;scene.add(im);}
  city.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.material!==lineOn&&o.material!==lineOff){o.castShadow=true;o.receiveShadow=true;}});renderer.shadowMap.needsUpdate=true;
  const residents=createResidents(scene,SITES);
+ {const tv=(x,y,z)=>new T.Vector3(x,y,z);
+  residents.setCity(COORDS.map(({x,z},i)=>tv(cx+x,heights[i]+2.5,cz+z)),[0,2,4,6,1,5].map(q=>tv(-140,27,cz-27+q*9)).concat([tv(cx,33,cz)]));}
  let currentQuality='balanced';function resize(){const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,currentQuality==='low'?1:currentQuality==='high'?1.75:1.25));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  function lighting(mode,calm){const night=mode==='night';quietMotion=calm;scene.background.setHex(night?0x263547:0xa5afb2);scene.fog.color.copy(scene.background);
  skyUniforms.horizon.value.copy(scene.background);skyUniforms.zenith.value.setHex(night?0x101928:0x253448);skyUniforms.sunlight.value.setHex(night?0x34445c:0xf1c99a);
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
- function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
+ function network(s,visible){residents.network(s.links,visible);for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;residents.setQuality(v);renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,readResidents:()=>residents.read(),residentBudget:()=>residents.budget(),lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,setFrequency,readFrequencyGeometry,setGrammar,readGrammarGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},capturePrint(){renderer.render(scene,camera);const print=document.createElement('canvas');print.width=Math.min(640,canvas.width);print.height=Math.max(1,Math.round(print.width*canvas.height/canvas.width));if(print.height>640){print.width=Math.max(1,Math.round(print.width*640/print.height));print.height=640;}const ctx=print.getContext('2d');if(!ctx)throw Error('Contact print unavailable');ctx.drawImage(canvas,0,0,print.width,print.height);for(const q of [.72,.5,.3]){const image=print.toDataURL('image/jpeg',q);if(image.length<=120000)return image;}throw Error('Contact print exceeds storage budget')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,readResidents:()=>residents.read(),readGridsaint:()=>residents.readGridsaint(),residentBudget:()=>residents.budget(),lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,setFrequency,readFrequencyGeometry,setGrammar,readGrammarGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},capturePrint(){renderer.render(scene,camera);const print=document.createElement('canvas');print.width=Math.min(640,canvas.width);print.height=Math.max(1,Math.round(print.width*canvas.height/canvas.width));if(print.height>640){print.width=Math.max(1,Math.round(print.width*640/print.height));print.height=640;}const ctx=print.getContext('2d');if(!ctx)throw Error('Contact print unavailable');ctx.drawImage(canvas,0,0,print.width,print.height);for(const q of [.72,.5,.3]){const image=print.toDataURL('image/jpeg',q);if(image.length<=120000)return image;}throw Error('Contact print exceeds storage budget')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

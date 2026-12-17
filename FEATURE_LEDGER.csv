@@ -1,76 +1,76 @@
 id,requirement,status,evidence_or_limit
-001,Subsurface movement mapping,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-002,Tectonic test bed,PARTIALLY IMPLEMENTED,Thirty-cell equal-area geological test bed; no tectonic organism or real fault simulation
-003,Lavaflow transformation,PARTIALLY IMPLEMENTED,Conservative mobile basalt redistribution and actual changed surface heights; simplified model
-004,Geological cross-section,PARTIALLY IMPLEMENTED,"Selectable cross-section of original strata, mobile material and stabilized deposit"
-005,Basalt stabilization,PARTIALLY IMPLEMENTED,Persistent cooled deposits retain surface height and buried-marker state; no specimen
-006,Beneath-Titan gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-007,Seismic frequency analysis,PARTIALLY IMPLEMENTED,Three fictional excitation modes and measured response traces; no calibrated seismic frequency analysis
-008,Resonance targeting,PARTIALLY IMPLEMENTED,Selectable driver plate and abstract input modes; no creature targeting
-009,Fault propagation,PARTIALLY IMPLEMENTED,"Coupled-plate propagation, persistent joint separation and geometric disconnection; no real geological fault solver"
-010,Geological reconstruction,PARTIALLY IMPLEMENTED,Reconstruct apparatus while retaining last measurements; no historical or planetary reconstruction
-011,Structural comparison,PARTIALLY IMPLEMENTED,"Paired trial response and connectivity comparison, including damping"
-012,Deep resonance gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-013,Atmospheric moisture,PARTIALLY IMPLEMENTED,"Eighteen bounded atmospheric sample volumes; normalized moisture inventory, not calibrated weather or a creature"
-014,Evaporation control,PARTIALLY IMPLEMENTED,Selectable evaporation source and input strength; closed model conservation
-015,Directed precipitation,PARTIALLY IMPLEMENTED,"Directed transfer, condensation and collected rainfall across six catchments; no real meteorology"
-016,Floodplain transformation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-017,Storm tracking,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-018,Storm observation bridge,PARTIALLY IMPLEMENTED,"12 m atmospheric observation bridge and animated rain analogue, not an actual specimen storm"
-019,Pressure visualization,PARTIALLY IMPLEMENTED,Eighteen pressure chambers with physical volume-height indication and conserved model inventory
-020,Airflow tracers,PARTIALLY IMPLEMENTED,"33 signed transfer-vector links; geometry driven by measured model flux, not real air particles"
-021,Encoded gusts,PARTIALLY IMPLEMENTED,Reversible alternating driver pulses; no actual encoded Drakken command semantics
-022,Vortex demonstration,PARTIALLY IMPLEMENTED,Eight-edge directed circulation analogue; not a three-dimensional vortex solver
-023,Atmospheric response,PARTIALLY IMPLEMENTED,Abstract pressure redistribution and selectable vertical isolation; persistent final state
-024,Weather elevator,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-025,Spore dispersal,PARTIALLY IMPLEMENTED,Local neighbor propagation of introduced seedlings; no actual Drakken spores
-026,Ecological substrate,PARTIALLY IMPLEMENTED,Selectable bare substrate and isolation partitions in 30-plot model
-027,Persistent vegetation,PARTIALLY IMPLEMENTED,Persistent physical vegetation stages and save restoration; no specimen
-028,Root network,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-029,Ecological succession,PARTIALLY IMPLEMENTED,"Deterministic succession, wet-condition replacement of existing cover and drought decline"
-030,Canopy walk,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-031,Substrate delivery,PARTIALLY IMPLEMENTED,Three finite feedstocks with metered delivery to an isolated processing line
-032,Ingestion,PARTIALLY IMPLEMENTED,"Visible staged hopper, intake and processor transfers; no creature ingestion"
-033,Molecular transformation,PARTIALLY IMPLEMENTED,Conserved fictional provenance conversion into soil and residue; no real molecular chemistry
-034,Output soil,PARTIALLY IMPLEMENTED,Six physical output beds with persistent deposited soil composition
-035,Germination,PARTIALLY IMPLEMENTED,Bounded moisture and composition-dependent germination index with persistent visible growth; no real ecology
-036,Processing anatomy,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-037,Hadal descent,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-038,Three-dimensional sonar,PARTIALLY IMPLEMENTED,63 vertical ray soundings against actual synthetic relief; not acoustic propagation or living specimen
-039,Hydrothermal vents,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-040,Pressure instrumentation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-041,Mineral chimneys,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-042,Deepwater ecology,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-043,Glacial advance,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-044,Freshwater sequestration,PARTIALLY IMPLEMENTED,Closed-loop water-equivalent sequestration demonstrated; living specimen absent
-045,Meltfront monitoring,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-046,Watershed simulation,PARTIALLY IMPLEMENTED,Conserved five-cell water-budget and service allocation model; not a full watershed
-047,Glacial gallery,PARTIALLY IMPLEMENTED,Eight-meter raised hydrological observation gallery; no living specimen
-048,Bounded thaw,PARTIALLY IMPLEMENTED,Bounded reversible thaw in isolated water-budget model; actual environmental transformation pending
-049,Power lattice,PARTIALLY IMPLEMENTED,Synthetic network topology shown; living specimen absent
-050,District power routing,PARTIALLY IMPLEMENTED,Priority/load/supply controls on isolated analogue
-051,Network response,PARTIALLY IMPLEMENTED,Two feeder trees and actual reconfiguration; no creature
-052,Selective illumination,PARTIALLY IMPLEMENTED,City window materials and allocated loads change; analogue only
+001,Subsurface movement mapping,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+002,Tectonic test bed,PARTIALLY IMPLEMENTED,"Thirty-cell equal-area geological test bed; no tectonic organism or real fault simulation [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+003,Lavaflow transformation,PARTIALLY IMPLEMENTED,"Conservative mobile basalt redistribution and actual changed surface heights; simplified model [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+004,Geological cross-section,PARTIALLY IMPLEMENTED,"Selectable cross-section of original strata, mobile material and stabilized deposit [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+005,Basalt stabilization,PARTIALLY IMPLEMENTED,"Persistent cooled deposits retain surface height and buried-marker state; no specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+006,Beneath-Titan gallery,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+007,Seismic frequency analysis,PARTIALLY IMPLEMENTED,"Three fictional excitation modes and measured response traces; no calibrated seismic frequency analysis [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+008,Resonance targeting,PARTIALLY IMPLEMENTED,"Selectable driver plate and abstract input modes; no creature targeting [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+009,Fault propagation,PARTIALLY IMPLEMENTED,"Coupled-plate propagation, persistent joint separation and geometric disconnection; no real geological fault solver [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+010,Geological reconstruction,PARTIALLY IMPLEMENTED,"Reconstruct apparatus while retaining last measurements; no historical or planetary reconstruction [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+011,Structural comparison,PARTIALLY IMPLEMENTED,"Paired trial response and connectivity comparison, including damping [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+012,Deep resonance gallery,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+013,Atmospheric moisture,PARTIALLY IMPLEMENTED,"Eighteen bounded atmospheric sample volumes; normalized moisture inventory, not calibrated weather or a creature [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+014,Evaporation control,PARTIALLY IMPLEMENTED,"Selectable evaporation source and input strength; closed model conservation [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+015,Directed precipitation,PARTIALLY IMPLEMENTED,"Directed transfer, condensation and collected rainfall across six catchments; no real meteorology [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+016,Floodplain transformation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+017,Storm tracking,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+018,Storm observation bridge,PARTIALLY IMPLEMENTED,"12 m atmospheric observation bridge and animated rain analogue, not an actual specimen storm [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+019,Pressure visualization,PARTIALLY IMPLEMENTED,"Eighteen pressure chambers with physical volume-height indication and conserved model inventory [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+020,Airflow tracers,PARTIALLY IMPLEMENTED,"33 signed transfer-vector links; geometry driven by measured model flux, not real air particles [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+021,Encoded gusts,PARTIALLY IMPLEMENTED,"Reversible alternating driver pulses; no actual encoded Drakken command semantics [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+022,Vortex demonstration,PARTIALLY IMPLEMENTED,"Eight-edge directed circulation analogue; not a three-dimensional vortex solver [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+023,Atmospheric response,PARTIALLY IMPLEMENTED,"Abstract pressure redistribution and selectable vertical isolation; persistent final state [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+024,Weather elevator,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+025,Spore dispersal,PARTIALLY IMPLEMENTED,"Local neighbor propagation of introduced seedlings; no actual Drakken spores [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+026,Ecological substrate,PARTIALLY IMPLEMENTED,"Selectable bare substrate and isolation partitions in 30-plot model [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+027,Persistent vegetation,PARTIALLY IMPLEMENTED,"Persistent physical vegetation stages and save restoration; no specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+028,Root network,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+029,Ecological succession,PARTIALLY IMPLEMENTED,"Deterministic succession, wet-condition replacement of existing cover and drought decline [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+030,Canopy walk,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+031,Substrate delivery,PARTIALLY IMPLEMENTED,"Three finite feedstocks with metered delivery to an isolated processing line [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+032,Ingestion,PARTIALLY IMPLEMENTED,"Visible staged hopper, intake and processor transfers; no creature ingestion [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+033,Molecular transformation,PARTIALLY IMPLEMENTED,"Conserved fictional provenance conversion into soil and residue; no real molecular chemistry [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+034,Output soil,PARTIALLY IMPLEMENTED,"Six physical output beds with persistent deposited soil composition [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+035,Germination,PARTIALLY IMPLEMENTED,"Bounded moisture and composition-dependent germination index with persistent visible growth; no real ecology [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+036,Processing anatomy,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+037,Hadal descent,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+038,Three-dimensional sonar,PARTIALLY IMPLEMENTED,"63 vertical ray soundings against actual synthetic relief; not acoustic propagation or living specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+039,Hydrothermal vents,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+040,Pressure instrumentation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+041,Mineral chimneys,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+042,Deepwater ecology,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+043,Glacial advance,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+044,Freshwater sequestration,PARTIALLY IMPLEMENTED,"Closed-loop water-equivalent sequestration demonstrated; living specimen absent [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+045,Meltfront monitoring,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+046,Watershed simulation,PARTIALLY IMPLEMENTED,"Conserved five-cell water-budget and service allocation model; not a full watershed [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+047,Glacial gallery,PARTIALLY IMPLEMENTED,"Eight-meter raised hydrological observation gallery; no living specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+048,Bounded thaw,PARTIALLY IMPLEMENTED,"Bounded reversible thaw in isolated water-budget model; actual environmental transformation pending [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+049,Power lattice,IMPLEMENTED AND VERIFIED,Live test-network links drawn in the city and mirrored as Gridsaint's flickering grid diagram; browser check asserts the diagram carries the live links
+050,District power routing,IMPLEMENTED AND VERIFIED,"District selection, load, priority and supply routing on the isolated test network; browser smoke check verifies capacity and reconfiguration"
+051,Network response,IMPLEMENTED AND VERIFIED,"Feeder reconfiguration re-energises districts through Gridsaint, which discharges an arc into each relit district; browser check asserts one arc per relit district"
+052,Selective illumination,IMPLEMENTED AND VERIFIED,"Districts light and darken by allocation and transfer; Gridsaint's power follows the lit fraction (blackout 0.30, restored 0.75 in browser check)"
 053,Dependency analyzer,PARTIALLY IMPLEMENTED,Graph path analyzer; synthetic services only
-054,Gridsaint acknowledgment gallery,PARTIALLY IMPLEMENTED,12 m elevated observation gallery; no specimen acknowledgment
-055,Architectural growth,PARTIALLY IMPLEMENTED,"Sixteen physically growing building lots, seven bounded levels each; fictional apparatus, no specimen"
-056,Urban substrate,PARTIALLY IMPLEMENTED,Closed 240-unit construction substrate budget
-057,Husk deposition,PARTIALLY IMPLEMENTED,Persistent passage husk deposits physically obstruct 24-link urban network; collection conserves material
-058,Persistent skyline,PARTIALLY IMPLEMENTED,Persistent physical skyline and exact save/reload of lot levels and access
-059,Observation tower,PARTIALLY IMPLEMENTED,24 m raised urban observation gallery with downward view; not an actual specimen tower
-060,Urban comparison,PARTIALLY IMPLEMENTED,"Before/current built and reachable floor comparison, collection and reclamation"
-061,Spatial frequencies,PARTIALLY IMPLEMENTED,Three selectable spatial relay paths and three normalized bands; not real radio or a specimen
-062,Isolated signal transmission,PARTIALLY IMPLEMENTED,Isolated signed 12-symbol transmission to a selected receiver; fictional pulse apparatus
-063,Communication interference,PARTIALLY IMPLEMENTED,Deterministic signed reception with phase and harmonic interference; actual decoded symbols and comparison
-064,Harmonic dust,PARTIALLY IMPLEMENTED,"Four selectable harmonic dust levels, visible dust and bounded interference; not actual stellar matter"
-065,Signal recovery,PARTIALLY IMPLEMENTED,"Reference-phase compensation and known-interferer subtraction; paired readings, not real communications engineering"
-066,Orbital proximity,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-067,Spoken-language visualization,PARTIALLY IMPLEMENTED,"Visible staged three-token source statement, interpretation and output; no live spoken audio or natural-language analysis"
-068,Vocabulary experiment,PARTIALLY IMPLEMENTED,"Bounded four intents, three actions and three targets; three-token controlled vocabulary"
-069,Semantic transformation,PARTIALLY IMPLEMENTED,"Deterministic institutional transformation explicitly changes non-order intent to order; visible comparison, no actual linguistic power"
-070,Command interpretation,PARTIALLY IMPLEMENTED,"Isolated command evaluation, optional integrity guard and gate actuation; no real command system"
-071,Institutional communication,PARTIALLY IMPLEMENTED,"Selectable faithful reading versus institutional compression, provenance and journal; no canonical Administration semantics"
-072,Silent chamber,PARTIALLY IMPLEMENTED,Selectable silent chamber cuts delivery and renders isolation shutter; not a full walk-in chamber or actual acoustic isolation
+054,Gridsaint acknowledgment gallery,IMPLEMENTED AND VERIFIED,"12 m acknowledgment gantry through the district canyon to ~14 m from Gridsaint's spine; walked through real input and physics, bounded at its end; Gridsaint inclines toward a close visitor (acknowledgment 0.6-0.9 in browser checks)"
+055,Architectural growth,PARTIALLY IMPLEMENTED,"Sixteen physically growing building lots, seven bounded levels each; fictional apparatus, no specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+056,Urban substrate,PARTIALLY IMPLEMENTED,"Closed 240-unit construction substrate budget [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+057,Husk deposition,PARTIALLY IMPLEMENTED,"Persistent passage husk deposits physically obstruct 24-link urban network; collection conserves material [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+058,Persistent skyline,PARTIALLY IMPLEMENTED,"Persistent physical skyline and exact save/reload of lot levels and access [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+059,Observation tower,PARTIALLY IMPLEMENTED,"24 m raised urban observation gallery with downward view; not an actual specimen tower [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+060,Urban comparison,PARTIALLY IMPLEMENTED,"Before/current built and reachable floor comparison, collection and reclamation [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+061,Spatial frequencies,PARTIALLY IMPLEMENTED,"Three selectable spatial relay paths and three normalized bands; not real radio or a specimen [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+062,Isolated signal transmission,PARTIALLY IMPLEMENTED,"Isolated signed 12-symbol transmission to a selected receiver; fictional pulse apparatus [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+063,Communication interference,PARTIALLY IMPLEMENTED,"Deterministic signed reception with phase and harmonic interference; actual decoded symbols and comparison [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+064,Harmonic dust,PARTIALLY IMPLEMENTED,"Four selectable harmonic dust levels, visible dust and bounded interference; not actual stellar matter [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+065,Signal recovery,PARTIALLY IMPLEMENTED,"Reference-phase compensation and known-interferer subtraction; paired readings, not real communications engineering [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+066,Orbital proximity,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+067,Spoken-language visualization,PARTIALLY IMPLEMENTED,"Visible staged three-token source statement, interpretation and output; no live spoken audio or natural-language analysis [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+068,Vocabulary experiment,PARTIALLY IMPLEMENTED,"Bounded four intents, three actions and three targets; three-token controlled vocabulary [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+069,Semantic transformation,PARTIALLY IMPLEMENTED,"Deterministic institutional transformation explicitly changes non-order intent to order; visible comparison, no actual linguistic power [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+070,Command interpretation,PARTIALLY IMPLEMENTED,"Isolated command evaluation, optional integrity guard and gate actuation; no real command system [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+071,Institutional communication,PARTIALLY IMPLEMENTED,"Selectable faithful reading versus institutional compression, provenance and journal; no canonical Administration semantics [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
+072,Silent chamber,PARTIALLY IMPLEMENTED,"Selectable silent chamber cuts delivery and renders isolation shutter; not a full walk-in chamber or actual acoustic isolation [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
 073,Arrival complex,PARTIALLY IMPLEMENTED,Monumental arrival portico; archival complex not complete
 074,Central research hub,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 075,Exterior observation loops,PARTIALLY IMPLEMENTED,Connected public axis and branches; full exterior loops pending
@@ -84,60 +84,60 @@ id,requirement,status,evidence_or_limit
 083,Telescope stations,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 084,Capture methodology museum,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 085,Portable binoculars,IMPLEMENTED BUT NOT FULLY VERIFIED,FOV magnification control implemented; not separately browser-tested
-086,Anatomical scanner,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+086,Anatomical scanner,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 087,Persistent photography,PARTIALLY IMPLEMENTED,Full PNG download requested and bounded latest per-precinct architectural JPEG contact prints persist through reload; original full-resolution gallery storage not implemented
 088,Environmental samples,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-089,3D anatomical exhibits,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+089,3D anatomical exhibits,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 090,Persistent journal,IMPLEMENTED AND VERIFIED,Record and reload journal in Brave
 091,Scale measurement,PARTIALLY IMPLEMENTED,"World-space meter coordinates, no anatomical measurement"
-092,Signal cataloging,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+092,Signal cataloging,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 093,Remote cameras,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-094,Behavior tagging,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+094,Behavior tagging,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 095,Contextual interactions,PARTIALLY IMPLEMENTED,Shared contextual inspect interface for surveys and lab
 096,Scientific demonstrations,PARTIALLY IMPLEMENTED,"Twelve isolated experiments: electrical distribution, freshwater availability, hydrographic measurement, replacement ecology, geology, resonance, moisture, pressure, substrate, urban growth, signal transmission and controlled grammar"
-097,Activity schedules,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-098,Distinct behavior,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-099,Persistent awareness,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-100,Visitor acknowledgment,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-101,Interaction memory,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-102,Facility signal response,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-103,Rest configurations,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-104,Environmental preferences,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-105,Maintenance behavior,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-106,Anticipation and recovery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-107,Investigate changes,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-108,Rare events,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+097,Activity schedules,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+098,Distinct behavior,PARTIALLY IMPLEMENTED,"Each of the twelve residents has strain-specific procedural motion from its anatomy (e.g. sideways-opening resonator, husk shedding, geometric lightning); no behaviour states except Gridsaint"
+099,Persistent awareness,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+100,Visitor acknowledgment,PARTIALLY IMPLEMENTED,Gridsaint inclines toward a nearby visitor and slows its insulator halos; no other resident acknowledges visitors
+101,Interaction memory,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+102,Facility signal response,PARTIALLY IMPLEMENTED,"Gridsaint responds to the test network: dims in blackout, discharges into relit districts; other residents do not respond to facility signals"
+103,Rest configurations,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+104,Environmental preferences,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+105,Maintenance behavior,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+106,Anticipation and recovery,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+107,Investigate changes,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+108,Rare events,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 109,Individual containment architecture,PARTIALLY IMPLEMENTED,"District-specific proposed infrastructure, not completed containment habitats"
 110,Containment gates,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-111,Stability instrumentation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+111,Stability instrumentation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 112,Protective boundaries,PARTIALLY IMPLEMENTED,Logical public-path limits and visible barriers; full containment not modeled
-113,Containment fields,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+113,Containment fields,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 114,Maintenance galleries,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-115,Specimen transportation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-116,Material delivery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+115,Specimen transportation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+116,Material delivery,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 117,Environmental regulation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-118,Supervised demonstrations,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+118,Supervised demonstrations,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 119,Restricted alternatives,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 120,Operations center,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 121,Lighting cycles,PARTIALLY IMPLEMENTED,"Manual daylight/after-hours, no automatic cycle"
 122,Habitat-specific conditions,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-123,Environmental displacement,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-124,Dynamic specimen shadows,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-125,Distance audio/signals,PARTIALLY IMPLEMENTED,"Opt-in spatially attenuated synthesized electrical tone, no specimen sound"
-126,Structural vibration,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+123,Environmental displacement,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+124,Dynamic specimen shadows,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+125,Distance audio/signals,PARTIALLY IMPLEMENTED,"Gridsaint electrical hum with harmonics, current tremolo and discharge crackles, attenuated by distance and lit fraction; other residents silent"
+126,Structural vibration,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 127,Temperature visualization,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 128,Reactive water,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 129,Reactive vegetation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 130,Ambient life,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-131,Persistent accumulation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+131,Persistent accumulation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 132,Recovery states,PARTIALLY IMPLEMENTED,"Electrical restoration, reversible water-budget cycles and controlled ecological decline; full environmental recovery pending"
-133,Illustrated Compendium,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+133,Illustrated Compendium,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 134,Discovery tracking,PARTIALLY IMPLEMENTED,"Precinct visits saved, not living specimen discovery"
 135,Visitor passport,PARTIALLY IMPLEMENTED,Local research passport tracks all twelve instrument observations and separate physical gallery visits; living specimen and visitor identity absent
-136,Rare encounter collection,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+136,Rare encounter collection,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 137,Photo assignments,PARTIALLY IMPLEMENTED,Twelve actual architectural location-based photography assignments and progress; no living specimen or behavior photography objectives
 138,Scientific assignments,PARTIALLY IMPLEMENTED,"Three thematic four-precinct research circuits with explicit repeat-measurement objectives, progress and same-metric comparisons; no living specimen assignments"
-139,Morphology comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+139,Morphology comparison,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance, moisture, pressure, substrate, urban, signal and grammar decks; additional perspectives pending"
 141,Personal gallery,PARTIALLY IMPLEMENTED,"Local contact-print gallery with twelve precinct slots and one avenue slot, download and return routes; only latest image per slot, no multi-image album"
 142,Achievements,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -167,13 +167,13 @@ id,requirement,status,evidence_or_limit
 166,Terraforming propagation,PARTIALLY IMPLEMENTED,"Electrical graph, conserved water, bounded ecology, mobile basalt, abstract coupled response, closed moisture transport, pressure redistribution, finite substrate conversion, urban growth/access, normalized signal transmission and controlled grammar-to-actuation; broader terraforming propagation pending"
 167,Controlled environmental reset,IMPLEMENTED BUT NOT FULLY VERIFIED,Isolated city reset implemented; not separately browser-tested
 168,Comparative terraforming lab,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-169,Anatomical function isolation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-170,3D cross-sections,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+169,Anatomical function isolation,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+170,3D cross-sections,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 171,Multispectral observation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-172,Macro effect trace,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+172,Macro effect trace,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 173,Observation comparison,IMPLEMENTED AND VERIFIED,Previous/current network observation and per-instrument structured repeat comparisons; all twelve adapters and Brave recording verified
-174,Historical reconstruction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-175,Live specimen timeline,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+174,Historical reconstruction,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+175,Live specimen timeline,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
 176,Hypothesis workbench,PARTIALLY IMPLEMENTED,"Twelve bounded experimental systems with retained previous/current measurements, experiment questions and thematic circuits; general hypothesis editor pending"
 177,Public-information theatre,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 178,Propaganda/archival comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -183,19 +183,19 @@ id,requirement,status,evidence_or_limit
 182,Accountability records,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 183,Blood Eclipse War exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 184,Architecture of Necessity,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-185,Specimen scale walk,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-186,Shadow observatory,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-187,Independent body animation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-188,Structural reaction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-189,Silhouette reveals,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-190,Safe proximity,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-191,Distant event discovery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-192,Specimen acknowledgment,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+185,Specimen scale walk,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+186,Shadow observatory,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+187,Independent body animation,PARTIALLY IMPLEMENTED,"Residents animate body regions independently (jaws, halos, wings, dishes, legs, grinders); not individually verified per strain"
+188,Structural reaction,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+189,Silhouette reveals,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+190,Safe proximity,PARTIALLY IMPLEMENTED,Gridsaint acknowledgment gantry brings visitors close beneath its arm; no other proximity encounter
+191,Distant event discovery,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.
+192,Specimen acknowledgment,PARTIALLY IMPLEMENTED,Gridsaint acknowledgment only (see 100)
 193,58-strain register,IMPLEMENTED AND VERIFIED,All 58 published operating names grouped into eight expanded archive families; two origin nodes separate; searchable filters and evidence detail verified in Brave; no canon or specimen approval implied
-194,Expandable specimen data,PARTIALLY IMPLEMENTED,"Expandable source-based 58-name identity and family register, precinct route and explicit reference/model qualification boundary; full specimen morphology, behavior and provenance schema pending"
-195,Reference art gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-196,Visual continuity comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+194,Expandable specimen data,PARTIALLY IMPLEMENTED,"RESIDENTS manifest with per-model provenance, shared procedural kit, per-precinct placement, and culling/LOD budget; habitat definitions remain code, not data"
+195,Reference art gallery,NOT IMPLEMENTED,Not implemented by owner decision 2026-12-17: reference illustrations remain private; only procedural 3D models are published
+196,Visual continuity comparison,NOT IMPLEMENTED,Not implemented by owner decision 2026-12-17 (see 195)
 197,Ancient/modern exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 198,Genesis exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 199,Personal field atlas,PARTIALLY IMPLEMENTED,"Persistent personal field atlas of twelve instruments, two distinct typed measurements each, context, separate gallery progress and JSON export; living specimen atlas pending"
-200,Great containment panorama,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+200,Great containment panorama,NOT IMPLEMENTED,Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented.

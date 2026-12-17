@@ -19,17 +19,17 @@ const headerChecked=new Set(['Magma Pleuron','Fault-Tongue','Cloudmaw']);
 export const OWNER_APPROVAL=Object.freeze({date:'2026-12-17',scope:'All twelve precinct identities; procedural 3D models only (no reference illustrations published).'});
 export const RESIDENTS=Object.freeze([
  {name:'Magma Pleuron',siteId:'001',module:'drakken/magma-pleuron.js',factory:'createMagmaPleuronModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/MagmaPleuronModel.ts'},
- {name:'Gridsaint',siteId:'038',module:'drakken/gridsaint.js',factory:'createGridsaintModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/GridsaintModel.ts'},
+ {name:'Gridsaint',siteId:'038',module:'drakken/gridsaint-cruciform.js',factory:'createGridsaintCruciformModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 038 and dossier drk-gridsaint; anatomy per Source B integrated compendium'},
  {name:'Lyriboris',siteId:'032',module:'drakken/lyriboris.js',factory:'createLyriborisModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/LyriborisModel.ts'},
- {name:'Fault-Tongue',siteId:'003',module:'drakken/fault-tongue.js',factory:'createFaultTongueModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 003 and dossier drk-fault-tongue'},
- {name:'Cloudmaw',siteId:'009',module:'drakken/cloudmaw.js',factory:'createCloudmawModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 009 and dossier drk-cloudmaw'},
- {name:'Vortenbray',siteId:'012',module:'drakken/vortenbray.js',factory:'createVortenbrayModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 012 and dossier drk-vortenbray'},
- {name:'Verdgorge',siteId:'015',module:'drakken/verdgorge.js',factory:'createVerdgorgeModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 015 and dossier drk-verdgorge'},
- {name:'Terragullet',siteId:'019',module:'drakken/terragullet.js',factory:'createTerragulletModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 019 and dossier drk-terragullet'},
- {name:'Abyssoriel',siteId:'022',module:'drakken/abyssoriel.js',factory:'createAbyssorielModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 022 and dossier drk-abyssoriel'},
- {name:'Glacierthroat',siteId:'026',module:'drakken/glacierthroat.js',factory:'createGlacierthroatModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 026 and dossier drk-glacierthroat'},
- {name:'Spiremolt',siteId:'039',module:'drakken/spiremolt.js',factory:'createSpiremoltModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 039 and dossier drk-spiremolt'},
- {name:'Lexiclast',siteId:'045',module:'drakken/lexiclast.js',factory:'createLexiclastModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 045 and dossier drk-lexiclast'}
+ {name:'Fault-Tongue',siteId:'003',module:'drakken/fault-tongue.js',factory:'createFaultTongueModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 003 and dossier drk-fault-tongue; anatomy per Source B integrated compendium'},
+ {name:'Cloudmaw',siteId:'009',module:'drakken/cloudmaw.js',factory:'createCloudmawModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 009 and dossier drk-cloudmaw; anatomy per Source B integrated compendium'},
+ {name:'Vortenbray',siteId:'012',module:'drakken/vortenbray.js',factory:'createVortenbrayModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 012 and dossier drk-vortenbray; anatomy per Source B integrated compendium'},
+ {name:'Verdgorge',siteId:'015',module:'drakken/verdgorge.js',factory:'createVerdgorgeModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 015 and dossier drk-verdgorge; anatomy per Source B integrated compendium'},
+ {name:'Terragullet',siteId:'019',module:'drakken/terragullet.js',factory:'createTerragulletModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 019 and dossier drk-terragullet; anatomy per Source B integrated compendium'},
+ {name:'Abyssoriel',siteId:'022',module:'drakken/abyssoriel.js',factory:'createAbyssorielModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 022 and dossier drk-abyssoriel; anatomy per Source B integrated compendium'},
+ {name:'Glacierthroat',siteId:'026',module:'drakken/glacierthroat.js',factory:'createGlacierthroatModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 026 and dossier drk-glacierthroat; anatomy per Source B integrated compendium'},
+ {name:'Spiremolt',siteId:'039',module:'drakken/spiremolt.js',factory:'createSpiremoltModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 039 and dossier drk-spiremolt; anatomy per Source B integrated compendium'},
+ {name:'Lexiclast',siteId:'045',module:'drakken/lexiclast.js',factory:'createLexiclastModel',source:'westkitty/drakken_zoo original procedural model from Starsilk plate 045 and dossier drk-lexiclast; anatomy per Source B integrated compendium'}
 ].map(Object.freeze));
 export const SPECIMENS=Object.entries(families).flatMap(([family,names])=>names.map(name=>{
  const site=SITES.find(s=>s.name===name);

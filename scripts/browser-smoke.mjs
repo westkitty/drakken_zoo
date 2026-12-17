@@ -489,6 +489,35 @@ try{
    assert.equal(exceptions.length,0,exceptions.join('\n'));assert.equal(errors.length,0,errors.join('\n'));
    await click('journalBtn');await click('journalGallery');assert.equal(await js("document.getElementById('galleryCount').textContent"),'3 / 12 precinct assignments captured');await screenshot(mode+'-gallery');await js("document.getElementById('galleryPanel').close()");await click('mapBtn');await click('mapSpecimens');assert.equal(await js("document.querySelectorAll('#specimenList button').length"),58);await input('specimenSearch','lexiclast');assert.equal(await js("document.querySelectorAll('#specimenList button').length"),1);await js("document.querySelector('#specimenList button').click()");assert((await js("document.getElementById('specimenDetail').textContent")).includes('Living specimen: unavailable'));await screenshot(mode+'-register');await cmd('Page.reload');await wait("document.getElementById('specimenFamily')?.options.length===9");await click('enter');await click('journalBtn');await click('journalGallery');assert.equal(await js("document.getElementById('galleryCount').textContent"),'3 / 12 precinct assignments captured');await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(250);assert(await js("document.getElementById('galleryPanel').scrollWidth<=document.getElementById('galleryPanel').clientWidth+1"));assert.equal(exceptions.length,0);assert.equal(errors.length,0);
    console.log(JSON.stringify({mode,status:'PASS',arrived,photos:3,registry:58,render:await js("JSON.parse(document.getElementById('world').dataset.render||'{}')"),exceptions,errors,logs},null,2));
+ } else if(mode==='gridsaint'){
+   // Representative habitat (Phase 2): creature presence, live network coupling, signature encounter,
+   // close-observation gantry and acknowledgment, all through the real UI, input and physics.
+   const gs=async()=>JSON.parse(await js("document.getElementById('world').dataset.gridsaint"));
+   const pos=()=>js("window.__draxisQA.position()");
+   const walk=async(x,z)=>{await js(`window.__draxisQA.walkTo(${x},${z})`);await wait("!window.__draxisQA.walking",65000);return pos();};
+   await click('enter');await goto('Gridsaint',-54,126);await sleep(800);
+   let g=await gs();assert(g.inView,'Gridsaint visible from the civic gallery');assert(g.links>0,'grid diagram carries the live network links');assert(g.lit>0&&g.arcsFired>=g.lit,'initial districts energised through Gridsaint');assert(g.power>.5);
+   await screenshot('gridsaint-gallery');
+   await key('keyDown','PageUp','PageUp');await sleep(260);await key('keyUp','PageUp','PageUp');await sleep(300);await screenshot('gridsaint-gallery-up');
+   await key('keyDown','PageDown','PageDown');await sleep(260);await key('keyUp','PageDown','PageDown');
+   const arcsBefore=g.arcsFired;
+   await click('interact');await wait("document.getElementById('labPanel').open");await wait("!document.getElementById('witnessTransfer').disabled");
+   await click('witnessTransfer');await wait("document.getElementById('witnessPhase').textContent==='FEEDER ISOLATED'");
+   // The QA dataset refreshes once per rendered frame; wait for the frame that reflects the isolation.
+   await wait("JSON.parse(document.getElementById('world').dataset.gridsaint).lit===0",1500);
+   await sleep(1100);g=await gs();assert(g.lit<=1&&g.power<.75,'blackout dims Gridsaint: '+JSON.stringify(g));const darkPower=g.power;
+   await sleep(2600);await screenshot('gridsaint-restoring');
+   await wait("document.getElementById('witnessPhase').textContent==='TRANSFER COMPLETE'",40000);await sleep(2500);
+   g=await gs();assert(g.lit>0&&g.arcsFired-arcsBefore>=g.lit,'each relit district received an arc: '+(g.arcsFired-arcsBefore)+' arcs for '+g.lit+' districts');assert(g.power>darkPower+.2,'Gridsaint brightens with the restored city');
+   const restored={lit:g.lit,arcs:g.arcsFired-arcsBefore,darkPower,power:g.power};
+   await click('dismissWitness');
+   let p=await walk(-55,143.5);assert(Math.abs(p.y-12)<.05&&p.z>141,'gantry landing reached at 12 m: '+JSON.stringify(p));
+   p=await walk(-121,144);assert(p.x<-115&&Math.abs(p.y-12)<.05,'gantry walked to its far end: '+JSON.stringify(p));
+   p=await walk(-140,144);assert(p.x>=-124.6,'gantry end bounds the visitor: '+JSON.stringify(p));
+   await sleep(5000);g=await gs();assert(g.acknowledge>.4,'Gridsaint acknowledges a close visitor: '+g.acknowledge);
+   await key('keyDown','PageUp','PageUp');await sleep(900);await key('keyUp','PageUp','PageUp');await sleep(400);await screenshot('gridsaint-gantry');
+   assert.equal(exceptions.length,0,exceptions.join('\n'));assert.equal(errors.length,0,errors.join('\n'));
+   console.log(JSON.stringify({mode,status:'PASS',restored,gantryEnd:p,acknowledge:g.acknowledge,exceptions,errors},null,2));
  } else if(mode==='perf'){
    await click('enter');await sleep(400);
    const arrival=await collectFrames();await screenshot('perf-'+(process.env.DRAXIS_TAG||'current')+'-arrival');

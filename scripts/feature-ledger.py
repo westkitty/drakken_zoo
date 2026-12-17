@@ -55,21 +55,50 @@ partial={
 161:"Twelve physical experimental test beds, including measured relief, persistent vegetation, basalt strata, coupled plates, moisture volumes, pressure chambers, substrate processing, urban growth, signal relays and isolated grammar actuators",166:"Electrical graph, conserved water, bounded ecology, mobile basalt, abstract coupled response, closed moisture transport, pressure redistribution, finite substrate conversion, urban growth/access, normalized signal transmission and controlled grammar-to-actuation; broader terraforming propagation pending",176:"Twelve bounded experimental systems with retained previous/current measurements, experiment questions and thematic circuits; general hypothesis editor pending",
 194:"Expandable source-based 58-name identity and family register, precinct route and explicit reference/model qualification boundary; full specimen morphology, behavior and provenance schema pending",199:"Persistent personal field atlas of twelve instruments, two distinct typed measurements each, context, separate gallery progress and JSON export; living specimen atlas pending"
 }
-blocked=set(range(1,49))|set(range(55,73))|set(range(97,109))|{86,89,92,94,111,113,115,116,118,123,124,126,131,133,136,139,169,170,172,174,175,185,186,187,188,189,190,191,192,195,196,200}
+previously_blocked=set(range(1,49))|set(range(55,73))|set(range(97,109))|{86,89,92,94,111,113,115,116,118,123,124,126,131,133,136,139,169,170,172,174,175,185,186,187,188,189,190,191,192,195,196,200}
+# 2026-12-17: the project owner approved all twelve precinct identities for public display, and every
+# precinct now has a procedural resident (Source B anatomy). Assets no longer block these requirements;
+# each is now reported as what it actually is. Gridsaint is the representative habitat (Phase 2).
+APPROVED="Asset gate cleared by owner approval 2026-12-17 and a resident model is displayed; this specimen-coupled capability is not implemented."
+post_verified={
+ 49:"Live test-network links drawn in the city and mirrored as Gridsaint's flickering grid diagram; browser check asserts the diagram carries the live links",
+ 50:"District selection, load, priority and supply routing on the isolated test network; browser smoke check verifies capacity and reconfiguration",
+ 51:"Feeder reconfiguration re-energises districts through Gridsaint, which discharges an arc into each relit district; browser check asserts one arc per relit district",
+ 52:"Districts light and darken by allocation and transfer; Gridsaint's power follows the lit fraction (blackout 0.30, restored 0.75 in browser check)",
+ 54:"12 m acknowledgment gantry through the district canyon to ~14 m from Gridsaint's spine; walked through real input and physics, bounded at its end; Gridsaint inclines toward a close visitor (acknowledgment 0.6-0.9 in browser checks)"}
+post_partial={
+ 98:"Each of the twelve residents has strain-specific procedural motion from its anatomy (e.g. sideways-opening resonator, husk shedding, geometric lightning); no behaviour states except Gridsaint",
+ 100:"Gridsaint inclines toward a nearby visitor and slows its insulator halos; no other resident acknowledges visitors",
+ 102:"Gridsaint responds to the test network: dims in blackout, discharges into relit districts; other residents do not respond to facility signals",
+ 125:"Gridsaint electrical hum with harmonics, current tremolo and discharge crackles, attenuated by distance and lit fraction; other residents silent",
+ 187:"Residents animate body regions independently (jaws, halos, wings, dishes, legs, grinders); not individually verified per strain",
+ 190:"Gridsaint acknowledgment gantry brings visitors close beneath its arm; no other proximity encounter",
+ 192:"Gridsaint acknowledgment only (see 100)",
+ 194:"RESIDENTS manifest with per-model provenance, shared procedural kit, per-precinct placement, and culling/LOD budget; habitat definitions remain code, not data"}
+post_decided={
+ 195:"Not implemented by owner decision 2026-12-17: reference illustrations remain private; only procedural 3D models are published",
+ 196:"Not implemented by owner decision 2026-12-17 (see 195)"}
+blocked=set()
 rows=[]
 for i,label in enumerate(labels,1):
- if i in verified: status,note="IMPLEMENTED AND VERIFIED",verified[i]
+ if i in post_verified: status,note="IMPLEMENTED AND VERIFIED",post_verified[i]
+ elif i in post_partial: status,note="PARTIALLY IMPLEMENTED",post_partial[i]
+ elif i in post_decided: status,note="NOT IMPLEMENTED",post_decided[i]
+ elif i in verified: status,note="IMPLEMENTED AND VERIFIED",verified[i]
  elif i in unverified: status,note="IMPLEMENTED BUT NOT FULLY VERIFIED",unverified[i]
  elif i in partial: status,note="PARTIALLY IMPLEMENTED",partial[i]
  elif i in blocked: status,note="BLOCKED BY ASSET AVAILABILITY","Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed."
+ elif i in previously_blocked: status,note="NOT IMPLEMENTED",APPROVED
  else: status,note="NOT IMPLEMENTED","Not in current release scope; remains mandatory."
+ if 1<=i<=72 and not 49<=i<=54 and status=="PARTIALLY IMPLEMENTED": note+=" [2026-12-17: the precinct's resident drakken is now displayed, but it is not coupled to this analogue.]"
  rows.append((f"{i:03}",label,status,note))
 root=Path(__file__).resolve().parents[1]
 with (root/"FEATURE_LEDGER.csv").open("w",newline="") as f:
  w=csv.writer(f);w.writerow(["id","requirement","status","evidence_or_limit"]);w.writerows(rows)
 counts=Counter(r[2] for r in rows)
-s=["# DRAXIS feature matrix","","All 200 original numbered requirements are individually tracked in [FEATURE_LEDGER.csv](FEATURE_LEDGER.csv). Survey infrastructure is not equivalent to a living habitat. Asset-dependent entries are blocked for full completion, not a claim that all independent work is impossible.","","| Status | Count |","| --- | ---: |"]
+s=["# DRAXIS feature matrix","","All 200 original numbered requirements are individually tracked in [FEATURE_LEDGER.csv](FEATURE_LEDGER.csv). Survey infrastructure is not equivalent to a living habitat. Since owner approval on 2026-12-17 every precinct displays a procedural resident drakken, so no entry is blocked by assets any longer; entries that depended on specimens are reported as implemented, partial or not implemented on their actual merits.","","| Status | Count |","| --- | ---: |"]
 s.extend(f"| {k} | {v} |" for k,v in counts.items())
+s.extend(["","Representative habitat (Phase 2): Gridsaint, rebuilt from its Source B folio as a tall cruciform suspended on current filaments with orbiting glass-insulator halos and a live grid diagram. It is coupled to the electrical test network, fires discharge arcs into each relit district during the witnessed transfer (signature encounter), dims in blackout, acknowledges visitors on a new 12 m gantry and has a distance-attenuated electrical voice. Verified by the `gridsaint` browser smoke mode. Requirement 053 remains partial. Other eleven residents are displayed with Source B anatomy but are not coupled to their analogues."])
 s.extend(["","See [EVIDENCE.md](EVIDENCE.md) for the limits of each verified result. No full-release status is implied. The ledger script is deterministic and must be updated when features change."])
 s.extend(["","Monumental visual pass: the existing partially implemented requirements receive richer architecture, a real civic witness and accessible evidence presentation.","","Captured Winter candidate: requirements 044, 046, 047 and 048 have isolated model implementations, not completed specimen capabilities. Requirements 043 (glacial advance) and 045 (meltfront monitoring) remain blocked. The local candidate is not the live deployment."])
 s.extend(["","Hadal Cathedral candidate: requirement 038 has an idealized 63-cell geometric sounding model. Hadal descent, physical acoustics, pressure, vent activity and actual specimen ecology remain outstanding.","","Forest That Conquers candidate: requirements 025, 026, 027 and 029 have bounded propagation, substrate, persistent vegetation and succession analogues. Root networks and true canopy traversal remain blocked. No canon creature assets or approvals added."])

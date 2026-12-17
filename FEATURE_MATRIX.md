@@ -1,14 +1,15 @@
 # DRAXIS feature matrix
 
-All 200 original numbered requirements are individually tracked in [FEATURE_LEDGER.csv](FEATURE_LEDGER.csv). Survey infrastructure is not equivalent to a living habitat. Asset-dependent entries are blocked for full completion, not a claim that all independent work is impossible.
+All 200 original numbered requirements are individually tracked in [FEATURE_LEDGER.csv](FEATURE_LEDGER.csv). Survey infrastructure is not equivalent to a living habitat. Since owner approval on 2026-12-17 every precinct displays a procedural resident drakken, so no entry is blocked by assets any longer; entries that depended on specimens are reported as implemented, partial or not implemented on their actual merits.
 
 | Status | Count |
 | --- | ---: |
-| BLOCKED BY ASSET AVAILABILITY | 61 |
-| PARTIALLY IMPLEMENTED | 89 |
-| NOT IMPLEMENTED | 41 |
+| NOT IMPLEMENTED | 96 |
+| PARTIALLY IMPLEMENTED | 90 |
+| IMPLEMENTED AND VERIFIED | 11 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
-| IMPLEMENTED AND VERIFIED | 6 |
+
+Representative habitat (Phase 2): Gridsaint, rebuilt from its Source B folio as a tall cruciform suspended on current filaments with orbiting glass-insulator halos and a live grid diagram. It is coupled to the electrical test network, fires discharge arcs into each relit district during the witnessed transfer (signature encounter), dims in blackout, acknowledges visitors on a new 12 m gantry and has a distance-attenuated electrical voice. Verified by the `gridsaint` browser smoke mode. Requirement 053 remains partial. Other eleven residents are displayed with Source B anatomy but are not coupled to their analogues.
 
 See [EVIDENCE.md](EVIDENCE.md) for the limits of each verified result. No full-release status is implied. The ledger script is deterministic and must be updated when features change.
 

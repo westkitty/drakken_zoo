@@ -1,7 +1,8 @@
 // Verdgorge (DRK-015): original procedural model for DRAXIS, 2026-12-17.
-// Basis: owner-approved Starsilk plate 015 and dossier drk-verdgorge — a towering quadruped,
-// part-root and part-ribcage, with barklike armour exhaling spores through cracked joints.
-import { THREE, residentModel, rng, v } from './kit.js';
+// Basis: Source B (integrated compendium) folio, owner-approved Starsilk plate 015 and dossier
+// drk-verdgorge — a towering quadruped, part-root and part-ribcage, with barklike armour exhaling
+// spores through cracked joints and satellite-dish antlers ringed in barcode vines.
+import { THREE, residentModel, rng, UP } from './kit.js';
 
 const SHOULDER = 17;
 
@@ -10,8 +11,6 @@ export function createVerdgorgeModel() {
     const bark = k.std(0x5a4330, { rough: 0.95, metal: 0, flat: true });
     const rootMat = k.std(0x47352a, { rough: 1, metal: 0, flat: true });
     const moss = k.std(0x4d7a33, { rough: 1, metal: 0, flat: true, emissive: 0x16300c, ei: 0.4 });
-    const bloom = k.std(0xe58fbf, { rough: 0.8, metal: 0, emissive: 0x7a2c55, ei: 0.5 });
-    const eyeMat = k.glow(0xb8ff6a, 1);
     const body = new THREE.Group();
     body.position.y = SHOULDER;
     k.anatomy.add(body);
@@ -50,7 +49,7 @@ export function createVerdgorgeModel() {
       }
       legs.push({ hip, knee, phase });
     }
-    // Neck, skull and branching antlers in blossom.
+    // Neck and skull. Source B describes no eyes, so none are added.
     const neck = new THREE.Group();
     neck.position.set(0, 2.5, -12);
     body.add(neck);
@@ -59,45 +58,58 @@ export function createVerdgorgeModel() {
     skull.position.set(0, 7.5, -7);
     neck.add(skull);
     k.mesh(new THREE.ConeGeometry(2.1, 6.5, 6).rotateX(-Math.PI / 2), bark, skull).scale.set(1, 0.8, 1);
-    for (const sx of [-1, 1]) { const e = k.mesh(new THREE.SphereGeometry(0.4, 8, 6), eyeMat, skull); e.position.set(sx * 1.25, 0.7, -1.2); }
-    const branches = [], blossoms = [];
-    const brand = rng(150);
-    function grow(parent, len, depth, radius) {
-      const g = new THREE.Group();
-      parent.add(g);
-      const seg = k.mesh(new THREE.CylinderGeometry(radius * 0.6, radius, len, 5), bark, g);
-      seg.position.y = len / 2;
-      branches.push({ g, seed: brand() * 6 });
-      const tip = new THREE.Group();
-      tip.position.y = len;
-      g.add(tip);
-      if (depth === 0) { blossoms.push(tip); return g; }
-      for (let c = 0; c < 2 + (depth > 1 ? 1 : 0); c++) {
-        const child = grow(tip, len * (0.62 + brand() * 0.15), depth - 1, radius * 0.62);
-        child.rotation.set((brand() - 0.5) * 1.3, brand() * Math.PI * 2, (brand() - 0.5) * 1.3 + (c - 1) * 0.5);
+    // Source B: "Its antlers arc like satellite dishes, ringed in barcode vines that pulse visibly
+    // in photosynthetic cycles." Each antler is an arched bark arm carrying a shallow dish.
+    const vine = k.std(0x1d3a12, { emissive: 0x9cff5a, ei: 1, rough: 0.7 });
+    const dishBark = k.std(0x5a4330, { rough: 0.95, metal: 0, flat: true, side: THREE.DoubleSide });
+    const dishes = [];
+    const vrand = rng(1550);
+    for (const sx of [-1, 1]) {
+      const arm = new THREE.Group();
+      arm.position.set(sx * 1.3, 1.2, 0.6);
+      arm.rotation.set(-0.25, 0, sx * -0.15);
+      skull.add(arm);
+      // Quarter-circle arm from the skull outward and up; it ends where the dish sits.
+      const arc = k.mesh(new THREE.TorusGeometry(4.5, 0.45, 6, 12, Math.PI * 0.5), bark, arm);
+      arc.position.x = sx * 4.5;
+      arc.rotation.y = sx > 0 ? Math.PI : 0;
+      const dish = new THREE.Group();
+      dish.position.set(sx * 4.5, 4.5, 0);
+      arm.add(dish);
+      const bowl = k.mesh(new THREE.SphereGeometry(7, 20, 6, 0, Math.PI * 2, 0, 0.62), dishBark, dish);
+      bowl.position.y = -6;
+      // Barcode vines: concentric rings broken into bars of irregular length. One instanced mesh per dish
+      // (each bar is a short box laid tangentially on its ring), so a dish costs one draw call.
+      const bars = [];
+      for (let ring = 0; ring < 4; ring++) {
+        const r = 1.4 + ring * 1.0, y = -6 + Math.sqrt(49 - r * r) + 0.15;
+        let a = 0;
+        while (a < Math.PI * 2 - 0.2) {
+          const len = 0.15 + vrand() * 0.7;
+          bars.push({ a: a + len / 2, r, y, len: r * len, thick: 0.18 + (ring % 2) * 0.08 });
+          a += len + 0.08 + vrand() * 0.25;
+        }
       }
-      return g;
+      k.scatter({ count: bars.length, geometry: new THREE.BoxGeometry(1, 1, 1), material: vine, parent: dish, place: (i, t, p, q, s) => {
+        const b = bars[i];
+        p.set(Math.cos(b.a) * b.r, b.y, Math.sin(b.a) * b.r);
+        q.setFromAxisAngle(UP, -b.a);
+        s.set(b.thick, b.thick, b.len);
+      } });
+      k.mesh(new THREE.CylinderGeometry(0.25, 0.4, 3, 6), bark, dish).position.y = 1.3;
+      dishes.push({ dish, sx });
     }
-    for (const sx of [-1, 1]) { const a = grow(skull, 5.5, 3, 0.55); a.position.set(sx * 1.2, 1.1, 0.8); a.rotation.set(-0.35, 0, sx * -0.55); }
-    for (const [sx, z] of [[-1, -6], [1, -6], [-1, 3], [1, 3]]) { const a = grow(body, 4.5, 2, 0.5); a.position.set(sx * 3.5, 4.5, z); a.rotation.set(0.2, 0, sx * -0.5); }
     k.onUpdate((t) => {
-      // Slow stalking gait in place: diagonal leg pairs swing, body rolls, antlers sway.
+      // Slow stalking gait in place: diagonal leg pairs swing, body rolls, dishes track slowly.
       for (const { hip, knee, phase } of legs) { hip.rotation.x = 0.16 * Math.sin(t * 0.55 + phase); knee.rotation.x = Math.max(0, 0.22 * Math.sin(t * 0.55 + phase + 1)); }
       body.position.y = SHOULDER + 0.35 * Math.sin(t * 1.1);
       body.rotation.z = 0.025 * Math.sin(t * 0.55);
       neck.rotation.x = 0.08 * Math.sin(t * 0.4);
       skull.rotation.y = 0.18 * Math.sin(t * 0.23);
-      for (const b of branches) { if (b.baseZ === undefined) b.baseZ = b.g.rotation.z; b.g.rotation.z = b.baseZ + 0.04 * Math.sin(t * 0.9 + b.seed); }
-      k.anatomy.updateMatrixWorld(true);
+      for (const { dish, sx } of dishes) { dish.rotation.x = -0.3 + 0.12 * Math.sin(t * 0.17); dish.rotation.z = sx * (0.35 + 0.1 * Math.sin(t * 0.21 + sx)); }
+      // Photosynthetic cycle: the vine rings brighten and fade on a slow period.
+      vine.emissiveIntensity = 0.45 + 0.9 * (0.5 + 0.5 * Math.sin(t * 0.6));
     });
-    const tipPos = new THREE.Vector3();
-    k.scatter({ count: blossoms.length * 3, geometry: new THREE.IcosahedronGeometry(1, 0), material: bloom, place: (i, t, p, q, s) => {
-      const tip = blossoms[Math.floor(i / 3)];
-      tip.getWorldPosition(tipPos);
-      k.anatomy.worldToLocal(tipPos);
-      p.copy(tipPos).add(v(Math.sin(i * 2.1) * 0.9, Math.cos(i * 1.3) * 0.6, Math.cos(i * 2.7) * 0.9));
-      s.setScalar(0.55 + 0.25 * Math.sin(i * 1.7) + 0.06 * Math.sin(t * 2 + i));
-    } });
     // Spores exhaled through the cracked joints.
     k.motes({ count: 240, color: 0xffb3dc, size: 0.55, opacity: 0.75, fn: (i, t, o) => {
       const f = (t * 0.07 + i * 0.0731) % 1, a = i * 2.4;

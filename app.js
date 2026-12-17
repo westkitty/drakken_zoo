@@ -1,4 +1,5 @@
 import {SITES,NAMES,COORDS,solve,routeTo,initialNetwork,defaultSave,readSave,saveState,canWalk,siteNear,tourWaypoints,floorHeight} from './simulation.js';
+import {createGridsaintVoice,GRIDSAINT_POSITION} from './gridsaint-voice.js';
 import {MOVEMENT,FLIGHT_PAD,BINDINGS,EDGE_ACTIONS,keyCode,InputState,createPlayer,padDistance,onPad,settlePlayer,launchPlayer,stepPlayer} from './locomotion.js';
 import {createWaterLab} from './water-lab.js';
 import {createSonarLab} from './sonar-lab.js';
@@ -17,10 +18,12 @@ import {createCloudLab} from './cloud-lab.js';
 import {createResonanceLab} from './resonance-lab.js';
 const $=id=>document.getElementById(id);
 const qaMode=new URLSearchParams(location.search).get('qa')==='1';
+let qaWalk=null;
+if(qaMode)window.__draxisQA={walkTo(x,z,ms=60000){qaWalk={x,z,until:performance.now()+ms};},get walking(){return !!qaWalk;},position(){return {x:player.x,y:player.y,z:player.z};}};
 let storage;try{storage=localStorage}catch{storage={getItem:()=>null,setItem:()=>{throw Error('storage unavailable')}}}
 let state=readSave(storage),result=solve(state.network),visible=[...result.powered],before=null,transition=null,world=null,renderFailure=false,entered=false,zoom=false;
 let witnessData=null,waterLab=null,sonarLab=null,forestLab=null,geoLab=null,resLab=null,cloudLab=null,airLab=null,earthLab=null,cityLab=null,freqLab=null,grammarLab=null;
-let player=createPlayer(),input=new InputState(),tour=[],tourTarget=null,last=0,stepCarry=0,noticeUntil=0,selectedSite=null,uiClock=0,lastLocation='',audio=null,hum=null,gain=null;
+let player=createPlayer(),input=new InputState(),tour=[],tourTarget=null,last=0,stepCarry=0,noticeUntil=0,selectedSite=null,uiClock=0,lastLocation='',audio=null,voice=null,lastArcs=0;
 const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
 const calm=()=>state.prefs.calm||motionMedia.matches;
 function notify(text){$('notice').textContent=text;noticeUntil=performance.now()+4500;}
@@ -34,9 +37,9 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()
 function visit(s){if(!state.visits.includes(s.id)){state.visits.push(s.id);persist();notify('Precinct surveyed · '+s.name);}}
 function log(title,note,date=new Date().toISOString()){state.journal.push({title,note,date});state.journal=state.journal.slice(-100);persist();notify('Observation recorded.');}
 function recordLab(id,title,note){const date=new Date().toISOString(),observation=captureObservation(id,state,result,date);if(observation)state.research=addObservation(state.research,id,observation);log(title,note,date);}
-function applyPrefs(){const p=state.prefs;$('lighting').value=p.lighting;$('quality').value=p.quality;$('sensitivity').value=p.sensitivity;$('calm').checked=p.calm;$('touchEnabled').checked=p.touch;$('sound').checked=p.sound;$('touch').classList.toggle('active',p.touch);world?.quality(p.quality);world?.lighting(p.lighting,calm());if(!p.sound&&gain)gain.gain.setTargetAtTime(0,audio.currentTime,.12);}
+function applyPrefs(){const p=state.prefs;$('lighting').value=p.lighting;$('quality').value=p.quality;$('sensitivity').value=p.sensitivity;$('calm').checked=p.calm;$('touchEnabled').checked=p.touch;$('sound').checked=p.sound;$('touch').classList.toggle('active',p.touch);world?.quality(p.quality);world?.lighting(p.lighting,calm());if(!p.sound&&voice)voice.setLevel(Infinity,0);}
 function updatePref(k,v){state.prefs[k]=v;applyPrefs();persist();}
-function enableAudio(){if(!state.prefs.sound)return;try{if(!audio){audio=new AudioContext();hum=audio.createOscillator();gain=audio.createGain();hum.type='sine';hum.frequency.value=52;gain.gain.value=0;hum.connect(gain).connect(audio.destination);hum.start();}audio.resume().catch(()=>{});}catch{notify('Audio is unavailable on this device.')}}
+function enableAudio(){if(!state.prefs.sound)return;try{if(!audio){audio=new AudioContext();voice=createGridsaintVoice(audio);}audio.resume().catch(()=>{});}catch{notify('Audio is unavailable on this device.')}}
 $('lighting').onchange=e=>updatePref('lighting',e.target.value);
 $('quality').onchange=e=>updatePref('quality',e.target.value);
 $('sensitivity').oninput=e=>updatePref('sensitivity',+e.target.value);
@@ -186,6 +189,9 @@ function simulate(dt){
  const turn=Number(down('lookLeft'))-Number(down('lookRight')),tilt=Number(down('lookUp'))-Number(down('lookDown'));
  player.yaw+=turn*dt*110*Math.PI/180;
  player.pitch=Math.max(-1.5,Math.min(1.5,player.pitch+tilt*dt*110*Math.PI/180));
+ // QA only (?qa=1): walk toward a target through the real input and physics, so walkable bounds and
+ // collision are exercised exactly as a visitor would meet them.
+ if(qaMode&&qaWalk){const dx=qaWalk.x-player.x,dz=qaWalk.z-player.z;if(Math.hypot(dx,dz)<.8||performance.now()>qaWalk.until){input.release('qa');qaWalk.done=true;qaWalk=null;}else{player.yaw=Math.atan2(-dx,-dz);input.press('qa','forward');}}
  const ev=stepPlayer(player,{forward:down('forward'),back:down('back'),left:down('left'),right:down('right'),run:down('run'),ascend:down('jump'),descend:down('descend'),jumpPress:input.consume('jump')},dt,world?.canOccupy,{autoPad:!!world});
  if(ev.launched)notify('Flight enabled. W follows your view. Space climbs; Ctrl / C descends.');
  if(ev.landed)notify('Landed. Walking controls restored.');
@@ -202,13 +208,13 @@ function locationUI(now){
  $('flightStatus').textContent=player.flight?'FLIGHT · '+Math.round(player.y)+' m altitude':player.grounded?(input.down('run')?'SPRINT':'WALK'):'AIR · '+(player.airJumps?'2/2 jumps':'1/2 jumps');
  $('coord').textContent=Math.round(player.x)+' E / '+Math.round(-player.z)+' N · meters';$('visits').textContent=state.visits.length+' / 12 bays surveyed';
  if(noticeUntil&&now>noticeUntil){$('notice').textContent='';noticeUntil=0;}
- if(audio&&gain){const g=state.prefs.sound?Math.max(0,1-Math.hypot(player.x+54,player.z-126)/100)*.045:0;gain.gain.setTargetAtTime(g*(.25+.75*visible.filter(Boolean).length/12),audio.currentTime,.25);}
+ if(audio&&voice){const d=Math.hypot(player.x-GRIDSAINT_POSITION.x,MOVEMENT.eye+player.y-GRIDSAINT_POSITION.y,player.z-GRIDSAINT_POSITION.z);voice.setLevel(state.prefs.sound?d:Infinity,visible.filter(Boolean).length/12);const arcs=world?.readGridsaint?.()?.arcsFired??0;if(arcs>lastArcs&&state.prefs.sound)voice.crackle();lastArcs=arcs;}
 }
 function frame(now){
  const delta=last?Math.min(.25,Math.max(0,(now-last)/1000)):0;last=now;stepCarry=Math.min(.25,stepCarry+delta);
  while(stepCarry+1e-9>=1/60){simulate(1/60);stepCarry-=1/60;}
  if(world){world.camera.position.set(player.x,MOVEMENT.eye+player.y,player.z);world.camera.rotation.set(player.pitch,player.yaw,0,'YXZ');const fov=zoom?26:67;if(world.camera.fov!==fov){world.camera.fov=fov;world.camera.updateProjectionMatrix();}world.render(now);
- if(qaMode){const r=world.renderer.info;if(!canvas.dataset.residents)canvas.dataset.residents=JSON.stringify(world.readResidents());canvas.dataset.waterGeometry=JSON.stringify(world.readWaterGeometry());canvas.dataset.sonarGeometry=JSON.stringify(world.readSonarGeometry());canvas.dataset.forestGeometry=JSON.stringify(world.readForestGeometry());canvas.dataset.geologyGeometry=JSON.stringify(world.readGeologyGeometry());canvas.dataset.resonanceGeometry=JSON.stringify(world.readResonanceGeometry());canvas.dataset.cloudGeometry=JSON.stringify(world.readCloudGeometry());canvas.dataset.pressureGeometry=JSON.stringify(world.readPressureGeometry());canvas.dataset.substrateGeometry=JSON.stringify(world.readSubstrateGeometry());canvas.dataset.urbanGeometry=JSON.stringify(world.readUrbanGeometry());canvas.dataset.frequencyGeometry=JSON.stringify(world.readFrequencyGeometry());canvas.dataset.grammarGeometry=JSON.stringify(world.readGrammarGeometry());document.getElementById('world').dataset.player=JSON.stringify({...player,pointerLocked:document.pointerLockElement===canvas});if(now-uiClock>=100)document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}
+ if(qaMode){const r=world.renderer.info;if(!canvas.dataset.residents)canvas.dataset.residents=JSON.stringify(world.readResidents());canvas.dataset.gridsaint=JSON.stringify(world.readGridsaint());canvas.dataset.waterGeometry=JSON.stringify(world.readWaterGeometry());canvas.dataset.sonarGeometry=JSON.stringify(world.readSonarGeometry());canvas.dataset.forestGeometry=JSON.stringify(world.readForestGeometry());canvas.dataset.geologyGeometry=JSON.stringify(world.readGeologyGeometry());canvas.dataset.resonanceGeometry=JSON.stringify(world.readResonanceGeometry());canvas.dataset.cloudGeometry=JSON.stringify(world.readCloudGeometry());canvas.dataset.pressureGeometry=JSON.stringify(world.readPressureGeometry());canvas.dataset.substrateGeometry=JSON.stringify(world.readSubstrateGeometry());canvas.dataset.urbanGeometry=JSON.stringify(world.readUrbanGeometry());canvas.dataset.frequencyGeometry=JSON.stringify(world.readFrequencyGeometry());canvas.dataset.grammarGeometry=JSON.stringify(world.readGrammarGeometry());document.getElementById('world').dataset.player=JSON.stringify({...player,pointerLocked:document.pointerLockElement===canvas});if(now-uiClock>=100)document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}
  locationUI(now);requestAnimationFrame(frame);
 }
 function textControl(target){return target instanceof Element&&!!target.closest('input,select,textarea,[contenteditable="true"]');}

@@ -32,18 +32,29 @@ export function createFaultTongueModel() {
     // Head: long beak, ribbed glowing throat.
     const head = new THREE.Group();
     k.anatomy.add(head);
-    const skull = k.mesh(new THREE.ConeGeometry(1.7, 9, 8).rotateX(-Math.PI / 2), hide, head);
-    skull.position.z = -5;
-    skull.scale.set(1, 0.75, 1);
-    const jaw = k.mesh(new THREE.ConeGeometry(1.2, 7, 6).rotateX(-Math.PI / 2), belly, head);
-    jaw.position.set(0, -1.1, -3.6);
-    for (let r = 0; r < 7; r++) {
-      const ring = k.mesh(new THREE.TorusGeometry(1.25 - r * 0.07, 0.16, 6, 18), chant, head);
-      ring.position.z = 0.4 - r * 1.05;
-    }
+    // Source B: "Its mouth opens sideways, revealing harmonic plates that pulse with seismic tones."
+    // The head is two lateral mandible halves hinged at the back; no eyes are described, so none are added.
+    const halves = [], mandible = k.std(0x3b4148, { metal: 0.75, rough: 0.32, side: THREE.DoubleSide });
     for (const sx of [-1, 1]) {
-      const eye = k.mesh(new THREE.SphereGeometry(0.32, 10, 8), k.glow(0x7ffff0, 1), head);
-      eye.position.set(sx * 1.05, 0.55, -2.4);
+      const hinge = new THREE.Group();
+      hinge.position.set(sx * 0.35, 0, 0.6);
+      head.add(hinge);
+      const half = k.mesh(new THREE.ConeGeometry(1.5, 9.5, 4, 1, false, sx < 0 ? Math.PI : 0, Math.PI).rotateX(-Math.PI / 2), mandible, hinge);
+      half.position.z = -5.2;
+      half.scale.set(1, 0.85, 1);
+      halves.push({ hinge, sx });
+    }
+    // Harmonic plates inside the opened mouth, stacked like the leaves of a resonator.
+    const plates = [];
+    const plateMat = k.std(0x0f3f3a, { emissive: 0x38e8c8, ei: 1.2, metal: 0.6, rough: 0.3, side: THREE.DoubleSide });
+    for (let p = 0; p < 6; p++) {
+      const plate = k.mesh(new THREE.BoxGeometry(0.08, 1.6 - p * 0.15, 1.1), plateMat, head);
+      plate.position.set((p - 2.5) * 0.28, 0, -1.8 - p * 0.9);
+      plates.push(plate);
+    }
+    for (let r = 0; r < 5; r++) {
+      const ring = k.mesh(new THREE.TorusGeometry(1.25 - r * 0.07, 0.16, 6, 18), chant, head);
+      ring.position.z = 1.4 + r * 1.05;
     }
     const tmp = new THREE.Vector3(), ahead = new THREE.Vector3(), dir = new THREE.Vector3(), look = new THREE.Vector3();
     k.onUpdate((t) => {
@@ -51,7 +62,10 @@ export function createFaultTongueModel() {
       head.position.copy(tmp);
       head.lookAt(look.copy(tmp).multiplyScalar(2).sub(ahead));
       head.rotateY(Math.PI);
-      jaw.rotation.x = 0.12 + 0.1 * Math.sin(t * 2.2);
+      const open = 0.18 + 0.16 * Math.max(0, Math.sin(t * 0.9));
+      for (const { hinge, sx } of halves) hinge.rotation.y = -sx * open;
+      plates.forEach((p, i) => { p.scale.y = 1 + 0.25 * Math.sin(t * 6 - i * 0.8); });
+      plateMat.emissiveIntensity = 0.9 + 0.8 * open;
     });
     // Sonic rings travelling out of the throat, and bedrock fractures on the floor.
     const rings = k.scatter({ count: 6, geometry: new THREE.TorusGeometry(1, 0.09, 6, 32), material: k.glow(0x46ffd8, 0.55), parent: k.effects,

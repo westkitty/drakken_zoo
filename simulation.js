@@ -41,11 +41,15 @@ export function routeTo(n,id){const s=solve(n),path=[id];while(s.parent[path.at(
 export function defaultSave(){return {version:1,network:initialNetwork(),water:initialWater(),sonar:initialSonar(),forest:initialForest(),geology:initialGeology(),resonance:initialResonance(),cloud:initialCloud(),pressure:initialPressure(),substrate:initialSubstrate(),urban:initialUrban(),frequency:initialFrequency(),grammar:initialGrammar(),research:initialResearch(),photos:{},visits:[],journal:[],prefs:{lighting:"day",quality:"balanced",sensitivity:3,calm:false,touch:false,sound:false}};}
 export function readSave(storage){const base=defaultSave();try{const s=JSON.parse(storage.getItem("draxis.v1")||"null");if(!s||s.version!==1)return base;const pref=s.prefs||{};return {version:1,network:sanitizeNetwork(s.network),water:sanitizeWater(s.water),sonar:sanitizeSonar(s.sonar),forest:sanitizeForest(s.forest),geology:sanitizeGeology(s.geology),resonance:sanitizeResonance(s.resonance),cloud:sanitizeCloud(s.cloud),pressure:sanitizePressure(s.pressure),substrate:sanitizeSubstrate(s.substrate),urban:sanitizeUrban(s.urban),frequency:sanitizeFrequency(s.frequency),grammar:sanitizeGrammar(s.grammar),research:sanitizeResearch(s.research),photos:sanitizePhotos(s.photos),visits:Array.isArray(s.visits)?[...new Set(s.visits.filter(id=>SITES.some(a=>a.id===id)))]:[],journal:Array.isArray(s.journal)?s.journal.filter(v=>v&&typeof v.title==="string"&&typeof v.note==="string"&&typeof v.date==="string").slice(-100).map(v=>({title:v.title.slice(0,100),note:v.note.slice(0,600),date:v.date.slice(0,40)})):[],prefs:{lighting:pref.lighting==="night"?"night":"day",quality:["low","balanced","high"].includes(pref.quality)?pref.quality:"balanced",sensitivity:integer(pref.sensitivity,1,5,3),calm:pref.calm===true,touch:pref.touch===true,sound:pref.sound===true}};}catch{return base;}}
 export function saveState(storage,s){try{storage.setItem("draxis.v1",JSON.stringify(s));return true}catch{return false}}
-export function canWalk(x,z){if(z< -263||z>274)return false;return Math.abs(x)<=13.5||SITES.some(s=>Math.sign(x)===s.side&&Math.abs(x)<=60&&Math.abs(z-s.z)<=13);}
-export function siteNear(x,z){return SITES.find(s=>Math.sign(x)===s.side&&Math.abs(x)>41&&Math.abs(z-s.z)<13)||null;}
+// Gridsaint acknowledgment gantry: landing beside the civic gallery and the 12 m walkway (see world.js).
+export const GANTRY=Object.freeze({minX:-124,maxX:-47,minZ:141,maxZ:147,landing:{minX:-60,maxX:-47,minZ:138,maxZ:147},height:12});
+const onGantry=(x,z)=>(x>=GANTRY.minX&&x<=GANTRY.maxX&&z>=GANTRY.minZ&&z<=GANTRY.maxZ)||(x>=GANTRY.landing.minX&&x<=GANTRY.landing.maxX&&z>=GANTRY.landing.minZ&&z<=GANTRY.landing.maxZ);
+export function canWalk(x,z){if(z< -263||z>274)return false;return onGantry(x,z)||Math.abs(x)<=13.5||SITES.some(s=>Math.sign(x)===s.side&&Math.abs(x)<=60&&Math.abs(z-s.z)<=13);}
+export function siteNear(x,z){if(onGantry(x,z))return SITES.find(s=>s.id==='038');return SITES.find(s=>Math.sign(x)===s.side&&Math.abs(x)>41&&Math.abs(z-s.z)<13)||null;}
 export function tourWaypoints(x,z,site){return [{x:0,z},{x:0,z:site.z},{x:site.side*(["001","003","039"].includes(site.id)?58:54),z:site.z}];}
 
 export function floorHeight(x,z){
+ if(onGantry(x,z))return GANTRY.height;
  if(x>19&&Math.abs(z-210)<=13)return Math.min(14,Math.max(0,(x-19)/28*14));
  if(x< -19&&Math.abs(z-210)<=13)return Math.min(16,Math.max(0,(-x-19)/28*16));
  if(x< -19&&Math.abs(z-126)<=13)return Math.min(12,Math.max(0,(-x-19)/28*12));

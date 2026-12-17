@@ -1,13 +1,13 @@
 // Vortenbray (DRK-012): original procedural model for DRAXIS, 2026-12-17.
 // Basis: owner-approved Starsilk plate 012 and dossier drk-vortenbray — a fractal-helix
 // being composed of swirling data tornadoes; a stormmind that thinks in pressure zones.
-import { THREE, residentModel, rng, UP } from './kit.js';
+import { THREE, residentModel, rng, UP, FORWARD } from './kit.js';
 
 const HEIGHT = 42;
 const TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
 
 function strand(phase) {
-  // Tightening helix: wide storm base, narrow crowned top.
+  // Tightening helix: wide storm base, narrow top.
   return (u, t, out) => {
     const r = 3 + 13 * Math.pow(1 - u, 1.4), a = phase + u * 13 + t * 0.7;
     return out.set(Math.cos(a) * r, HEIGHT * (1 - u), Math.sin(a) * r);
@@ -30,24 +30,36 @@ export function createVortenbrayModel() {
     funnel.position.y = HEIGHT / 2;
     k.scatter({ count: 7, geometry: new THREE.TorusGeometry(1, 0.08, 6, 48, Math.PI * 1.5), material: gold,
       place: (i, t, p, q, s) => { const u = (i + 0.5) / 7, r = 3.6 + 13 * Math.pow(1 - u, 1.4); p.set(0, HEIGHT * (1 - u), 0); q.setFromAxisAngle(UP, t * (0.5 + i * 0.13) * (i % 2 ? -1 : 1)); q.multiply(TILT); s.setScalar(r * 1.1); } });
-    // Crown: the sentient eye of the storm.
-    const crown = new THREE.Group();
-    crown.position.y = HEIGHT + 2;
-    k.anatomy.add(crown);
-    const eye = k.mesh(new THREE.SphereGeometry(1.8, 16, 12), k.glow(0xffe7a6, 0.95), crown);
-    for (let i = 0; i < 8; i++) {
-      const spike = k.mesh(new THREE.ConeGeometry(0.35, 5, 5), gold, crown);
-      const a = (i / 8) * Math.PI * 2;
-      spike.position.set(Math.cos(a) * 2.4, 1.2, Math.sin(a) * 2.4);
-      spike.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6);
+    // Source B: "Its body holds lightning in geometric forms." Lightning lattices (polyhedral
+    // edges) ride inside the helix and turn with it; no eye or crown is described.
+    const lattices = [
+      { geo: new THREE.OctahedronGeometry(5), y: HEIGHT * 0.78, spin: 0.5 },
+      { geo: new THREE.IcosahedronGeometry(6.5), y: HEIGHT * 0.5, spin: -0.35 },
+      { geo: new THREE.OctahedronGeometry(8), y: HEIGHT * 0.22, spin: 0.25 }
+    ];
+    const edges = [];
+    for (const [l, lattice] of lattices.entries()) {
+      const pos = new THREE.EdgesGeometry(lattice.geo).attributes.position.array;
+      lattice.geo.dispose();
+      for (let e = 0; e < pos.length; e += 6) edges.push({ l, a: new THREE.Vector3(pos[e], pos[e + 1], pos[e + 2]), b: new THREE.Vector3(pos[e + 3], pos[e + 4], pos[e + 5]) });
     }
+    const ea = new THREE.Vector3(), eb = new THREE.Vector3(), turn = new THREE.Quaternion(), mid = new THREE.Vector3();
+    k.scatter({ count: edges.length, geometry: new THREE.BoxGeometry(1, 1, 1), material: k.glow(0xffd36e, 0.95), place: (i, t, p, q, s) => {
+      const { l, a, b } = edges[i], lattice = lattices[l];
+      turn.setFromAxisAngle(UP, t * lattice.spin);
+      ea.copy(a).applyQuaternion(turn); eb.copy(b).applyQuaternion(turn);
+      mid.copy(ea).add(eb).multiplyScalar(0.5);
+      p.set(mid.x, mid.y + lattice.y, mid.z);
+      eb.sub(ea);
+      const len = eb.length(), pulse = 0.18 + 0.1 * Math.max(0, Math.sin(t * 5 + i));
+      q.setFromUnitVectors(FORWARD, eb.normalize());
+      s.set(pulse, pulse, len);
+    } });
     k.onUpdate((t) => {
       funnel.rotation.y = -t * 0.4;
-      crown.rotation.y = t * 0.3;
-      eye.scale.setScalar(1 + 0.15 * Math.sin(t * 2.4));
     });
     const brand = rng(12);
-    k.bolts({ count: 6, segments: 9, width: 0.24, color: 0xffd36e, jitter: 2.2, period: 0.13, ends: (i, t, from, to) => {
+    k.bolts({ count: 3, segments: 9, width: 0.24, color: 0xffd36e, jitter: 2.2, period: 0.13, ends: (i, t, from, to) => {
       const y = brand() * HEIGHT, r = 4 + 12 * (1 - y / HEIGHT), a = brand() * Math.PI * 2;
       from.set(Math.cos(a) * r * 0.3, y, Math.sin(a) * r * 0.3);
       to.set(Math.cos(a) * (r + 10), y - 6 - brand() * 8, Math.sin(a) * (r + 10));

@@ -2,8 +2,9 @@
 
 - Repository: westkitty/drakken_zoo (1497069238), public, main.
 - Original verified baseline: 14f7c7d3ed58dcf82d09ac31b3abe0b3adac5191.
-- Current scope: first infrastructure survey and isolated Gridsaint electrical analogue. Not the complete reserve.
-- Target Pages: https://westkitty.github.io/drakken_zoo/ — not yet verified at this checkpoint.
+- Current scope (2026-12-17): twelve research analogues, research passport, register and photography, twelve displayed resident drakken, and Gridsaint as the coupled representative habitat. Not the complete reserve: see FEATURE_MATRIX.md (11 verified, 90 partial, 96 not implemented).
+- Pages: https://westkitty.github.io/drakken_zoo/ (each release is verified against the deployed bytes; see EVIDENCE.md).
+- Superseded below: statements that creature habitats are blocked on source qualification. The owner approved all twelve identities on 2026-12-17.
 - Date: 2026-12-14 America/Detroit.
 
 ## Working locally

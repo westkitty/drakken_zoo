@@ -1,7 +1,7 @@
 // Glacierthroat (DRK-026): original procedural model for DRAXIS, 2026-12-17.
 // Basis: owner-approved Starsilk plate 026 and dossier drk-glacierthroat — a vast pale drakken
 // of translucent blue cartilage and white pressure-sails, with a throat that glows like trapped winter light.
-import { THREE, residentModel, v } from './kit.js';
+import { THREE, residentModel, v, FORWARD } from './kit.js';
 
 const BODY = 30;
 
@@ -35,11 +35,7 @@ export function createGlacierthroatModel() {
     jaw.position.set(0, -1, -2.3);
     const mouthLight = k.mesh(new THREE.SphereGeometry(0.9, 10, 8), throatGlow, head);
     mouthLight.position.set(0, -0.5, -2.5);
-    for (const sx of [-1, 1]) {
-      const crest = k.mesh(new THREE.ConeGeometry(0.4, 4.5, 5), bone, head);
-      crest.position.set(sx * 1.1, 1.1, 0.8);
-      crest.rotation.set(1.3, 0, sx * -0.3);
-    }
+    // Source B describes no horns or crests on the head, so none are added.
     // Pressure-sail wings: fanned cartilage spars with translucent membranes.
     const wings = [];
     const SPARS = 7;
@@ -88,11 +84,29 @@ export function createGlacierthroatModel() {
         w.geometry.computeVertexNormals();
       }
     });
-    // Meltwater pouring from the jaw, and drifting rime.
-    k.motes({ count: 200, color: 0xd8f6ff, size: 0.5, opacity: 0.85, fn: (i, t, o) => {
-      const f = (t * 0.35 + i * 0.0731) % 1;
+    // Source B: "Its breath emerges as glittering slush-code that freezes in layered recursive sheets."
+    // Each breath lays down a stack of thin sheets, each a smaller, turned copy of the one before,
+    // that hang in front of the jaw and thaw away before the next breath.
+    const sheetMat = k.std(0xe6f7ff, { opacity: 0.5, rough: 0.2, emissive: 0x9fdcff, ei: 0.6, side: THREE.DoubleSide });
+    const SHEETS = 7, breathAt = new THREE.Vector3(), breathAhead = new THREE.Vector3(), breathDir = new THREE.Vector3(), turnQ = new THREE.Quaternion();
+    k.scatter({ count: SHEETS, geometry: new THREE.PlaneGeometry(1, 1), material: sheetMat, parent: k.effects, place: (i, t, p, q, s) => {
+      const cycle = (t * 0.18) % 1, laid = cycle * (SHEETS + 3) - i, grown = Math.max(0, Math.min(1, laid));
+      const thaw = cycle > 0.85 ? (1 - cycle) / 0.15 : 1;
+      spine(0, t, breathAt); spine(0.03, t, breathAhead);
+      breathDir.copy(breathAt).sub(breathAhead).normalize();
+      p.copy(breathAt).addScaledVector(breathDir, 6 + i * 1.6);
+      p.y -= 0.6 * i;
+      q.setFromUnitVectors(FORWARD, breathDir);
+      q.multiply(turnQ.setFromAxisAngle(FORWARD, i * 0.45));
+      const size = 6 * Math.pow(0.82, i) * grown * thaw + 0.001;
+      s.set(size, size, 1);
+    } });
+    k.motes({ count: 140, color: 0xf2fbff, size: 0.4, opacity: 0.9, fn: (i, t, o) => {
+      const f = (t * 0.4 + i * 0.0731) % 1;
       spine(0, t, o);
-      o.x += Math.sin(i * 1.7) * (0.4 + f * 2); o.y -= 1.5 + f * f * 20; o.z -= 3 + f * 2;
+      breathDir.copy(o).sub(spine(0.03, t, breathAhead)).normalize();
+      o.addScaledVector(breathDir, 4 + f * 12);
+      o.x += Math.sin(i * 1.7) * f * 3; o.y += Math.cos(i * 2.9) * f * 2 - f * 2;
     } });
     k.motes({ count: 120, color: 0xffffff, size: 0.35, opacity: 0.6, fn: (i, t, o) => {
       const a = i * 2.39 + t * 0.05;
