@@ -50,15 +50,40 @@ export function createResidents(scene,sites){
    holder.updateMatrixWorld(true);const box=new T.Box3().setFromObject(holder);
    holder.position.set(site.side*place.x,place.y-box.min.y,site.z+place.dz);
    holder.traverse(o=>{if(o.isMesh){const glowing=o.material?.transparent||o.material?.blending===T.AdditiveBlending;o.castShadow=!glowing;o.receiveShadow=!glowing;}});
-   scene.add(holder);residents.push({record:r,model,holder,site});
+   scene.add(holder);holder.updateMatrixWorld(true);
+   // Bounding sphere of the whole posed creature, padded for animation travel; used for per-resident culling.
+   const sphere=new T.Box3().setFromObject(holder).getBoundingSphere(new T.Sphere());sphere.radius*=1.15;
+   residents.push({record:r,model,holder,site,sphere,pending:0,frame:residents.length,inView:true,tier:'near'});
   }catch(error){failures.push(r.name);console.warn('Resident unavailable: '+r.name,error);}
  }
  let elapsed=0,tier='medium';
+ const frustum=new T.Frustum(),projScreen=new T.Matrix4(),NEAR=140,MID=320;
  return {
   residents,failures,
   setQuality(q){tier=q==='low'?'low':q==='high'?'high':'medium';},
-  update(dt,calm){elapsed+=calm?dt*.35:dt;for(const {record,model} of residents){try{model.update(dt,stateFor(record.siteId,elapsed,calm,tier));}catch{}}},
-  read(){return residents.map(({record,holder})=>{const b=new T.Box3().setFromObject(holder),s=b.getSize(new T.Vector3());return {name:record.name,siteId:record.siteId,visible:holder.visible,position:holder.position.toArray().map(v=>Math.round(v*10)/10),size:s.toArray().map(v=>Math.round(v*10)/10)};});},
+  // Distance- and visibility-based budget (spec XXI): residents outside the view are neither
+  // animated nor drawn; distant ones animate at a reduced rate without particle effects.
+  // Their silhouettes stay visible at every distance. Elapsed time is shared, so a resident
+  // resumes its motion where it would have been rather than restarting.
+  update(dt,calm,camera){
+   elapsed+=calm?dt*.35:dt;
+   if(camera){camera.updateMatrixWorld();projScreen.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(projScreen);}
+   for(const r of residents){
+    r.pending+=dt;r.frame++;
+    r.inView=camera?frustum.intersectsSphere(r.sphere):true;r.holder.visible=r.inView;
+    if(!r.inView)continue;
+    const distance=camera?Math.max(0,camera.position.distanceTo(r.sphere.center)-r.sphere.radius):0;
+    r.tier=distance<NEAR?'near':distance<MID?'mid':'far';
+    const every=r.tier==='near'?1:r.tier==='mid'?3:8;
+    if(r.frame%every)continue;
+    const state=stateFor(r.record.siteId,elapsed,calm,r.tier==='near'?tier:'low');
+    state.effectsEnabled=!calm&&r.tier!=='far';
+    try{r.model.update(r.pending,state);}catch{}
+    r.pending=0;
+   }
+  },
+  budget(){return residents.reduce((a,r)=>{a[r.inView?r.tier:'culled']++;return a;},{near:0,mid:0,far:0,culled:0});},
+  read(){return residents.map(({record,holder})=>{const b=new T.Box3().setFromObject(holder),s=b.getSize(new T.Vector3());return {name:record.name,siteId:record.siteId,present:holder.parent===scene,position:holder.position.toArray().map(v=>Math.round(v*10)/10),size:s.toArray().map(v=>Math.round(v*10)/10)};});},
   dispose(){for(const {model,holder} of residents){scene.remove(holder);model.dispose();}}
  };
 }
