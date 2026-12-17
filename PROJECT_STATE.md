@@ -50,3 +50,7 @@ Six independent functional research exhibits now exist locally. Fault-Tongue's f
 ## Ocean Above candidate
 
 Seven independent laboratory analogues are operational in the development candidate. Cloudmaw demonstrates bounded evaporation, atmospheric transport, condensation and precipitation. The 12 m bridge overlooks six physical catchments and eighteen sample volumes. Completed trials persist, cancellation restores the prior geometry, and fallback works. The public release is unchanged; refer to EVIDENCE.md for the additional regression limitation. The next independent system is Vortenbray.
+
+## Thinking Atmosphere candidate
+
+Eight fully functioning independent laboratory analogues now exist in the development candidate. Vortenbray adds a closed pressure lattice, pulse, alternating drive, circulation, vertical isolation, 10 m gallery, persistent distribution, journal, cancel, reset and accessible fallback. The public Pages release remains unchanged. Next independent precinct: Terragullet / The Earth Eater.

@@ -11,7 +11,7 @@ const requests=[];
 const server=createServer(async(req,res)=>{try{let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/drakken_zoo\//,'');if(!path)path='index.html';const full=resolve(root,path);if(!full.startsWith(root+'/'))throw Error('outside');const data=await readFile(full);requests.push({path,status:200});res.writeHead(200,{'Content-Type':types[extname(full)]||'application/octet-stream'});res.end(data);}catch{requests.push({path:req.url,status:404});res.writeHead(404);res.end('not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/drakken_zoo/';
 const executable=process.env.BROWSER_BIN||'/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
-const proc=spawn(executable,['--headless=new','--no-first-run','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-extensions',...(['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback'].includes(mode)?['--disable-webgl']:[]),'--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+const proc=spawn(executable,['--headless=new','--no-first-run','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-extensions',...(['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback','pressure-fallback'].includes(mode)?['--disable-webgl']:[]),'--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
 let stderr='';proc.stderr.on('data',d=>stderr+=d.toString().slice(0,5000));let ws;
 try{
  let port;for(let i=0;i<60;i++){try{port=+(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break}catch{await sleep(150)}}assert(port,'DevTools port not available: '+stderr.slice(-1000));
@@ -26,13 +26,30 @@ try{
  const key=(type,key,code)=>cmd('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:({Space:32,ShiftLeft:16,ShiftRight:16,ControlLeft:17,ControlRight:17,ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,PageUp:33,PageDown:34,Enter:13}[code]||key.toUpperCase().charCodeAt(0))});
  await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:base+'?qa=1'});await wait("document.getElementById('district')?.options.length===12 && document.getElementById('coord').textContent.includes('meters')");
- const renderer=await js("!document.getElementById('fallback').hidden ? 'fallback' : 'webgl'");assert.equal(renderer,['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback'].includes(mode)?'fallback':'webgl');
+ const renderer=await js("!document.getElementById('fallback').hidden ? 'fallback' : 'webgl'");assert.equal(renderer,['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback','pressure-fallback'].includes(mode)?'fallback':'webgl');
  const evidenceDir=resolve('.local-uplift-evidence');await mkdir(evidenceDir,{recursive:true});
  const screenshot=async(name,quality=66)=>{const shot=await cmd('Page.captureScreenshot',{format:'jpeg',quality});await writeFile(join(evidenceDir,name+'.jpg'),Buffer.from(shot.data,'base64'));};
  const collectFrames=()=>js(`new Promise(resolve=>{let last=0;const values=[];function frame(t){if(last)values.push(t-last);last=t;if(values.length<30)requestAnimationFrame(frame);else{values.sort((a,b)=>a-b);resolve({medianMs:Math.round(values[15]*100)/100,p95Ms:Math.round(values[28]*100)/100,maxMs:Math.round(values.at(-1)*100)/100,render:JSON.parse(document.getElementById('world').dataset.render||'{}')});}}requestAnimationFrame(frame);})`);
  const coords=()=>js("document.getElementById('coord').textContent");
  const goto=async(name,x,z)=>{await click('mapBtn');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes("+JSON.stringify(name)+")).click()");await wait("document.getElementById('coord').textContent.startsWith("+JSON.stringify(x+' E / '+(-z)+' N')+")",30000);await sleep(300);return coords();};
- if(mode==='cloud-fallback'){
+ if(mode==='pressure-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Vortenbray')).click()");
+   assert(await js("document.getElementById('airPanel').open&&document.getElementById('airWitnessRun').disabled"));await click('airRun');assert.equal(await js("document.getElementById('airTotal').textContent"),'360 / 360');assert(Number(await js("document.getElementById('airSpread').textContent"))>0);await click('airRecord');
+   await click('airReset');await input('airMode','2','change');await click('airRun');assert((await js("document.getElementById('airCompare').textContent")).includes('Circulation'));assert.equal(await js("document.getElementById('airRange').textContent"),'20–20');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,exceptions,errors},null,2));
+ } else if(mode==='pressure'){
+   await click('enter');await goto('Vortenbray',54,-126);assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),10);
+   const geom=()=>js("JSON.parse(document.getElementById('world').dataset.pressureGeometry||'{}')");
+   const initial=await geom();assert.equal(initial.heights.length,18);assert(initial.vectors.every(v=>v===null));await click('interact');assert(await js("document.getElementById('airPanel').open"));await screenshot('pressure-console');
+   await input('airMode','2','change');await click('airIsolate');await click('airWitnessRun');await wait("JSON.parse(document.getElementById('world').dataset.pressureGeometry).vectors.filter(Boolean).length===8",10000);await screenshot('pressure-circulation');await wait("!document.getElementById('airRepeat').disabled",18000);await click('airConsole');assert.equal(await js("document.getElementById('airRange').textContent"),'20–20');await click('airReset');
+   await click('airWitnessRun');await wait("JSON.parse(document.getElementById('world').dataset.pressureGeometry).vectors.some(Boolean)");await screenshot('pressure-pulse');
+   await wait("!document.getElementById('airRepeat').disabled",18000);const first=await geom();assert.notDeepEqual(first.heights,initial.heights);assert.equal(await js("document.getElementById('airTotal').textContent"),'360 / 360');await click('airWitnessRecord');await click('airConsole');
+   await click('airWitnessRun');await wait("!document.getElementById('airWitnessStop').disabled");await click('airWitnessStop');await wait("JSON.parse(document.getElementById('world').dataset.pressureGeometry).vectors.every(v=>v===null)");assert.deepEqual(await geom(),first);await click('airConsole');assert.equal(await js("document.getElementById('airRuns').textContent"),'1');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(250);const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('airPanel').scrollWidth,dialogClient:document.getElementById('airPanel').clientWidth})");assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('pressure-mobile');
+   await cmd('Page.reload');await wait("document.getElementById('airSource')?.options.length===18 && document.getElementById('world').dataset.pressureGeometry");assert.deepEqual(await geom(),first);await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Vortenbray pressure analogue'));await js("document.getElementById('journalPanel').close()");
+
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,first,overflow,exceptions,errors},null,2));
+ } else if(mode==='cloud-fallback'){
    await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Cloudmaw')).click()");
    assert(await js("document.getElementById('cloudPanel').open && document.getElementById('cloudWitnessRun').disabled"));
    await input('cloudCold','0','change');await click('cloudRun');assert.equal(await js("document.getElementById('cloudRain').textContent"),'0');assert(Number(await js("document.getElementById('cloudVapor').textContent"))>0);
@@ -353,6 +370,7 @@ try{
     else if(name==='Abyssoriel'){assert(await js("document.getElementById('sonarPanel').open"));await js("document.getElementById('sonarPanel').close()");}
     else if(name==='Verdgorge'){assert(await js("document.getElementById('forestPanel').open"));await js("document.getElementById('forestPanel').close()");}
     else if(name==='Magma Pleuron'){assert(await js("document.getElementById('geoPanel').open"));await js("document.getElementById('geoPanel').close()");}
+    else if(name==='Vortenbray'){assert(await js("document.getElementById('airPanel').open"));await js("document.getElementById('airPanel').close()");}
     else if(name==='Cloudmaw'){assert(await js("document.getElementById('cloudPanel').open"));await js("document.getElementById('cloudPanel').close()");}
     else if(name==='Fault-Tongue'){assert(await js("document.getElementById('resPanel').open"));await js("document.getElementById('resPanel').close()");}
     else{assert(await js("document.getElementById('surveyPanel').open"));assert((await js("document.getElementById('surveyBody').innerText")).toLowerCase().includes('access boundary'));await click('surveyRecord');}

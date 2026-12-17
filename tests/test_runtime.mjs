@@ -225,3 +225,28 @@ test('Cloudmaw legacy save and corrupted inventory handling preserve six previou
  const v=simulateCloud(initialCloud()).next;restored.cloud=v;assert.deepEqual(readSave({getItem:()=>JSON.stringify(restored)}).cloud,v);
  assert.deepEqual(sanitizeCloud({...v,surface:[180]}).surface,initialCloud().surface);assert.equal(floorHeight(-54,-126),12);assert.equal(floorHeight(-19,-126),0);
 });
+
+import {PRESSURE,AIR_LINKS,initialPressure,sanitizePressure,simulatePressure,pressureTotals,pressureRest} from '../pressure.js';
+test('Thinking Atmosphere: pressure pulse, alternating signed flow, circulation, and isolation',()=>{
+ const b=initialPressure(),p=simulatePressure(b);
+ assert(p.next.last.peak>0&&p.next.last.spread>0);assert(p.frames.some(f=>f.flux.some(v=>v>0)));assert(p.frames.some(f=>f.flux.some(v=>v<0)));
+ const a=simulatePressure({...b,mode:1});assert.notDeepEqual(a.frames.map(f=>f.mass),p.frames.map(f=>f.mass));
+ const c=simulatePressure({...b,mode:2,isolate:true});assert(c.next.last.circulated>0);assert(c.frames.some(f=>f.flux.filter(Boolean).length===8));
+ assert.deepEqual(c.next.mass,b.mass);assert.equal(c.next.last.spread,0);
+ const iso=simulatePressure({...b,isolate:true});assert(iso.frames.every(f=>f.mass.slice(9).every(x=>x===20)&&AIR_LINKS.every(([a,b],i)=>b-a!==9||f.flux[i]===0)));
+ assert(p.frames.some(f=>f.mass.slice(9).some(x=>x!==20)));assert.deepEqual(simulatePressure(b),p);
+});
+test('Pressure model conserves inventory and respects layer isolation across all controls',()=>{
+ for(let source=0;source<18;source++)for(let mode=0;mode<3;mode++)for(let drive=1;drive<=3;drive++)for(const isolate of [false,true]){
+  let s={...initialPressure(),source,mode,drive,isolate};
+  for(let run=0;run<3;run++){const r=simulatePressure(s);assert.equal(r.frames.length,PRESSURE.steps);
+   for(const f of r.frames){assert.equal(pressureTotals(f.mass).total,360);assert(f.mass.every(x=>Number.isInteger(x)&&x>=0));assert(f.flux.every(Number.isInteger));if(isolate){assert.equal(f.mass.slice(0,9).reduce((a,b)=>a+b,0),s.mass.slice(0,9).reduce((a,b)=>a+b,0));}}
+   assert.deepEqual(r.next,sanitizePressure(r.next));assert.deepEqual(r.next.previous,s.mass);s=r.next;}
+ }
+});
+test('Pressure save migration retains all seven previous experiments and rejects corrupt inventories',()=>{
+ const old=defaultSave();delete old.pressure;old.cloud=simulateCloud(initialCloud()).next;const v=readSave({getItem:()=>JSON.stringify(old)});
+ for(const k of ['cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);
+ assert.deepEqual(v.pressure,initialPressure());v.pressure=simulatePressure(initialPressure()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).pressure,v.pressure);
+ assert.deepEqual(sanitizePressure({...v.pressure,mass:[360]}).mass,initialPressure().mass);assert(pressureRest(v.pressure).flux.every(x=>x===0));assert.equal(floorHeight(54,-126),10);
+});

@@ -4,8 +4,8 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 
 | Status | Count |
 | --- | ---: |
-| BLOCKED BY ASSET AVAILABILITY | 88 |
-| PARTIALLY IMPLEMENTED | 57 |
+| BLOCKED BY ASSET AVAILABILITY | 83 |
+| PARTIALLY IMPLEMENTED | 62 |
 | NOT IMPLEMENTED | 48 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
 | IMPLEMENTED AND VERIFIED | 4 |
@@ -25,3 +25,5 @@ Continent Engine candidate: 002–005 receive a finite-material geological test 
 Singing Crust candidate: requirements 007–011 have fictional excitation modes, driver selection, coupled propagation, persistent joint separation, reconstruction and comparison. Deep-resonance gallery 012 and the actual specimen remain outstanding.
 
 Ocean Above candidate: 013–015 and 018 receive eighteen moisture volumes, controlled evaporation, directed condensation and rainfall, and an elevated bridge. Full floodplain transformation, storm tracking, actual specimen and meteorological simulation remain outstanding.
+
+Thinking Atmosphere candidate: 019–023 are partial independent model implementations with pressure chambers, signed flow, alternating pulses, circulation and a vertical isolation gate. Exact encoded gusts, real vortex physics, weather elevator 024 and the living specimen remain outstanding.

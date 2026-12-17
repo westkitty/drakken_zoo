@@ -56,3 +56,10 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - 31 Node and 8 Python tests, production build, Brave WebGL and fallback journeys pass. Multi-precinct regression not completed due to connector interruption. Full-device, performance and specimen approvals remain outstanding.
 - Requirements 013–015 and 018 upgraded to partial; no full-release certification. Owner subsequently explicitly instructed stage, commit and push. This supersedes the prior restriction for a development-branch checkpoint only, not merging into main or publishing Pages; the 200-requirement gate remains in force.
 - Next: Vortenbray independent atmospheric pressure/airflow analogue; preserve seven existing lab journeys and saves.
+
+## Revision 10 — Thinking Atmosphere (2026-12-17)
+
+- Cloudmaw checkpoint published via authenticated GitHub connector at a96d35bf8a1154ba81c6ae022e119c3ae02b9b08 because Big Mac HTTPS and SSH push credentials were unavailable. Exact Git tree 3d58aea717e1b0cc5384fdb2c0be92ea6b62db83 verified against local archive commit 951ebc6634dd414d23f6aded865ba0b93bea9393. Active branch aligned to published ref.
+- Eight research analogues. Vortenbray adds conserved pressure transfer, two layers, selectable driver/alternation/circulation, visible physical changes, journal, cancel and fallback.
+- 34 Node plus 8 Python tests, production build and Brave pressure/fallback pass. Additional multi-precinct and full physical device/performance regression remain outstanding.
+- Five requirements 019–023 move to partial. User-authorized development branch checkpoint; no main merge or Pages deployment permitted by full-release gate. Continue with Terragullet.

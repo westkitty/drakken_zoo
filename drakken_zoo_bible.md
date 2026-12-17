@@ -61,3 +61,8 @@
 - Cloudmaw / 009: independent closed moisture experiment; six catchments, eighteen volume samples, 180 conserved water-equivalent units, selectable source, destination, input and cooling, staged rain, persistent observations, cancellation, journal and 12 m public bridge. No canonical creature anatomy or historical assertion added.
 - 39 automated checks and two Brave journeys pass. WebGL journey observes 30 evaporated, 28 collected, 2 remaining airborne; exact state reload and mobile-emulated console validated. Additional multi-precinct regression was interrupted by remote timeout.
 - Four numbered requirements move to partial; all 200 remain tracked. Development checkpoint publication on its own branch explicitly authorized; main and Pages remain gated.
+
+## Revision 10 — Thinking Atmosphere (2026-12-17)
+
+- Vortenbray / 012: fictional pressure lattice, 18 chambers and 33 signed transfer links, bounded pulse, alternating input and eight-edge circulation, vertical isolation, 360 conserved model units, 10 m gallery. No claimed specimen geometry or real weather calibration.
+- 42 automated tests and two Brave journeys passed, including visible flows, changed chamber heights, exact reload and mobile-emulated console. Five original requirements become partial; all 200 remain tracked. Weather elevator and real specimen remain outstanding.

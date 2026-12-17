@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
 import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
+import {CHAMBERS,AIR_LINKS,initialPressure,pressureRest} from './pressure.js';
 import {ZONES as CLOUD_ZONES,initialCloud,cloudRest} from './cloud.js';
 import {NODES as RES_NODES,LINKS as RES_LINKS,initialResonance,restFrame} from './resonance.js';
 import {GEO,GEO_COUNT,BED,VENTS,STATIONS,geoPosition,initialGeology} from './geology.js';
@@ -114,8 +115,8 @@ export function createWorld(canvas){
  box(0,24,-279,70,48,12,stone);box(0,49,-279,77,2,14,slate);box(0,13,-272,20,26,1.2,black);
  for(const side of [-1,1])for(let k=0;k<4;k++){box(side*(15+k*7),23,-271.5,3.4,46,1.8,dark);box(side*(15+k*7),43,-270.3,3.8,.38,.4,signal);}
  sign('CONTAINMENT SERVICES','PUBLIC LIMIT / NO SPECIMEN ACCESS',0,31,-272.7,0,24);
- for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
- for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:0;
+ for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
+ for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:0;
    if(raised){
      const h=raised,angle=side*Math.atan2(h,28);
      const ramp=mesh(boxGeo,road,side*33,h/2-.27,z);ramp.scale.set(Math.hypot(28,h),.55,26);ramp.rotation.z=angle;ramp.castShadow=true;ramp.receiveShadow=true;
@@ -138,7 +139,7 @@ export function createWorld(canvas){
    const deckY=raised;box(side*61,deckY+1.1,z+10,1.4,2.2,2.5,bronze);box(side*61,deckY+2.25,z+10,1.8,.22,2.8,em);
    box(cx,-.5,z,78,1,66,dark);
    // Unique containment infrastructure; none depicts a specimen.
-   if(s.family==='Atmospheric'&&s.id!=='009'){
+   if(s.family==='Atmospheric'&&s.id!=='009'&&s.id!=='012'){
      for(let k=0;k<5;k++){const h=26+k*4;cyl(cx+side*(k-2)*13,h/2,z,1.2,h,accent);cyl(cx+side*(k-2)*13,h,z,6,.7,glass);}
      for(let i=0;i<3;i++){const ring=mesh(new T.TorusGeometry(25-i*4,.55,6,48),accent,cx,9+i*12,z);ring.rotation.x=Math.PI/2;}
    }else if(s.family==='Biosphere'&&s.id!=='015'){
@@ -181,8 +182,7 @@ export function createWorld(canvas){
    if(s.id==='009'){
      // Moisture volumes and catchments are constructed below.
    }else if(s.id==='012'){
-     for(let q=0;q<3;q++){const ring=mesh(new T.TorusGeometry(15+q*2,.42,6,48),steel,cx,10+q*10,z);ring.rotation.x=Math.PI/2;ring.rotation.z=.1*q;}
-     for(const zz of [-18,18])box(cx,18,z+zz,.9,36,.9,ceramic);
+     // Pressure chambers and vector links are constructed below.
    }else if(s.id==='019'){
      for(let q=0;q<4;q++){const zz=z-23+q*15;box(cx,3.2,zz,52,2,5,steel);for(let k=0;k<12;k++)cyl(cx-25+k*4.5,4.4,zz,1.2,.45,oxide);box(cx+26,5,zz,4,10,7,slate);}
    }else if(s.id==='039'){
@@ -195,6 +195,31 @@ export function createWorld(canvas){
    for(const dz of [-33,33]){box(cx,4,z+dz,82,8,2,stone);box(cx,8.3,z+dz,82,.6,3,bronze)}
    box(side*147,5,z,2,10,68,dark);if(!raised){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
  }
+ // Thinking Atmosphere: physical pressure cylinders and signed transfer vectors.
+ const airGroup=new T.Group();scene.add(airGroup);
+ const airChambers=[],airArrows=[],airLow=new T.Color(0x476b9c),airHigh=new T.Color(0x81eadc);
+ const airFrame=new T.LineBasicMaterial({color:0x7797a5,transparent:true,opacity:.35});
+ const airTubeGeo=new T.CylinderGeometry(3,3,1,20);
+ for(const [i,p] of CHAMBERS.entries()){
+   const support=mesh(boxGeo,steel,p.x,p.y-3.7,p.z,airGroup);support.scale.set(7,.45,7);
+   const m=new T.MeshStandardMaterial({color:0x699fb1,metalness:.15,roughness:.33,emissive:0x1d4754,emissiveIntensity:.45});
+   const piston=mesh(airTubeGeo,m,p.x,p.y,p.z,airGroup);
+   const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(7,10,7)),airFrame);frame.position.set(p.x,p.y+1,p.z);airGroup.add(frame);
+   const ring=mesh(new T.TorusGeometry(3.7,.14,6,32),bronze,p.x,p.y-3,p.z,airGroup);ring.rotation.x=Math.PI/2;
+   airChambers.push({piston,m,p});sign(String(i%9+1)+' / '+(i<9?'LOW':'HIGH'),'PRESSURE CHAMBER',p.x-3.9,p.y-2,p.z,-Math.PI/2,4.7);
+ }
+ for(const [i,j] of AIR_LINKS){
+   const a=CHAMBERS[i],b=CHAMBERS[j],from=new T.Vector3(a.x,a.y+1,a.z),to=new T.Vector3(b.x,b.y+1,b.z);
+   const path=new T.Line(new T.BufferGeometry().setFromPoints([from,to]),airFrame);airGroup.add(path);
+   const arrow=new T.ArrowHelper(new T.Vector3(1,0,0),from,1,0x9aedff,.8,.5);airGroup.add(arrow);airArrows.push({arrow,from,to});
+ }
+ function setPressure(f){
+   for(let i=0;i<18;i++){const {piston,m,p}=airChambers[i],amount=f.mass[i],h=Math.max(.05,amount/40*7);piston.scale.set(1,Math.min(9,h),1);piston.position.y=p.y-3+piston.scale.y/2;piston.visible=amount>0;m.color.copy(airLow).lerp(airHigh,Math.min(1,amount/40));m.emissiveIntensity=.15+Math.min(1,amount/40)*.55;}
+   for(let i=0;i<airArrows.length;i++){const {arrow,from,to}=airArrows[i],q=f.flux[i];arrow.visible=q!==0;if(!q)continue;const a=q>0?from:to,b=q>0?to:from,dir=new T.Vector3().subVectors(b,a),len=dir.length();dir.normalize();arrow.position.copy(a).addScaledVector(dir,len*.25);arrow.setDirection(dir);arrow.setLength(len*.5,2.4,1.1);arrow.setColor(new T.Color(q>0?0x86edff:0xf7cf8b));arrow.line.material.opacity=Math.min(1,.4+Math.abs(q)*.15);}
+ }
+ function readPressureGeometry(){return {heights:airChambers.map(({piston})=>piston.visible?piston.scale.y:0),vectors:airArrows.map(({arrow})=>arrow.visible?arrow.quaternion.toArray():null)};}
+ sign('THE THINKING ATMOSPHERE','PRESSURE LATTICE / SIGNED FLOW',66,17,-149,-Math.PI/2,15);
+ setPressure(pressureRest(initialPressure()));
  // The Ocean Above: six separated catchments beneath three levels of sampled moisture.
  const cloudGroup=new T.Group();scene.add(cloudGroup);
  const cloudVolumes=[],cloudBasins=[],cloudRains=[];
@@ -545,5 +570,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }
