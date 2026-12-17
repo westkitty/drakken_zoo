@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
 import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
+import {FREQ,TRANSMITTER,RECEIVERS,initialFrequency,frequencyRest} from './frequency.js';
 import {URBAN,LOTS,PASSAGES,initialUrban,urbanRest,urbanSummary} from './urban.js';
 import {BED_POSITIONS,initialSubstrate,substrateRest} from './substrate.js';
 import {CHAMBERS,AIR_LINKS,initialPressure,pressureRest} from './pressure.js';
@@ -117,8 +118,8 @@ export function createWorld(canvas){
  box(0,24,-279,70,48,12,stone);box(0,49,-279,77,2,14,slate);box(0,13,-272,20,26,1.2,black);
  for(const side of [-1,1])for(let k=0;k<4;k++){box(side*(15+k*7),23,-271.5,3.4,46,1.8,dark);box(side*(15+k*7),43,-270.3,3.8,.38,.4,signal);}
  sign('CONTAINMENT SERVICES','PUBLIC LIMIT / NO SPECIMEN ACCESS',0,31,-272.7,0,24);
- for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:s.id==='019'?13.8:s.id==='039'?25.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
- for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:s.id==='019'?12:s.id==='039'?24:0;
+ for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:s.id==='019'?13.8:s.id==='039'?25.8:s.id==='032'?17.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
+ for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:s.id==='019'?12:s.id==='039'?24:s.id==='032'?16:0;
    if(raised){
      const h=raised,angle=side*Math.atan2(h,28);
      const ramp=mesh(boxGeo,road,side*33,h/2-.27,z);ramp.scale.set(Math.hypot(28,h),.55,26);ramp.rotation.z=angle;ramp.castShadow=true;ramp.receiveShadow=true;
@@ -149,7 +150,7 @@ export function createWorld(canvas){
      for(let k=0;k<4;k++){const o=mesh(new T.TorusGeometry(17,.6,6,40,Math.PI),accent,cx,0,z-24+k*16);o.rotation.y=0;}
    }else if(s.id==='039'){
      // Active urban model is constructed below.
-   }else if(s.family==='Special'){
+   }else if(s.family==='Special'&&s.id!=='032'){
      for(let i=0;i<5;i++){const ring=mesh(new T.TorusGeometry(13+i*2,.62,6,40),accent,cx+side*(i-2)*12,19,z);ring.rotation.y=Math.PI/2;}
      box(cx,4,z,60,8,10,black);for(let i=0;i<7;i++)box(cx+side*(i-3)*8,8.4,z,.45,.6,9,em);
    }
@@ -173,7 +174,7 @@ export function createWorld(canvas){
     // The bounded processing test bed below supplies the active infrastructure.
    }else if(s.id==='039'){
      // Active urban model is constructed below.
-   }else if(s.family==='Special'){
+   }else if(s.family==='Special'&&s.id!=='032'){
     for(let q=0;q<6;q++){const zz=z-25+q*10;cyl(side*133,7,zz,2.2,14,steel);cyl(side*133,14.6,zz,3.2,1.2,ceramic);box(side*123,14,zz,19,.6,.6,bronze);}
     box(cx,26,z,58,1.5,2,slate);for(let q=0;q<8;q++)box(cx+(q-3.5)*7,24,z,.4,4,.4,signal);
    }
@@ -187,13 +188,61 @@ export function createWorld(canvas){
    }else if(s.id==='039'){
      // Active urban model is constructed below.
    }else if(s.id==='032'){
-     for(let q=0;q<3;q++){const zz=z-18+q*18;const dish=mesh(new T.SphereGeometry(7,20,10,0,Math.PI*2,0,Math.PI/3),ceramic,cx,18,zz);dish.rotation.z=Math.PI/2;dish.material.side=T.DoubleSide;box(cx,7,zz,1.5,14,1.5,steel);}
+     // Active isolated communications array is constructed below.
    }else if(s.id==='045'){
      for(let q=0;q<9;q++){const zz=z-24+q*6;box(cx,10,zz,4,20,4.5,slate);box(cx-side*2.2,14,zz,.3,6,3.6,pale);for(let k=0;k<5;k++)box(cx-side*2.4,12+k*.8,zz,.12,.16,2.6,dark);}
    }
    for(const dz of [-33,33]){box(cx,4,z+dz,82,8,2,stone);box(cx,8.3,z+dz,82,.6,3,bronze)}
    box(side*147,5,z,2,10,68,dark);if(!raised){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
  }
+ // The Last Frequency: isolated directed relays, spatial rings, dust and actual receiver readback.
+ const freqGroup=new T.Group();scene.add(freqGroup);
+ const freqSource=new T.Vector3(TRANSMITTER.x,TRANSMITTER.y,TRANSMITTER.z),freqAxis=new T.Vector3(0,0,1),freqUp=new T.Vector3(0,1,0);
+ const signalGood=new T.MeshBasicMaterial({color:0x8de9e5}),signalBad=new T.MeshBasicMaterial({color:0xefab62}),signalPending=new T.MeshBasicMaterial({color:0x455667});
+ const signalPositive=new T.MeshBasicMaterial({color:0x9be9fa,transparent:true,opacity:.77,depthWrite:false}),signalNegative=new T.MeshBasicMaterial({color:0xfac78d,transparent:true,opacity:.74,depthWrite:false});
+ const signalIdle=new T.MeshBasicMaterial({color:0x7796ac,transparent:true,opacity:.35,depthWrite:false});
+ const dishMaterial=new T.MeshStandardMaterial({color:0xbdc6ca,metalness:.38,roughness:.6,side:T.DoubleSide});
+ const signalPedestal=mesh(cylGeo,steel,freqSource.x,7.8,freqSource.z,freqGroup);signalPedestal.scale.set(3.6,15.6,3.6);
+ const emitter=new T.Group();emitter.position.copy(freqSource);freqGroup.add(emitter);
+ for(let k=0;k<3;k++){const ring=mesh(new T.TorusGeometry(2.6+k*.58,.22,8,44),k===1?bronze:signal,0,0,-k*.6,emitter);}
+ const emitterCore=mesh(sphereGeo,signalGood,0,0,.35,emitter);emitterCore.scale.setScalar(.92);
+ sign('TRANSMITTER','ISOLATED BURST SOURCE',freqSource.x+4,11,freqSource.z,Math.PI/2,7);
+ const freqReceivers=[];
+ for(const [i,p] of RECEIVERS.entries()){
+   const center=new T.Vector3(p.x,p.y,p.z),direction=freqSource.clone().sub(center).normalize();
+   const base=mesh(cylGeo,steel,p.x,(p.y-4)/2,p.z,freqGroup);base.scale.set(2.9,p.y-4,2.9);
+   const g=new T.Group();g.position.copy(center);g.quaternion.setFromUnitVectors(freqUp,direction);freqGroup.add(g);
+   const dish=mesh(new T.SphereGeometry(5.2,30,16,0,Math.PI*2,0,Math.PI/2.9),dishMaterial,0,-2.2,0,g);
+   const rim=mesh(new T.TorusGeometry(4.65,.22,8,50),bronze,0,.18,0,g);rim.rotation.x=Math.PI/2;
+   const feed=mesh(cylGeo,steel,0,1.9,0,g);feed.scale.set(.22,4,.22);
+   const lens=mesh(sphereGeo,signalPending,0,3.75,0,g);lens.scale.setScalar(.53);
+   const panel=mesh(boxGeo,dark,p.x+4,p.y-5.8,p.z,freqGroup);panel.scale.set(.8,2.7,13);
+   const bars=[];
+   for(let k=0;k<FREQ.count;k++){const bar=mesh(boxGeo,signalPending,p.x+4.47,p.y-5.8,p.z+(k-5.5),freqGroup);bar.scale.set(.18,1.35,.75);bars.push(bar);}
+   sign(p.name.toUpperCase(),'RECEIVER READBACK',p.x+4.65,p.y-8.4,p.z,Math.PI/2,7.5);
+   const positions=[],dx=center.x-freqSource.x,dy=center.y-freqSource.y,dz=center.z-freqSource.z;
+   for(let k=0;k<60;k++){const t=.22+((k*37)%59)/59*.60,angle=k*2.399963,rad=1.8+((k*17)%11)*.24;positions.push(freqSource.x+dx*t+Math.sin(angle)*rad*.62,freqSource.y+dy*t+Math.cos(angle)*rad,freqSource.z+dz*t+Math.sin(angle)*rad);}
+   const dustGeometry=new T.BufferGeometry();dustGeometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));dustGeometry.setDrawRange(0,0);
+   const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xccadf1,size:.6,transparent:true,opacity:.8,depthWrite:false}));freqGroup.add(dust);
+   freqReceivers.push({center,lens,bars,dust});
+ }
+ const freqSpatialRings=[];const ringGeometry=new T.TorusGeometry(1.75,.11,7,36);
+ for(let i=0;i<10;i++)freqSpatialRings.push(mesh(ringGeometry,signalIdle,0,0,0,freqGroup));
+ const freqBeamGeometry=new T.BufferGeometry().setFromPoints([freqSource,freqReceivers[0].center]);const freqBeam=new T.Line(freqBeamGeometry,new T.LineBasicMaterial({color:0x91bbd2,transparent:true,opacity:.43}));freqGroup.add(freqBeam);
+ const freqPulse=mesh(sphereGeo,signalPositive,0,0,0,freqGroup);freqPulse.scale.setScalar(1.1);
+ function setFrequency(f){
+   const m=f.measurement,target=freqReceivers[m.receiver],dir=target.center.clone().sub(freqSource).normalize(),present=f.active||f.received>0,ringCount=4+m.band*3;
+   emitter.quaternion.setFromUnitVectors(freqAxis,dir);
+   const attr=freqBeam.geometry.attributes.position;attr.setXYZ(0,freqSource.x,freqSource.y,freqSource.z);attr.setXYZ(1,target.center.x,target.center.y,target.center.z);attr.needsUpdate=true;freqBeam.geometry.computeBoundingSphere();freqBeam.visible=present;
+   for(let i=0;i<freqSpatialRings.length;i++){const o=freqSpatialRings[i];o.visible=present&&i<ringCount;if(!o.visible)continue;const t=(i+1)/(ringCount+1);o.position.copy(freqSource).lerp(target.center,t);o.quaternion.setFromUnitVectors(freqAxis,dir);o.scale.setScalar(1+.11*Math.sin(i*.8+m.band));o.material=f.active?(f.symbol>0?signalPositive:signalNegative):signalIdle;}
+   freqPulse.visible=f.active;if(f.active){freqPulse.position.copy(freqSource).lerp(target.center,f.progress);freqPulse.material=f.symbol>0?signalPositive:signalNegative;}
+   for(let i=0;i<3;i++){const r=freqReceivers[i],sel=i===m.receiver;r.dust.geometry.setDrawRange(0,sel&&present?m.dust*20:0);r.dust.visible=sel&&present&&m.dust>0;r.lens.material=sel&&present?signalGood:signalPending;
+     for(let k=0;k<FREQ.count;k++){const bar=r.bars[k],sample=m.samples[k],received=sel&&k<f.received;bar.material=received?(sample.delivered===sample.symbol?signalGood:signalBad):signalPending;bar.scale.y=received?1.35+Math.min(1,sample.strength):1.35;}
+   }
+ }
+ function readFrequencyGeometry(){return {rings:freqSpatialRings.filter(r=>r.visible).length,pulse:freqPulse.visible?freqPulse.position.toArray():null,dust:freqReceivers.map(r=>r.dust.visible?r.dust.geometry.drawRange.count:0),receivers:freqReceivers.map(r=>r.bars.map(b=>b.material===signalGood?1:b.material===signalBad?-1:0)),selected:freqReceivers.findIndex(r=>r.lens.material===signalGood)};}
+ sign('THE LAST FREQUENCY','ISOLATED COMMUNICATION / RECEIVER ARRAY',-66,23,187,Math.PI/2,15);
+ setFrequency(frequencyRest(initialFrequency()));
  // Spiremolt: a sixteen-lot physical skyline and material-driven blocked passages.
  const urbanGroup=new T.Group();scene.add(urbanGroup);
  const urbanTowers=[],urbanLinks=[];
@@ -660,5 +709,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,setFrequency,readFrequencyGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

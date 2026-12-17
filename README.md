@@ -65,3 +65,7 @@ Visit Terragullet from the map or archive. From the 12 m observation gallery, me
 ## The City That Outgrew Its People (development branch; not published on Pages)
 
 Visit Spiremolt from the map or archive. From the 24 m gallery, allocate finite construction stock to sixteen lots by concentrated, distributed or peripheral growth. Each level transfers two units into the skyline and generates one husk unit; deposits obstruct passages at two units while collected material remains in the inventory. See cyan reachable and amber cut-off façades, physical barriers and before/current accessible levels. Collect existing deposits without removing towers, compare managed growth, record, cancel, reset and use the non-WebGL instrument. The model is an independent abstract analogue, not a specimen, population simulation or engineering forecast.
+
+## The Last Frequency (development branch; not published on Pages)
+
+Visit Lyriboris from the map or archive. From the 16 m gallery, select one of three receiver paths, three normalized bands, three signed twelve-symbol bursts and four harmonic dust levels. Watch wavefront rings, the traveling pulse, dust and the physical correct/corrupt readback. The default central relay at medium dust receives seven of twelve symbols correctly; reference-phase recovery receives twelve. Compare completed measurements, record, cancel, reset or use the renderer-independent instrument. Fictional independent analogue, not real radio propagation, orbital proximity or a living specimen.

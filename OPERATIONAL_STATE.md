@@ -75,3 +75,9 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - Resumed clean development branch at 5b1a37794221740c16ba5e45ae08512936417164. Ten operational independent analogues. Spiremolt adds deterministic finite city growth, graph access, material-conserving husk collection/reclamation, physical skyline and 24 m gallery.
 - 40 Node plus 8 Python tests, final production/syntax, WebGL and fallback journeys pass. Actual screenshot inspected after sightline correction; exact rollback, reload, journal and mobile-emulated fit. Full physical-device/performance and multi-precinct regression outstanding.
 - Six partial requirements 055–060 added; owner explicitly authorized development branch checkpoint stage, commit and push. Full 200-requirement release gate unchanged. Next: Lyriboris research analogue.
+
+## Revision 13 — Last Frequency (2026-12-17)
+
+- Resumed clean development branch at 59003f1582bea93830b6e13a3028149a754550fa. Eleven operational independent analogues. Lyriboris provides deterministic signed signal transmission, normalized interference, selectable reference recovery, physical readback, journal and 16 m gallery.
+- 43 Node plus 8 Python tests, build, WebGL and no-WebGL Brave journeys pass. Screenshot inspected; rollback, exact reload and mobile-emulated fit verified. Physical-device/performance and broad multi-precinct regression outstanding.
+- Five partial requirements 061–065 added. Owner authorized branch stage, commit and push. Full 200-requirement release gate unchanged. Next: Lexiclast.

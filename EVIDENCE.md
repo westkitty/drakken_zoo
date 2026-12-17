@@ -126,3 +126,11 @@ Source: Verdgorge dossier at https://github.com/westkitty/Starsilk_Character_Dos
 - Brave WebGL urban journey passed twice, including final 24 m gallery and closer rail endpoint, segmented access-colored facades and actual screenshot inspection. Initial 21 built/accessible levels became 45 built, only 31 accessible, 10 blocked passages, 13 reachable lots. Reclamation transferred 24 husk units to storage and restored all 45 levels without changing the skyline. Exact cancellation, final reload and journal, 390 × 844 emulated mobile fit; no runtime/network errors in final run. Intermediate duplicate facade context identifier was corrected and verified before closure.
 - Brave no-WebGL urban fallback passed control, blocked/managed growth and material-preserving reclamation. Physical device and broad multi-precinct regression not claimed.
 - Requirements 055–060 move to partial: fictional independent urban test bed, not real city engineering or a living specimen. Full-release gate and Pages remain unchanged. Owner authorized branch stage/commit/push.
+
+## The Last Frequency (2026-12-17)
+
+- Began from clean published Spiremolt commit 59003f1582bea93830b6e13a3028149a754550fa, tree 57b8af798a6ef70e58a278164eca084e6efb3594.
+- 43 Node and 8 Python tests pass. All 216 control combinations × three trials verify deterministic bounded 24-frame samples, actual decoded-symbol counts, comparison and sanitized legacy saves retaining ten prior laboratories. Build and syntax checks pass.
+- Brave WebGL journey passed: 16 m guided gallery, seven visible wavefront rings, forty central-path dust points, seven correct and five corrupt physical markers; reference-assisted repeat recovered all twelve. Inspected live trial screenshot. Cancellation, journal, exact reload and 390 × 844 emulated mobile fit verified, no runtime/network errors.
+- Brave no-WebGL fallback passed raw, recovered and clear trials. No physical-device certification or full multi-precinct regression claimed.
+- Requirements 061–065 become partial independent apparatus. 066 remains outstanding; no real RF, orbital behavior or living specimen asserted. Owner authorized development branch checkpoint; main/Pages and full-release gate unchanged.

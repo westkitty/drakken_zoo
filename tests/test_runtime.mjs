@@ -16,7 +16,7 @@ test('load allocation conserves supply across 200 cases and respects service req
 test('network changes create actual service state differences',()=>{const n=initialNetwork(),a=solve(n);n.capacity=12;const b=solve(n);assert(b.count<a.count);n.services[n.selected]=false;assert.equal(solve(n).powered[n.selected],false);});
 test('save roundtrip, invalid and hostile data are bounded',()=>{const mem=new Map(),storage={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};const d=defaultSave();d.visits=['038'];d.network.mode=1;d.journal=[{title:'Observation',note:'test',date:'2026-12-14'}];d.prefs.calm=true;assert(saveState(storage,d));assert.deepEqual(readSave(storage),d);mem.set('draxis.v1','broken');assert.deepEqual(readSave(storage),defaultSave());mem.set('draxis.v1',JSON.stringify({version:1,network:{mode:9,capacity:999,demands:[-4],selected:999},visits:['038','bogus','038'],prefs:{sensitivity:100,quality:'bogus'}}));const s=readSave(storage);assert.equal(s.network.capacity,100);assert.equal(s.network.demands[0],2);assert.equal(s.network.selected,11);assert.deepEqual(s.visits,['038']);assert.equal(s.prefs.sensitivity,5);assert.equal(s.prefs.quality,'balanced');assert(!saveState({setItem(){throw Error('quota')}},d));});
 
-test('elevated civic observation ramp is continuous and bounded',()=>{assert.equal(floorHeight(-19,126),0);assert.equal(floorHeight(-47,126),12);assert.equal(floorHeight(-54,126),12);assert.equal(floorHeight(-54,210),0);for(let x=-20;x>=-47;x--)assert(floorHeight(x,126)>=floorHeight(x+1,126));});
+test('elevated civic observation ramp is continuous and bounded',()=>{assert.equal(floorHeight(-19,126),0);assert.equal(floorHeight(-47,126),12);assert.equal(floorHeight(-54,126),12);assert.equal(floorHeight(-54,210),16);for(let x=-20;x>=-47;x--)assert(floorHeight(x,126)>=floorHeight(x+1,126));});
 
 import {MOVEMENT,FLIGHT_PAD,BINDINGS,keyCode,InputState,createPlayer,stepPlayer,settlePlayer,launchPlayer,motionIntent,makeCollisionQuery} from '../locomotion.js';
 const tick=(p,i={},n=1,collision=()=>true,opts={})=>{let e;for(let k=0;k<n;k++)e=stepPlayer(p,i,1/60,collision,opts);return e;};
@@ -306,4 +306,32 @@ test('Urban save migration retains nine previous labs and rejects malformed inve
  const old=defaultSave();delete old.urban;old.substrate=simulateSubstrate(initialSubstrate()).next;const v=readSave({getItem:()=>JSON.stringify(old)});
  for(const k of ['substrate','pressure','cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);assert.deepEqual(v.urban,initialUrban());
  v.urban=simulateUrban(initialUrban()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).urban,v.urban);assert.deepEqual(sanitizeUrban({...v.urban,reserve:10000}).levels,initialUrban().levels);assert.equal(urbanRest(v.urban).active,-1);assert.equal(floorHeight(54,126),24);
+});
+
+import {FREQ,TRANSMITTER,RECEIVERS,BURSTS,initialFrequency,sanitizeFrequency,signalDistance,measureBurst,frequencyRest,simulateFrequency} from '../frequency.js';
+test('Last Frequency: clear path, dust corruption, reference recovery and selectable spatial path',()=>{
+ const b=initialFrequency(),clear=measureBurst({...b,dust:0}),poor=measureBurst(b),corrected=measureBurst({...b,recover:true});
+ assert.equal(clear.rawCorrect,12);assert.equal(poor.rawCorrect,7);assert.equal(poor.deliveredCorrect,7);assert.equal(corrected.recoveredCorrect,12);assert.equal(corrected.deliveredCorrect,12);
+ assert.deepEqual(poor.samples.map(x=>[x.i,x.q,x.raw,x.recovered]),corrected.samples.map(x=>[x.i,x.q,x.raw,x.recovered]));
+ assert.equal(measureBurst({...b,dust:3}).rawCorrect,6);assert(signalDistance(0)<signalDistance(1)&&signalDistance(1)<signalDistance(2));assert.notDeepEqual(measureBurst({...b,band:2}).samples,poor.samples);
+ const a=simulateFrequency(b);assert.deepEqual(simulateFrequency(b),a);assert.equal(a.frames.length,24);assert.equal(a.frames.at(-1).received,12);
+ const second=simulateFrequency({...a.next,recover:true}).next;assert.equal(second.trials,2);assert.deepEqual(second.previous,a.next.last);assert.equal(second.last.deliveredCorrect,12);
+});
+test('Signal measurements are deterministic, bounded and count actual decoded symbols for all controls',()=>{
+ for(let receiver=0;receiver<3;receiver++)for(let band=0;band<3;band++)for(let burst=0;burst<3;burst++)for(let dust=0;dust<=3;dust++)for(const recover of [false,true]){
+  let s={...initialFrequency(),receiver,band,burst,dust,recover};
+  for(let run=0;run<3;run++){const r=simulateFrequency(s),m=r.next.last;assert.equal(m.samples.length,12);assert(m.amplitude>=.19&&m.amplitude<=1);assert.equal(m.distance,Math.round(Math.hypot(RECEIVERS[receiver].x-TRANSMITTER.x,RECEIVERS[receiver].y-TRANSMITTER.y,RECEIVERS[receiver].z-TRANSMITTER.z)*1000)/1000);
+   for(const [i,f] of r.frames.entries()){assert.equal(f.received,Math.floor((i+1)/2));assert.equal(f.symbol,BURSTS[burst][Math.floor(i/2)]);assert(f.progress>0&&f.progress<=1);assert.deepEqual(f.measurement,m);}
+   for(const [i,x] of m.samples.entries()){assert.equal(x.symbol,BURSTS[burst][i]);assert([-1,1].includes(x.raw)&&[-1,1].includes(x.recovered));assert.equal(x.delivered,recover?x.recovered:x.raw);assert([x.i,x.q,x.strength,x.reference].every(Number.isFinite));assert(x.strength>=0&&x.strength<=2);}
+   assert.equal(m.rawCorrect,m.samples.filter(x=>x.raw===x.symbol).length);assert.equal(m.recoveredCorrect,m.samples.filter(x=>x.recovered===x.symbol).length);assert.equal(m.deliveredCorrect,m.samples.filter(x=>x.delivered===x.symbol).length);
+   assert.deepEqual(r.next,sanitizeFrequency(r.next));assert.deepEqual(r.next.previous,s.last);s=r.next;
+  }
+ }
+});
+test('Signal save migration retains ten previous labs and recomputes untrusted saved measurements',()=>{
+ const old=defaultSave();delete old.frequency;old.urban=simulateUrban(initialUrban()).next;const v=readSave({getItem:()=>JSON.stringify(old)});
+ for(const k of ['urban','substrate','pressure','cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);assert.deepEqual(v.frequency,initialFrequency());
+ v.frequency=simulateFrequency(initialFrequency()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).frequency,v.frequency);
+ const malformed={...v.frequency,last:{...v.frequency.last,rawCorrect:999,samples:[]}};assert.deepEqual(sanitizeFrequency(malformed).last,v.frequency.last);assert.equal(sanitizeFrequency({...v.frequency,last:{receiver:100}}).last,null);
+ assert.equal(frequencyRest(v.frequency).received,12);assert.equal(frequencyRest(v.frequency).active,false);assert.equal(floorHeight(-54,210),16);
 });

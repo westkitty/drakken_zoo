@@ -62,3 +62,7 @@ Nine independent research laboratories are operational in the development branch
 ## City That Outgrew Its People candidate
 
 Ten independent research laboratories are operational in the development branch. Spiremolt contributes a sixteen-lot persistent physical skyline, finite construction inventory, 24-link accessibility network, deposited husks, material-preserving reclaim and collection, before/current accessible-level comparison and 24 m elevated gallery. The public Pages release is unchanged. Next independent precinct: Lyriboris / The Last Frequency.
+
+## Last Frequency candidate
+
+Eleven independent research laboratories are operational in the development branch. Lyriboris adds three relay paths, normalized bands, signed twelve-symbol transmission, selectable harmonic dust, reference recovery, physical receiver readback, paired trials, saved observations and a 16 m elevated gallery. No calibrated radio propagation, orbital proximity or specimen. Public Pages unchanged. Next independent precinct: Lexiclast / Grammar of Surrender.

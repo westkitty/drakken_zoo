@@ -76,3 +76,8 @@
 
 - Spiremolt / 039: independent urban transformation analogue, sixteen bounded lots, twenty-four passages, 240-unit ledger, varied growth distribution, retained husks, physical blockage and reachable-floor index, material-safe reclamation and upright 24 m gallery view. No canonical creature anatomy or real urban engineering assertion added.
 - 48 automated checks, two rendered Brave journeys and fallback pass. Default demonstrated 21 → 45 built levels, 31 accessible and ten obstructed passages; reclamation restores all 45 without demolishing structures. Six original requirements 055–060 become partial; all 200 IDs retained.
+
+## Revision 13 — Last Frequency (2026-12-17)
+
+- Lyriboris / 032: independent normalized signal apparatus, three spatial paths, three bands and three twelve-symbol bursts, four harmonic dust levels, reference compensation, physical wavefronts and correct/corrupt readback, 16 m gallery. No canonical creature anatomy, real RF or orbital model.
+- 51 automated checks and rendered/fallback Brave journeys pass. Default central relay changes from 7/12 to 12/12 correct with reference recovery. Five original requirements 061–065 become partial; 066 remains outstanding, all 200 IDs retained.
