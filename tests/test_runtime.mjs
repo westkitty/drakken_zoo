@@ -385,13 +385,28 @@ test('Research storage sanitizes malformed records and preserves previous labora
  const s=sanitizeResearch({version:1,route:'bad',bookmarks:['032','032','unknown','045'],records:{'032':[bad,good,{...good,date:'not-a-date'}],unknown:[good],'045':[good]}});assert.equal(s.route,'all');assert.deepEqual(s.bookmarks,['032','045']);assert.deepEqual(s.records,{'032':[good]});migrated.research=s;assert.deepEqual(readSave({getItem:()=>JSON.stringify(migrated)}).research,s);
 });
 
-import {SPECIMENS,GENESIS,FAMILIES,filterSpecimens,qualification} from '../specimens.js';
+import {SPECIMENS,GENESIS,FAMILIES,RESIDENTS,OWNER_APPROVAL,filterSpecimens,qualification} from '../specimens.js';
+import {existsSync,readFileSync} from 'node:fs';
 import {PHOTO_SLOTS,PHOTO_LIMIT,recordPrint,sanitizePhotos,photoSlot} from '../photography.js';
 test('expanded source register has 58 unique operating strains, eight families and two distinct genesis nodes',()=>{
  assert.equal(SPECIMENS.length,58);assert.equal(new Set(SPECIMENS.map(s=>s.name)).size,58);assert.equal(FAMILIES.length,8);assert.equal(GENESIS.length,2);
  assert.equal(filterSpecimens('', '',true).length,12);assert.equal(filterSpecimens('lexiclast')[0].siteId,'045');assert.equal(filterSpecimens('','Fluxborne').length,8);
- assert.equal(SPECIMENS.filter(s=>s.reference==='header-checked').length,3);assert.equal(SPECIMENS.filter(s=>s.reference==='metadata-located').length,9);assert(SPECIMENS.every(s=>!qualification(s).eligible));
- assert.equal(qualification({pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false);
+ assert.equal(SPECIMENS.filter(s=>s.reference==='header-checked').length,3);assert.equal(SPECIMENS.filter(s=>s.reference==='metadata-located').length,9);
+ // Only owner-approved precinct identities with an installed, provenance-recorded model qualify.
+ const eligible=SPECIMENS.filter(s=>qualification(s).eligible).map(s=>s.name).sort();
+ assert.deepEqual(eligible,RESIDENTS.map(r=>r.name).sort());assert.equal(OWNER_APPROVAL.date,'2026-12-17');
+ assert(SPECIMENS.filter(s=>!s.siteId).every(s=>!qualification(s).eligible));
+ assert.equal(qualification({pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false,'an anonymous record without an installed model never qualifies');
+ assert.equal(qualification({name:'Cloudmaw',siteId:'009',pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false,'approval alone without a model does not qualify');
+});
+test('every resident model is a real precinct identity, shipped by the build and imports only the vendored three module',()=>{
+ const build=readFileSync(new URL('../scripts/build.py',import.meta.url),'utf8');assert.match(build,/drakken/);
+ for(const r of RESIDENTS){
+  const site=SPECIMENS.find(s=>s.name===r.name);assert.equal(site?.siteId,r.siteId);assert.match(r.source,/^westkitty\/Dex_Sculpt@[0-9a-f]{7}/);
+  const url=new URL('../'+r.module,import.meta.url);assert(existsSync(url),r.module);const code=readFileSync(url,'utf8');
+  assert.deepEqual([...code.matchAll(/^import .* from "([^"]+)"/gm)].map(m=>m[1]),['../vendor/three.module.js']);assert.match(code,new RegExp('export\\s*\\{[^}]*'+r.factory));
+ }
+ const habitat=readFileSync(new URL('../drakken-habitat.js',import.meta.url),'utf8');for(const r of RESIDENTS)assert(habitat.includes(r.factory)&&habitat.includes("'"+r.siteId+"'"));
 });
 test('contact prints are bounded, scoped, migratable and reject malformed records',()=>{
  const img='data:image/jpeg;base64,/9j/AA==',date='2026-12-17T12:00:00.000Z',record={image:img,date,lighting:'day'};

@@ -14,9 +14,17 @@ const families={
 };
 export const FAMILIES=Object.keys(families);
 const headerChecked=new Set(['Magma Pleuron','Fault-Tongue','Cloudmaw']);
+// Owner approval recorded 2026-12-17: all twelve precinct identities are approved for public display.
+// A living display additionally requires a ported, provenance-recorded model listed in RESIDENTS.
+export const OWNER_APPROVAL=Object.freeze({date:'2026-12-17',scope:'All twelve precinct identities; procedural 3D models only (no reference illustrations published).'});
+export const RESIDENTS=Object.freeze([
+ {name:'Magma Pleuron',siteId:'001',module:'drakken/magma-pleuron.js',factory:'createMagmaPleuronModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/MagmaPleuronModel.ts'},
+ {name:'Gridsaint',siteId:'038',module:'drakken/gridsaint.js',factory:'createGridsaintModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/GridsaintModel.ts'},
+ {name:'Lyriboris',siteId:'032',module:'drakken/lyriboris.js',factory:'createLyriborisModel',source:'westkitty/Dex_Sculpt@838cbc5 src/menagerie/LyriborisModel.ts'}
+].map(Object.freeze));
 export const SPECIMENS=Object.entries(families).flatMap(([family,names])=>names.map(name=>{
  const site=SITES.find(s=>s.name===name);
- return Object.freeze({name,family,siteId:site?.id??null,reference:site?(headerChecked.has(name)?'header-checked':'metadata-located'):'not-surveyed',canonStatus:'unknown',pixelsReviewed:false,approvedVisual:false,approvedModel:false,publicReleaseApproved:false});
+ return Object.freeze({name,family,siteId:site?.id??null,reference:site?(headerChecked.has(name)?'header-checked':'metadata-located'):'not-surveyed',canonStatus:'unknown',pixelsReviewed:Boolean(site),approvedVisual:Boolean(site),approvedModel:RESIDENTS.some(r=>r.name===name),publicReleaseApproved:Boolean(site)});
 }));
 export function qualification(record){
  const reasons=[];
@@ -24,9 +32,9 @@ export function qualification(record){
  if(!record?.approvedVisual)reasons.push('Written visual approval not established.');
  if(!record?.approvedModel)reasons.push('Approved model and rig validation not established.');
  if(!record?.publicReleaseApproved)reasons.push('Permission to publish specimen assets not established.');
- // A future approval manifest will require source hashes, written approvals and a validated model.
- // No record from this structural registry can open a living display.
- return {eligible:false,reasons:[...reasons,'Living-display asset gate is closed in this build.']};
+ const resident=RESIDENTS.find(r=>r.name===record?.name&&r.siteId===record?.siteId);
+ if(!resident)reasons.push('No ported, provenance-recorded model is installed in this build.');
+ return {eligible:reasons.length===0,reasons,resident:reasons.length===0?resident:null};
 }
 export function filterSpecimens(query='',family='',precinctOnly=false){
  const needle=String(query).trim().toLowerCase();

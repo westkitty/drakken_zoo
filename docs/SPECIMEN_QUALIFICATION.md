@@ -23,7 +23,11 @@ Twelve current precinct identities have matching illustration candidates in a pr
 
 The other 46 operating strains have documented names and family placement; their illustration candidates were not surveyed in this pass. No qualifying 3D model was identified in the targeted source searches. That limited search is not proof that no model exists elsewhere.
 
-## Promotion gate
+## Owner approval (2026-12-17)
+
+The project owner approved all twelve precinct identities for public display as procedural 3D models; the private reference illustrations are not published. A strain is shown as a living resident only when it is also listed in `RESIDENTS` in `specimens.js` with a ported model file and a recorded source commit. Current residents: Magma Pleuron, Gridsaint and Lyriboris (westkitty/Dex_Sculpt@838cbc5). The section below records the earlier, stricter gate for history.
+
+## Promotion gate (superseded 2026-12-17)
 
 For an actual living display, require source-specific original visual continuity review, exact written visual approval, a validated model and rig with checkable provenance, and permission to publish the exact assets. Physical integration then requires scale, locomotion, collision, animation and habitat-specific acceptance checks. A matching filename or a successful PNG header check cannot substitute for any of these. In this build the living-display gate always returns ineligible; there is deliberately no approval manifest or model loader. Zero living specimens qualify.
 

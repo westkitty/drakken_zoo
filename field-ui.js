@@ -1,4 +1,4 @@
-import {SPECIMENS,GENESIS,FAMILIES,REGISTER_SOURCE,filterSpecimens,qualification,referenceStatus} from './specimens.js';
+import {SPECIMENS,GENESIS,FAMILIES,REGISTER_SOURCE,RESIDENTS,filterSpecimens,qualification,referenceStatus} from './specimens.js';
 import {PHOTO_SLOTS} from './photography.js';
 const $=id=>document.getElementById(id);
 const el=(tag,content,cls)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=content;if(cls)n.className=cls;return n;};
@@ -10,12 +10,15 @@ export function createFieldUI({get,sites,openPanel,route}){
  function renderDetail(){
   const box=$('specimenDetail');box.replaceChildren();
   if(!chosen){box.append(el('p','Select a strain to view its evidence and access status.'));return;}
-  const s=chosen,site=byId(s.siteId);box.append(el('h3',s.name),el('p',s.family+' · Structural register, canon status unknown'),el('p',referenceStatus(s)),el('h4','Living specimen: unavailable'));
-  const ul=el('ul');for(const reason of qualification(s).reasons)ul.append(el('li',reason));box.append(ul);
-  if(site){box.append(el('p','Research precinct '+site.id+' · '+site.title+'. Architectural analogue only.'),action('Route to research precinct',()=>{$('specimenPanel').close();route(site)}));}
+  const s=chosen,site=byId(s.siteId);box.append(el('h3',s.name),el('p',s.family+' · Structural register, canon status unknown'),el('p',referenceStatus(s)));
+  const q=qualification(s);
+  if(q.eligible){box.append(el('h4','Living resident: on display'),el('p','Owner-approved procedural model, visible from the precinct gallery. Source: '+q.resident.source+'.'));}
+  else{box.append(el('h4','Living specimen: not yet on display'));const ul=el('ul');for(const reason of q.reasons)ul.append(el('li',reason));box.append(ul);}
+  if(site){box.append(el('p','Research precinct '+site.id+' · '+site.title+'.'+(q.eligible?' Resident on display above the laboratory.':' Laboratory analogue; resident model pending.')),action('Route to research precinct',()=>{$('specimenPanel').close();route(site)}));}
   else box.append(el('p','No dedicated precinct in this reserve.'));
  }
  function renderRegistry(){
+  $('specimenSummary').textContent=SPECIMENS.length+' documented names · '+SPECIMENS.filter(x=>x.siteId).length+' research precincts · '+RESIDENTS.length+' living resident'+(RESIDENTS.length===1?'':'s');
   const list=$('specimenList'),rows=filterSpecimens($('specimenSearch').value,$('specimenFamily').value,$('specimenPrecincts').checked);
   list.replaceChildren();$('specimenCount').textContent=rows.length+' of '+SPECIMENS.length+' strains';
   if(chosen&&!rows.includes(chosen))chosen=null;

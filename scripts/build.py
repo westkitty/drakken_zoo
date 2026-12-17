@@ -7,8 +7,12 @@ if target.exists():
         raise RuntimeError("Unsafe output path")
     shutil.rmtree(target)
 target.mkdir()
-for name in ("index.html","styles.css","app.js","simulation.js","locomotion.js","water.js","water-lab.js","sonar.js","sonar-lab.js","forest.js","forest-lab.js","geology.js","geology-lab.js","resonance.js","resonance-lab.js","cloud.js","cloud-lab.js","pressure.js","pressure-lab.js","substrate.js","substrate-lab.js","urban.js","urban-lab.js","frequency.js","frequency-lab.js","grammar.js","grammar-lab.js","research.js","research-ui.js","specimens.js","photography.js","field-ui.js","world.js",".nojekyll"):
+for name in ("index.html","styles.css","app.js","simulation.js","locomotion.js","water.js","water-lab.js","sonar.js","sonar-lab.js","forest.js","forest-lab.js","geology.js","geology-lab.js","resonance.js","resonance-lab.js","cloud.js","cloud-lab.js","pressure.js","pressure-lab.js","substrate.js","substrate-lab.js","urban.js","urban-lab.js","frequency.js","frequency-lab.js","grammar.js","grammar-lab.js","research.js","research-ui.js","specimens.js","photography.js","field-ui.js","drakken-habitat.js","world.js",".nojekyll"):
     shutil.copyfile(root / name, target / name)
+drakken = target / "drakken"
+drakken.mkdir()
+for source in sorted((root / "drakken").glob("*.js")):
+    shutil.copyfile(source, drakken / source.name)
 vendor = target / "vendor"
 vendor.mkdir(exist_ok=True)
 for name in ("three.module.js","three.core.js"):

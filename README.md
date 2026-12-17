@@ -2,7 +2,7 @@
 
 An exploratory Starsilk containment reserve, by Stinky Weasel Productions. Walk a connected institutional research circuit and investigate a working electrical-distribution analogue in the Obedient City. The reserve premise is hypothetical; it does not establish canonical capture history.
 
-**Development branch scope: twelve independent research analogues, research passport, strain register and field photography.** The default-branch Pages release is separate and unchanged. The 12 observation precincts have navigable public routes and distinct infrastructure, not completed creature habitats. Living specimen depictions and actual specimen-specific behavior are withheld until visual source qualification is established.
+**Released scope: twelve independent research analogues, research passport, strain register, field photography and the first living residents.** On 2026-12-17 the project owner approved all twelve precinct identities for public display as procedural 3D models (reference illustrations stay private). Magma Pleuron (001), Gridsaint (038) and Lyriboris (032) are now on display above their laboratories, ported from westkitty/Dex_Sculpt@838cbc5. The other nine precincts remain laboratory analogues until their models are built.
 
 ## Visit
 
@@ -78,7 +78,7 @@ Visit Lexiclast via the map or archive. From its 14 m gallery, compose a stateme
 
 Open Research from the main controls, map or journal. Three thematic circuits span all twelve instruments: Material & continuity, Environmental consequence, and Access & interpretation. Each precinct asks a bounded comparison question. Use its actual Record button to retain a structured observation; a second distinct observation shows previous/current values and a same-metric delta. Gallery surveys are counted separately from fallback instrument evidence. Bookmark stops, reorder the personal route, guide to the first unfinished observation and export the passport as JSON. The record contains independent fictional model readings, not a unified physical model, specimen discovery or account-based identity.
 
-## Specimen qualification and field photography (development branch; not published on Pages)
+## Specimen qualification and field photography
 
 Open Map → Strain register to search 58 operational names by expanded archive family, name or precinct ID; select an identity to inspect the qualification boundary and route to one of the twelve existing research precincts. The Egg and Mother are listed separately as genesis nodes. Candidate evidence is not visual approval; zero living specimens are qualified.
 
