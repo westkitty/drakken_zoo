@@ -1,6 +1,12 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
 import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
+import {ZONES as CLOUD_ZONES,initialCloud,cloudRest} from './cloud.js';
+import {NODES as RES_NODES,LINKS as RES_LINKS,initialResonance,restFrame} from './resonance.js';
+import {GEO,GEO_COUNT,BED,VENTS,STATIONS,geoPosition,initialGeology} from './geology.js';
+import {FOREST,PLOTS,STAGE_HEIGHTS,plotPosition,initialForest} from './forest.js';
+import {SONAR,SONAR_COUNT,soundingPoint,terrainY,roundDepth,depthColor} from './sonar.js';
+import {WATER_SERVICES,WATER_TOTAL,waterValues,initialWater} from './water.js';
 export function createWorld(canvas){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -108,41 +114,36 @@ export function createWorld(canvas){
  box(0,24,-279,70,48,12,stone);box(0,49,-279,77,2,14,slate);box(0,13,-272,20,26,1.2,black);
  for(const side of [-1,1])for(let k=0;k<4;k++){box(side*(15+k*7),23,-271.5,3.4,46,1.8,dark);box(side*(15+k*7),43,-270.3,3.8,.38,.4,signal);}
  sign('CONTAINMENT SERVICES','PUBLIC LIMIT / NO SPECIMEN ACCESS',0,31,-272.7,0,24);
- for(const s of SITES){const yy=s.id==='038'?13.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
- for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38);
-   if(s.id==='038'){
-     const ramp=mesh(boxGeo,road,-33,5.73,z);ramp.scale.set(Math.hypot(28,12),.55,26);ramp.rotation.z=-Math.atan2(12,28);ramp.castShadow=true;ramp.receiveShadow=true;
-     box(-53.5,11.75,z,13,.5,26,lightStone);
+ for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
+ for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:0;
+   if(raised){
+     const h=raised,angle=side*Math.atan2(h,28);
+     const ramp=mesh(boxGeo,road,side*33,h/2-.27,z);ramp.scale.set(Math.hypot(28,h),.55,26);ramp.rotation.z=angle;ramp.castShadow=true;ramp.receiveShadow=true;
+     box(side*53.5,h-.25,z,13,.5,26,lightStone);
      for(const dz of [-13,13]){
-       const rail=mesh(boxGeo,bronze,-33,7.05,z+dz);rail.scale.set(Math.hypot(28,12),.28,.28);rail.rotation.z=-Math.atan2(12,28);
-       box(-53.5,13.1,z+dz,13,.26,.26,bronze);
-       for(let q=0;q<7;q++){let x=-19-q*6,h=Math.min(12,Math.max(0,(-x-19)/28*12));box(x,h/2,z+dz,1.2,Math.max(.2,h),1.2,stone);box(x,h+.7,z+dz,.25,1.4,.25,bronze);}
+       const rail=mesh(boxGeo,bronze,side*33,h/2+1.05,z+dz);rail.scale.set(Math.hypot(28,h),.28,.28);rail.rotation.z=angle;
+       box(side*53.5,h+1.1,z+dz,13,.26,.26,bronze);
+       for(let q=0;q<7;q++){const d=19+q*6,hh=Math.min(h,Math.max(0,(d-19)/28*h));box(side*d,hh/2,z+dz,1.2,Math.max(.2,hh),1.2,stone);box(side*d,hh+.7,z+dz,.25,1.4,.25,bronze);}
      }
-     for(const x of [-24,-34,-44,-54])for(const dz of [-9,9])box(x,Math.min(12,(-x-19)/28*12)/2,z+dz,2,Math.min(12,(-x-19)/28*12),2,stone);
-     box(-60.3,13.3,z,.16,.11,26,pale);box(-60.3,12.55,z,.12,.10,26,bronze);for(let k=-12;k<=12;k+=3)box(-60.3,12.65,z+k,.18,1.3,.18,bronze);
+     for(const d of [24,34,44,54])for(const dz of [-9,9]){const hh=Math.min(h,(d-19)/28*h);box(side*d,hh/2,z+dz,2,hh,2,stone);}
+     box(side*60.3,h+1.3,z,.16,.11,26,pale);box(side*60.3,h+.55,z,.12,.1,26,bronze);for(let k=-12;k<=12;k+=3)box(side*60.3,h+.65,z+k,.18,1.3,.18,bronze);
    }else{
      box(side*39,-.04,z,42,.35,26,road);box(side*53,-.04,z,15,.35,26,lightStone);
+     for(const dz of [-13,13]){box(side*40,1.2,z+dz,42,2.4,.45,dark);box(side*40,2.5,z+dz,42,.2,.6,bronze)}
    }
-   if(s.id!=='038')for(const dz of [-13,13]){box(side*40,1.2,z+dz,42,2.4,.45,dark);box(side*40,2.5,z+dz,42,.2,.6,bronze)}
    // Physical scale reference: service doors, retaining wall, gantry.
    for(const dz of [-25,25]){box(side*63,9,z+dz,2,18,3,stone);box(side*63,18.7,z+dz,3,.6,4,bronze);}
-   box(side*63,s.id==='038'?28:19,z,2.6,2.6,53,lightStone);if(s.id==='038')for(const dz of [-25,25])box(side*63,22.5,z+dz,2,10,3,stone);
-   sign(s.name,s.id+' / '+s.family,side*61,s.id==='038'?20:10,z-21,-side*Math.PI/2,15);
-   const deckY=s.id==='038'?12:0;box(side*61,deckY+1.1,z+10,1.4,2.2,2.5,bronze);box(side*61,deckY+2.25,z+10,1.8,.22,2.8,em);
+   box(side*63,raised?raised+16:19,z,2.6,2.6,53,lightStone);if(raised)for(const dz of [-25,25])box(side*63,raised+10.5,z+dz,2,10,3,stone);
+   sign(s.name,s.id+' / '+s.family,side*61,raised?raised+8:10,z-21,-side*Math.PI/2,15);
+   const deckY=raised;box(side*61,deckY+1.1,z+10,1.4,2.2,2.5,bronze);box(side*61,deckY+2.25,z+10,1.8,.22,2.8,em);
    box(cx,-.5,z,78,1,66,dark);
    // Unique containment infrastructure; none depicts a specimen.
-   if(s.family==='Geological'){
-     for(let k=0;k<7;k++){let h=8+k*3;box(cx+side*(k-3)*9,h/2,z-17,8,h,12,k%2?accent:stone);box(cx+side*(k-3)*9,.3,z+12,8,.6,21,accent);}
-     for(let k=0;k<5;k++)box(cx,4+k*2,z+25+k*1.5,72,2.5,3,stone);
-   }else if(s.family==='Atmospheric'){
+   if(s.family==='Atmospheric'&&s.id!=='009'){
      for(let k=0;k<5;k++){const h=26+k*4;cyl(cx+side*(k-2)*13,h/2,z,1.2,h,accent);cyl(cx+side*(k-2)*13,h,z,6,.7,glass);}
      for(let i=0;i<3;i++){const ring=mesh(new T.TorusGeometry(25-i*4,.55,6,48),accent,cx,9+i*12,z);ring.rotation.x=Math.PI/2;}
-   }else if(s.family==='Biosphere'){
+   }else if(s.family==='Biosphere'&&s.id!=='015'){
      for(let a=0;a<6;a++)for(let b=0;b<5;b++){const xx=cx+(a-2.5)*11,zz=z+(b-2)*10;box(xx,.35,zz,10,.7,9,a%2?accent:base);if((a+b)%3===0){cyl(xx,2,zz,.35,4,bronze);instance(sphereGeo,mat(0x576f4e),xx,5.2,zz,2.7,2.7,2.7);}}
      for(let k=0;k<4;k++){const o=mesh(new T.TorusGeometry(17,.6,6,40,Math.PI),accent,cx,0,z-24+k*16);o.rotation.y=0;}
-   }else if(s.family==='Hydrological'){
-     box(cx,.08,z,74,.16,61,mat(0x37616d,.17,.4));for(let k=0;k<5;k++){box(cx+side*25,3+k*3,z-24+k*12,6,6+k*6,7,accent);box(cx-side*28,2,z-24+k*12,4,4,5,lightStone);}
-     const tube=mesh(new T.TorusGeometry(20,.7,8,40,Math.PI),glass,cx,1,z);tube.rotation.y=Math.PI/2;
    }else if(s.id==='039'){
      for(let k=0;k<16;k++){const xx=cx+(k%4-1.5)*15,zz=z+(Math.floor(k/4)-1.5)*14,h=3+(k*7%17);box(xx,h/2,zz,8,h,8,k%3?stone:accent);box(xx,h+.4,zz,9,.8,9,bronze);}
    }else if(s.family==='Special'){
@@ -162,20 +163,13 @@ export function createWorld(canvas){
     box(side*145.12,2,zz,.25,4,3,black);box(side*144.95,4.3,zz,.22,.28,2.5,warmLamp);
     for(let k=0;k<4;k++)box(side*145,8+k*2.6,zz,.25,.2,6,dark);
    }
-   if(s.id==='001'||s.id==='003'){
-    // Layered geology: visibly inanimate cores and inactive sample rigs.
-    for(let q=0;q<10;q++){const xx=cx+(q-4.5)*6.8;let h=4+(q*17%8);for(let layer=0;layer<4;layer++)box(xx,layer*h/4+h/8,z+12,6.35,h/4,17,layer%2?oxide:stone);box(xx,h+.25,z+12,6.6,.5,17.5,accent);}
-    for(let q=0;q<5;q++){const xx=cx+(q-2)*13;box(xx,15,z-24,2.2,30,2.2,steel);box(xx,28,z-14,2.4,2.4,22,bronze);}
-   }else if(s.id==='009'||s.id==='012'){
+   if(s.id==='009'||s.id==='012'){
     for(let q=0;q<7;q++){const zz=z-27+q*9;const h=13+(q*11%19);cyl(side*134,h/2,zz,2.2,h,steel);cyl(side*134,h,zz,2.9,.8,ceramic);for(let t=1;t<h;t+=5)cyl(side*134,t,zz,2.35,.24,bronze);}
     box(cx,37,z,4,2,60,slate);for(let k=0;k<7;k++)box(cx,33,z-27+k*9,.25,8,.25,signal);
-   }else if(s.id==='015'||s.id==='019'){
+   }else if(s.id==='019'){
     for(let q=0;q<8;q++){const zz=z-26+q*7.5;box(cx,.32,zz,63,.64,1.1,black);box(cx,.68,zz,63,.1,.22,bronze);}
     for(let q=0;q<5;q++){const zz=z-23+q*11.5;box(side*135,5,zz,5,10,6,steel);cyl(side*133,11,zz,2,2,ceramic);box(side*128,7.5,zz,12,1.6,1.6,oxide);}
     for(let q=0;q<12;q++){const xx=cx+(q%6-2.5)*10,zz=z+(Math.floor(q/6)*2-1)*17;box(xx,.5,zz,8,1,4,mat(0x515647));for(let r=0;r<3;r++)instance(sphereGeo,mat(0x465d43),xx-2.5+r*2.5,1.8,zz,.75,1.3,.8);}
-   }else if(s.id==='022'||s.id==='026'){
-    for(let q=0;q<9;q++){const zz=z-28+q*7;box(cx,0.24,zz,71,.45,.45,steel);box(side*139,2.5,zz,4,5,.6,ceramic);}
-    for(let q=0;q<6;q++){const zz=z-25+q*10;const hh=s.id==='022'?5+q*3:11+(q*5%12);box(side*129,hh/2,zz,7,hh,6,q%2?glass:accent);box(side*129,hh+.4,zz,8,.8,7,ceramic);}
    }else if(s.id==='039'){
     for(let q=0;q<8;q++){const xx=cx+(q-3.5)*8;box(xx,.25,z,6,.5,63,black);box(xx,.55,z,5,.08,63,bronze);}
     for(let q=0;q<5;q++){const zz=z-25+q*12;box(side*135,14,zz,2,28,2,steel);box(side*123,28,zz,26,1.5,2,slate);}
@@ -184,27 +178,13 @@ export function createWorld(canvas){
     box(cx,26,z,58,1.5,2,slate);for(let q=0;q<8;q++)box(cx+(q-3.5)*7,24,z,.4,4,.4,signal);
    }
    // Individual apparatus silhouettes: engineering objects, not surrogate creatures.
-   if(s.id==='001'){
-     for(let q=0;q<5;q++){const xx=cx+(q-2)*12;const h=12+Math.abs(q-2)*4;box(xx,h/2,z-12,10,h,14,stone);box(xx,h+.3,z-12,10.5,.6,14.5,oxide);for(let k=0;k<4;k++)box(xx,2+k*2.2,z-4.9,9,.25,.26,bronze);}
-     for(let q=0;q<5;q++)box(cx+(q-2)*12,.6,z+20,8,1.2,13,oxide);
-   }else if(s.id==='003'){
-     for(let q=0;q<6;q++){let xx=cx+(q-2.5)*10,h=7+q*2;box(xx,h/2,z-6,8,h,24,slate);box(xx,h+.4,z-6,9,.8,24,bronze);box(xx,h+4,z-6,.8,8,.8,steel);}
-   }else if(s.id==='009'){
-     for(let q=0;q<3;q++){const zz=z-17+q*17;cyl(cx-10,11,zz,4.5,22,slate);cyl(cx-10,22,zz,5.3,.6,ceramic);cyl(cx-10,21.5,zz,4.8,.6,dark);}
+   if(s.id==='009'){
+     // Moisture volumes and catchments are constructed below.
    }else if(s.id==='012'){
      for(let q=0;q<3;q++){const ring=mesh(new T.TorusGeometry(15+q*2,.42,6,48),steel,cx,10+q*10,z);ring.rotation.x=Math.PI/2;ring.rotation.z=.1*q;}
      for(const zz of [-18,18])box(cx,18,z+zz,.9,36,.9,ceramic);
-   }else if(s.id==='015'){
-     for(let q=0;q<8;q++){const xx=cx+(q%4-1.5)*11,zz=z+(Math.floor(q/4)*2-1)*11;const h=6+(q*13%7);cyl(xx,h/2,zz,.4,h,oxide);instance(sphereGeo,mat(0x556c50),xx,h,zz,3.3,h*.34,3.1);}
    }else if(s.id==='019'){
      for(let q=0;q<4;q++){const zz=z-23+q*15;box(cx,3.2,zz,52,2,5,steel);for(let k=0;k<12;k++)cyl(cx-25+k*4.5,4.4,zz,1.2,.45,oxide);box(cx+26,5,zz,4,10,7,slate);}
-   }else if(s.id==='022'){
-     const chamber=mesh(new T.CylinderGeometry(7.5,7.5,19,20,1,true),glass,cx,9.5,z);chamber.material.side=T.DoubleSide;
-     for(let q=0;q<5;q++)cyl(cx,q*4.5+.3,z,8,.55,steel);
-     for(let k=0;k<8;k++){const a=k*Math.PI/4;box(cx+Math.cos(a)*7.7,9.5,z+Math.sin(a)*7.7,.5,19,.5,bronze);}
-   }else if(s.id==='026'){
-     for(let q=0;q<8;q++){const zz=z-25+q*7;const h=7+q*2;box(cx-6,h/2,zz,13,h,5.8,ceramic);box(cx+8,h/2,zz,12,h,5.8,glass);}
-     box(cx,22,z,34,1,60,slate);
    }else if(s.id==='039'){
      for(let q=0;q<3;q++){const zz=z-22+q*22;box(cx+17,20,zz,1.6,40,1.6,steel);box(cx+3,40,zz,30,1.6,1.6,bronze);box(cx-9,32,zz,.28,16,.28,steel);box(cx-9,23,zz,2.4,2,2.4,oxide);}
    }else if(s.id==='032'){
@@ -213,8 +193,293 @@ export function createWorld(canvas){
      for(let q=0;q<9;q++){const zz=z-24+q*6;box(cx,10,zz,4,20,4.5,slate);box(cx-side*2.2,14,zz,.3,6,3.6,pale);for(let k=0;k<5;k++)box(cx-side*2.4,12+k*.8,zz,.12,.16,2.6,dark);}
    }
    for(const dz of [-33,33]){box(cx,4,z+dz,82,8,2,stone);box(cx,8.3,z+dz,82,.6,3,bronze)}
-   box(side*147,5,z,2,10,68,dark);if(s.id!=='038'){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
+   box(side*147,5,z,2,10,68,dark);if(!raised){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
  }
+ // The Ocean Above: six separated catchments beneath three levels of sampled moisture.
+ const cloudGroup=new T.Group();scene.add(cloudGroup);
+ const cloudVolumes=[],cloudBasins=[],cloudRains=[];
+ const mistMat=new T.MeshBasicMaterial({color:0x72c9f4,transparent:true,opacity:.28,depthWrite:false});
+ const condensateMat=new T.MeshBasicMaterial({color:0xdeebf1,transparent:true,opacity:.58,depthWrite:false});
+ const poolMat=new T.MeshStandardMaterial({color:0x2b9ab4,metalness:.35,roughness:.26,emissive:0x12465b,emissiveIntensity:.42});
+ const frameMat=new T.LineBasicMaterial({color:0x7aa4b4,transparent:true,opacity:.30});
+ const rainMat=new T.LineBasicMaterial({color:0x99dbff,transparent:true,opacity:.85});
+ const volumeGeo=new T.EdgesGeometry(new T.BoxGeometry(16,8,16));
+ for(const [i,p] of CLOUD_ZONES.entries()){
+   box(p.x,.26,p.z,17,.5,17,black);for(const d of [-8.5,8.5]){box(p.x+d,2.3,p.z,.35,4,17.6,bronze);box(p.x,2.3,p.z+d,17.6,4,.35,bronze);}
+   const pool=mesh(boxGeo,poolMat,p.x,.7,p.z,cloudGroup);cloudBasins.push(pool);
+   for(let l=0;l<3;l++){
+    const y=8+l*10;const outline=new T.LineSegments(volumeGeo,frameMat);outline.position.set(p.x,y,p.z);cloudGroup.add(outline);
+    const vapor=mesh(sphereGeo,mistMat,p.x-2,y,p.z,cloudGroup),condense=mesh(sphereGeo,condensateMat,p.x+2,y+.8,p.z,cloudGroup);
+    cloudVolumes.push({vapor,condense});
+    for(const dz of [-7.8,7.8]){const beam=mesh(boxGeo,steel,p.x-8.2,y-4,p.z+dz,cloudGroup);beam.scale.set(.18,.22,16);}
+   }
+   const lines=[];for(let k=0;k<32;k++){const x=p.x+(k%8-3.5)*1.7,z=p.z+(Math.floor(k/8)-1.5)*3.8;lines.push(x,25-(k%5)*1.6,z,x,2+(k%6)*1.1,z);}
+   const rg=new T.BufferGeometry();rg.setAttribute('position',new T.Float32BufferAttribute(lines,3));const rain=new T.LineSegments(rg,rainMat);cloudGroup.add(rain);cloudRains.push(rain);
+   sign(String(i+1)+' / '+p.name,'SURFACE CATCHMENT',p.x+9,3.9,p.z,Math.PI/2,7);
+ }
+ function setCloud(f){
+    for(let i=0;i<6;i++){const pool=cloudBasins[i],h=Math.max(.015,f.surface[i]*.020);pool.scale.set(15.8,h,15.8);pool.position.y=.52+h/2;pool.visible=f.surface[i]>0;
+     const rain=cloudRains[i];rain.geometry.setDrawRange(0,Math.min(32,f.rain[i]*4)*2);rain.visible=f.rain[i]>0;}
+    for(let i=0;i<18;i++){const v=cloudVolumes[i],a=f.vapor[i],b=f.cloud[i];v.vapor.visible=a>0;v.condense.visible=b>0;const d=x=>Math.min(7,Math.cbrt(x)*2.3);v.vapor.scale.set(d(a),d(a)*.54,d(a));v.condense.scale.set(d(b),d(b)*.66,d(b));}
+ }
+ function readCloudGeometry(){return {surface:cloudBasins.map(p=>p.visible?Math.round(p.scale.y/.020):0),vapor:cloudVolumes.map(p=>p.vapor.visible?p.vapor.scale.x:0),condensate:cloudVolumes.map(p=>p.condense.visible?p.condense.scale.x:0),rain:cloudRains.map(p=>p.visible?p.geometry.drawRange.count/2:0)};}
+ sign('THE OCEAN ABOVE','ATMOSPHERIC VOLUMES / CLOSED MOISTURE MODEL',-66,19,-149,Math.PI/2,15);
+ setCloud(cloudRest(initialCloud()));
+ // Singing Crust: six abstract layered test plates connected by seven visible joints.
+ // All motion is confined to apparatus; the public deck is not part of the solver.
+ const resGroup=new T.Group();scene.add(resGroup);
+ const resPlates=[],resJoints=[],resMaterials=[mat(0x554f48,.92),mat(0x8a7760,.94),mat(0x56646d,.89)],resJointGood=new T.Color(0x99aaa6),resJointWarn=new T.Color(0xc87844),resJointBroken=new T.Color(0xdab06a);
+ const resBase=6.6,resScale=1.35;
+ for(const [i,p] of RES_NODES.entries()){
+   const g=new T.Group();g.position.set(p.x,resBase,p.z);resGroup.add(g);resPlates.push(g);
+   for(let l=0;l<3;l++){const b=mesh(boxGeo,resMaterials[l],0,l*1.45+.725,0,g);b.scale.set(14-l*.18,1.45,17-l*.18);}
+   const cap=mesh(boxGeo,bronze,0,4.47,0,g);cap.scale.set(14.1,.24,17.1);
+   const mark=mesh(boxGeo,signal,0,5.02,0,g);mark.scale.set(1.3,.85,1.3);
+   const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#17202b';ctx.fillRect(0,0,128,128);ctx.strokeStyle='#dfc791';ctx.lineWidth=5;ctx.strokeRect(5,5,118,118);ctx.fillStyle='#f4e7c5';ctx.textAlign='center';ctx.font='bold 76px Georgia';ctx.fillText(String(i+1),64,91);
+   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
+   const label=mesh(new T.PlaneGeometry(3.4,3.4),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),-7.15,2.4,0,g);label.rotation.y=-Math.PI/2;
+   const topLabel=mesh(new T.PlaneGeometry(2.7,2.7),label.material,0,4.61,-4,g);topLabel.rotation.x=-Math.PI/2;
+   box(p.x,1.1,p.z,9.5,2.2,11,dark);
+ }
+ // Physical connectors are shortened at fracture, leaving a visible gap rather than a color-only state.
+ const resAxis=new T.Vector3(1,0,0);
+ for(const [a,b] of RES_LINKS){
+   const m=new T.MeshStandardMaterial({color:0x99aaa6,roughness:.65,metalness:.24});
+   const left=mesh(boxGeo,m,0,0,0,resGroup),right=mesh(boxGeo,m,0,0,0,resGroup);
+   resJoints.push({a,b,left,right,m});
+ }
+ function placeResLink(o,from,to){
+   const delta=new T.Vector3().subVectors(to,from),len=delta.length();o.position.copy(from).addScaledVector(delta,.5);o.quaternion.setFromUnitVectors(resAxis,delta.normalize());o.scale.set(Math.max(.001,len),.95,1.35);
+ }
+ function setResonance(frame){
+   for(let i=0;i<resPlates.length;i++)resPlates[i].position.y=resBase+frame.displacement[i]*resScale;
+   for(let k=0;k<resJoints.length;k++){
+     const j=resJoints[k],a=resPlates[j.a].position,b=resPlates[j.b].position,dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),pad=dx?7:8.5;
+     const left=new T.Vector3(a.x+dx/d*pad,a.y+3.5,a.z+dz/d*pad),right=new T.Vector3(b.x-dx/d*pad,b.y+3.5,b.z-dz/d*pad);
+     const broken=frame.wear[k]>=1,amount=broken?.26:.5;
+     placeResLink(j.left,left,left.clone().lerp(right,amount));placeResLink(j.right,right,right.clone().lerp(left,amount));
+     j.m.color.copy(broken?resJointBroken:resJointGood).lerp(resJointWarn,broken?0:frame.wear[k]);
+   }
+ }
+ function readResonanceGeometry(){
+   const gaps=resJoints.map(j=>j.left.position.distanceTo(j.right.position)-(j.left.scale.x+j.right.scale.x)/2);
+   return {displacement:resPlates.map(g=>(g.position.y-resBase)/resScale),gaps,broken:gaps.filter(v=>v>.15).length};
+ }
+ for(const z of [-240,-180]){box(106,.42,z,67,.8,1.2,bronze);box(139,12,z,1.4,24,1.4,steel);}
+ box(139,24,-210,1.4,.8,60,steel);
+ sign('THE SINGING CRUST','COUPLED PLATES / CONTROLLED MODEL TRIAL',63,21,-186,-Math.PI/2,16);
+ setResonance(restFrame(initialResonance()));
+ // The Continent Engine: equal-footprint strata, mobile basalt and persistent cooled deposits.
+ const geologyGroup=new T.Group();scene.add(geologyGroup);
+ const geoTransform=new T.Object3D();
+ function geoBatch(m,n){const o=new T.InstancedMesh(boxGeo,m,n);o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.frustumCulled=false;geologyGroup.add(o);return o;}
+ function geoPlace(o,i,x,y,z,sx,sy,sz){
+  geoTransform.position.set(x,y,z);geoTransform.rotation.set(0,0,0);geoTransform.scale.set(sx,sy,sz);geoTransform.updateMatrix();o.setMatrixAt(i,geoTransform.matrix);
+ }
+ const bedMaterials=[mat(0x685442,.95),mat(0x8b735b,.92),mat(0x4f5155,.91)];
+ const bedLayers=bedMaterials.map(m=>geoBatch(m,GEO_COUNT));
+ const solidBasalt=geoBatch(mat(0x77838e,.89,.12),GEO_COUNT);
+ const mobileBasalt=geoBatch(new T.MeshStandardMaterial({color:0xdf6029,roughness:.54,emissive:0xb32d09,emissiveIntensity:.65}),GEO_COUNT);
+ const markers=geoBatch(mat(0xf3d68a,.6,.12,0x947a37,.6),STATIONS.length);
+ const reservoir=mesh(boxGeo,new T.MeshStandardMaterial({color:0xc8672b,roughness:.6,emissive:0x81300c,emissiveIntensity:.35}),-139,.5,-210,geologyGroup);
+ reservoir.scale.set(3.2,1,8);
+ // These two reference vents and four low survey markers are test equipment, not a depicted organism.
+ for(const i of VENTS){const p=geoPosition(i);const r=mesh(new T.TorusGeometry(2.1,.18,7,36),bronze,p.x,BED[i]*GEO.unitHeight+.06,p.z,geologyGroup);r.rotation.x=-Math.PI/2;}
+ for(let i=0;i<GEO_COUNT;i++){
+  const p=geoPosition(i),h=BED[i]*GEO.unitHeight;let y=0;
+  for(let j=0;j<3;j++){const a=h*[.38,.34,.28][j];geoPlace(bedLayers[j],i,p.x,y+a/2,p.z,9.78,a,10.78);y+=a;}
+ }
+ for(const o of bedLayers)o.instanceMatrix.needsUpdate=true;
+ for(const z of [-239,-181]){box(-106,.35,z,69,.7,.9,bronze);box(-140,9,z,2,18,2,steel);}
+ box(-140,18,-210,2,1,59,steel);
+ sign('THE CONTINENT ENGINE','EQUAL-AREA BASALT TEST BED / 30 CELLS',-63,23,-187,Math.PI/2,15);
+ sign('DEEP RESERVE','FINITE MATERIAL INVENTORY',-137,10,-210,Math.PI/2,10);
+ function setGeology(s){
+  for(let i=0;i<GEO_COUNT;i++){
+   const p=geoPosition(i),baseY=BED[i]*GEO.unitHeight,solid=s.solid[i]*GEO.unitHeight,mobile=s.mobile[i]*GEO.unitHeight;
+   geoPlace(solidBasalt,i,p.x,baseY+solid/2,p.z,solid>0?9.78:0,solid,solid>0?10.78:0);
+   geoPlace(mobileBasalt,i,p.x,baseY+solid+mobile/2,p.z,mobile>0?9.78:0,mobile,mobile>0?10.78:0);
+  }
+  for(let k=0;k<STATIONS.length;k++){const i=STATIONS[k],p=geoPosition(i),h=BED[i]*GEO.unitHeight;geoPlace(markers,k,p.x,h+.22,p.z,1.35,.44,1.35);}
+  for(const o of [solidBasalt,mobileBasalt,markers])o.instanceMatrix.needsUpdate=true;
+  const height=s.reserve*GEO.unitHeight*.23;reservoir.scale.y=Math.max(.001,height);reservoir.position.y=height/2;reservoir.visible=height>0;
+ }
+ function readGeologyGeometry(){
+  const m=new T.Matrix4(),solid=[],mobile=[],tops=[],buried=[];
+  for(let i=0;i<GEO_COUNT;i++){
+   solidBasalt.getMatrixAt(i,m);const a=Math.hypot(m.elements[4],m.elements[5],m.elements[6])/GEO.unitHeight;
+   mobileBasalt.getMatrixAt(i,m);const b=Math.hypot(m.elements[4],m.elements[5],m.elements[6])/GEO.unitHeight;
+   solid.push(a);mobile.push(b);tops.push(m.elements[13]+Math.abs(m.elements[5])/2);
+  }
+  for(let k=0;k<STATIONS.length;k++){const i=STATIONS[k];markers.getMatrixAt(k,m);buried.push(tops[i]>=m.elements[13]+m.elements[5]/2);}
+  return {solid,mobile,tops,reserve:reservoir.visible?reservoir.scale.y/(GEO.unitHeight*.23):0,buried};
+ }
+ setGeology(initialGeology());
+ // The Forest That Conquers: bounded plot ecology, not canonical creature anatomy.
+ const forestGroup=new T.Group();scene.add(forestGroup);
+ function batch(geo,m,n){const o=new T.InstancedMesh(geo,m,n);o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.frustumCulled=false;forestGroup.add(o);return o;}
+ const plotTiles=batch(boxGeo,new T.MeshStandardMaterial({color:0xffffff,roughness:.96}),PLOTS);
+ const trunks=batch(new T.CylinderGeometry(.42,1,1,7),mat(0x665443),PLOTS);
+ const crowns=batch(new T.IcosahedronGeometry(1,1),new T.MeshStandardMaterial({color:0xffffff,roughness:.87}),PLOTS*3);
+ const groundcover=batch(new T.IcosahedronGeometry(1,1),mat(0x51786c,.92),PLOTS*3);
+ const partitions=batch(boxGeo,mat(0xb7a67a,.65,.3),PLOTS);
+ const plantTransform=new T.Object3D(),plotColors=[0x594c3e,0x384e53,0x414c37,0x414c37,0x414c37].map(c=>new T.Color(c)),partitionColor=new T.Color(0x82765d),crownColors=[0x66843a,0x9c9f4d,0x4d723c].map(c=>new T.Color(c));
+ function place(o,i,x,y,z,sx,sy,sz,rot=0){
+  plantTransform.position.set(x,y,z);plantTransform.rotation.set(0,rot,0);plantTransform.scale.set(sx,sy,sz);plantTransform.updateMatrix();o.setMatrixAt(i,plantTransform.matrix);
+ }
+ function setForest(state,next=state,t=1){
+  const mix=(a,b)=>a+(b-a)*t;
+  for(let i=0;i<PLOTS;i++){
+   const p=plotPosition(i),a=state.stages[i],b=next.stages[i],height=mix(a>=2?STAGE_HEIGHTS[a]:0,b>=2?STAGE_HEIGHTS[b]:0);
+   const original=mix(a===1?1:0,b===1?1:0),barrier=state.barriers[i],r=Math.min(4.35,height*.36),rot=i*2.39996;
+   place(plotTiles,i,p.x,.23,p.z,9.35,.45,10.35);
+   plotTiles.setColorAt(i,barrier?partitionColor:plotColors[b]);
+   for(let k=0;k<3;k++){
+    const ang=rot+k*Math.PI*2/3,off=1.9*original,h=(.6+.23*k)*original;
+    place(groundcover,i*3+k,p.x+Math.cos(ang)*off,.46+h*.78,p.z+Math.sin(ang)*off,1.8*original,h,2.05*original,ang);
+   }
+   place(trunks,i,p.x,.46+height*.31,p.z,.38*height/5,height*.62,.38*height/5,rot);
+   for(let k=0;k<3;k++){
+    const angle=rot+k*2*Math.PI/3,offset=k===0?0:r*.42,hy=k===0?height*.77:height*.65,ry=k===0?height*.23:height*.16;
+    place(crowns,i*3+k,p.x+Math.cos(angle)*offset,.46+hy,p.z+Math.sin(angle)*offset,r*(k===0?1:.72),ry,r*(k===0?1:.72),angle);
+    crowns.setColorAt(i*3+k,crownColors[k]);
+   }
+   place(partitions,i,p.x,.46+(barrier?.55:0),p.z,barrier?9.1:0,barrier?1.1:0,barrier?10.1:0);
+  }
+  for(const o of [plotTiles,trunks,crowns,groundcover,partitions]){o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true;}
+ }
+ function readForestGeometry(){
+  const heights=[],existing=[],isolated=[],m=new T.Matrix4();
+  for(let i=0;i<PLOTS;i++){
+   crowns.getMatrixAt(i*3,m);const sy=Math.hypot(m.elements[4],m.elements[5],m.elements[6]);heights.push(sy>0?Math.round((m.elements[13]+sy-.46)*100)/100:0);
+   groundcover.getMatrixAt(i*3,m);existing.push(m.elements[5]>0);partitions.getMatrixAt(i,m);isolated.push(m.elements[5]>0);
+  }return {heights,existing,isolated};
+ }
+ // Calibrated observation grid and perimeter anchors outside the public route.
+ for(let c=0;c<FOREST.cols;c++){const p=plotPosition(c);box(p.x,.1,-69.8,9.3,.2,.4,bronze);box(p.x,.1,-14.2,9.3,.2,.4,bronze);}
+ sign('THE FOREST THAT CONQUERS','REPLACEMENT ECOLOGY / 30 PLOTS',-63,17,-18,Math.PI/2,15);
+ setForest(initialForest());
+ // Hadal Cathedral: one real triangulated test surface, measured by vertical rays.
+ const sonarGroup=new T.Group();scene.add(sonarGroup);
+ const reliefGeometry=new T.BufferGeometry(),reliefVertices=[],reliefIndices=[],reliefColors=[];
+ // Subdivide between sounding positions. All 63 sampled vertices remain exactly anchored.
+ const subX=3,subZ=4,reliefCols=(SONAR.cols+1)*subX+1,reliefRows=(SONAR.rows+1)*subZ+1;
+ for(let r=0;r<reliefRows;r++)for(let c=0;c<reliefCols;c++){
+  const x=SONAR.x-SONAR.dx+c*SONAR.dx/subX,z=SONAR.z-SONAR.dz+r*SONAR.dz/subZ,y=terrainY(x,z);
+  reliefVertices.push(x,y,z);
+  // Material variation only: the instrument, not a precolored depth surface, supplies evidence.
+  const vein=.5+.5*Math.sin(x*.31+z*.22+Math.sin(z*.43)*1.9),strata=.5+.5*Math.sin(y*2.4+x*.1);
+  reliefColors.push(.09+vein*.055+strata*.022,.145+vein*.072+strata*.022,.175+vein*.07+strata*.025);
+ }
+ for(let r=0;r<reliefRows-1;r++)for(let c=0;c<reliefCols-1;c++){
+  const a=r*reliefCols+c,b=a+1,d=a+reliefCols,e=d+1;reliefIndices.push(a,d,b,b,d,e);
+ }
+ reliefGeometry.setAttribute('position',new T.Float32BufferAttribute(reliefVertices,3));
+ reliefGeometry.setAttribute('color',new T.Float32BufferAttribute(reliefColors,3));
+ reliefGeometry.setIndex(reliefIndices);reliefGeometry.computeVertexNormals();
+ const relief=mesh(reliefGeometry,new T.MeshStandardMaterial({vertexColors:true,roughness:.94,metalness:.05,side:T.DoubleSide}),0,0,0,sonarGroup);relief.castShadow=true;relief.receiveShadow=true;relief.updateMatrixWorld(true);
+ // Fixed equipment is outside public circulation. The depth datum is architectural, not canonical Titan scale.
+ box(-106,.28,42,64,.56,66,dark);
+ for(const x of [-139,-73])for(const z of [12,72]){box(x,13,z,1.4,26,1.4,steel);box(x,26.2,z,2.4,.6,2.4,bronze);}
+ for(const x of [-139,-73])box(x,26.3,42,.75,.65,61,bronze);
+ for(let r=0;r<SONAR.rows;r++){const z=SONAR.z+r*SONAR.dz;box(-137,26.7,z,1.4,.3,.8,signal);box(-75,26.7,z,1.4,.3,.8,signal);}
+ sign('HADAL CATHEDRAL','VERTICAL SOUNDING DATUM / 26 M',-63,21,65,Math.PI/2,15);
+ const scanner=mesh(boxGeo,steel,-106,26.4,SONAR.z,sonarGroup);scanner.scale.set(66,.55,.65);
+ const markerGeometry=new T.BufferGeometry(),markerPos=new Float32Array(SONAR_COUNT*3),markerColors=new Float32Array(SONAR_COUNT*3);
+ markerGeometry.setAttribute('position',new T.BufferAttribute(markerPos,3));markerGeometry.setAttribute('color',new T.BufferAttribute(markerColors,3));markerGeometry.setDrawRange(0,0);
+ const soundingMarkers=new T.Points(markerGeometry,new T.PointsMaterial({size:1.65,vertexColors:true,sizeAttenuation:true}));soundingMarkers.frustumCulled=false;soundingMarkers.visible=false;sonarGroup.add(soundingMarkers);
+ const beamGeometry=new T.BufferGeometry(),beamPos=new Float32Array(SONAR.cols*6);beamGeometry.setAttribute('position',new T.BufferAttribute(beamPos,3));beamGeometry.setDrawRange(0,0);
+ const beam=new T.LineSegments(beamGeometry,new T.LineBasicMaterial({color:0xa7f1ed,transparent:true,opacity:.88}));beam.frustumCulled=false;beam.visible=false;sonarGroup.add(beam);
+ const sonarRay=new T.Raycaster(),downRay=new T.Vector3(0,-1,0);
+ function measureStrip(row){
+  return Array.from({length:SONAR.cols},(_,c)=>{
+   const p=soundingPoint(row,c);sonarRay.set(new T.Vector3(p.x,SONAR.datum,p.z),downRay);
+   const hit=sonarRay.intersectObject(relief,false)[0];if(!hit)throw Error('No return at sounding '+row+':'+c);
+   return roundDepth(hit.distance);
+  });
+ }
+ function setSonar(state,active=null){
+  let k=0;
+  for(let r=0;r<SONAR.rows;r++){
+   const values=active?.row===r?active.values.slice(0,active.count):state.rows[r];
+   if(!values)continue;
+   for(let c=0;c<values.length;c++){
+    const p=soundingPoint(r,c),depth=values[c],color=depthColor(depth),i=k++*3;
+    markerPos.set([p.x,SONAR.datum-depth+.24,p.z],i);
+    const rgb=new T.Color().setRGB(color.r/255,color.g/255,color.b/255,T.SRGBColorSpace);markerColors.set([rgb.r,rgb.g,rgb.b],i);
+   }
+  }
+  markerGeometry.attributes.position.needsUpdate=true;markerGeometry.attributes.color.needsUpdate=true;markerGeometry.setDrawRange(0,k);soundingMarkers.visible=k>0;
+  scanner.position.z=SONAR.z+(active?.row??state.selected)*SONAR.dz;
+  const count=active?active.count:0;
+  for(let c=0;c<count;c++){const p=soundingPoint(active.row,c),y=SONAR.datum-active.values[c];beamPos.set([p.x,SONAR.datum,p.z,p.x,y+.24,p.z],c*6);}
+  beamGeometry.attributes.position.needsUpdate=true;beamGeometry.setDrawRange(0,count*2);beam.visible=count>0;
+ }
+ function readSonarGeometry(){return {count:markerGeometry.drawRange.count,points:Array.from(markerPos.slice(0,markerGeometry.drawRange.count*3)),beams:beam.visible?beamGeometry.drawRange.count/2:0,scannerZ:scanner.position.z};}
+ // The Captured Winter: five identical-footprint water-equivalent volume cells.
+ // This is inanimate test equipment, not Glacierthroat anatomy.
+ const waterZ=42,waterGroup=new T.Group();scene.add(waterGroup);
+ const waterBodies=[],waterTops=[],waterReadback=[],serviceIndicators=[];
+ const liquidMat=new T.MeshStandardMaterial({color:0x28677b,roughness:.28,metalness:.25,emissive:0x12313b,emissiveIntensity:.28});
+ const iceMat=new T.MeshStandardMaterial({color:0xa9cddc,roughness:.49,metalness:.08});
+ const liquidSurface=new T.MeshStandardMaterial({color:0x70b9c9,roughness:.23,metalness:.32,emissive:0x153d4b,emissiveIntensity:.28});
+ const iceSurface=new T.MeshStandardMaterial({color:0xe0eef2,roughness:.68,metalness:.08});
+ const serviceGood=mat(0x7bb699,.65,.1,0x4a8b68,.65),serviceLow=mat(0xb68b56,.6,.1,0x9e5a25,.38);
+ const waterCells=[
+  {name:'ICE STORAGE',x:122,z:waterZ-15,max:120,ice:true},
+  {name:'LIQUID RESERVE',x:122,z:waterZ+15,max:120},
+  ...WATER_SERVICES.map((service,i)=>({name:service.name.toUpperCase(),x:88,z:waterZ+(i-1)*20,max:service.demand}))
+ ];
+ // Deterministic mineral bands and fracture-like marks in the ice material, local procedural asset.
+ const frost=document.createElement('canvas');frost.width=128;frost.height=256;
+ const fc=frost.getContext('2d');fc.fillStyle='#b8d1dc';fc.fillRect(0,0,128,256);
+ for(let i=0;i<28;i++){fc.fillStyle=i%3===0?'rgba(54,112,151,.24)':'rgba(244,252,255,.4)';fc.fillRect(0,i*9+Math.sin(i*4)*2,128,1+i%3);}
+ for(let i=0;i<12;i++){fc.strokeStyle='rgba(62,108,143,.22)';fc.lineWidth=.8;fc.beginPath();fc.moveTo(i*31%128,0);fc.lineTo((i*31+43)%128,256);fc.stroke();}
+ const frostTex=new T.CanvasTexture(frost);frostTex.colorSpace=T.SRGBColorSpace;iceMat.map=frostTex;
+ // All cells are 10 x 16 metres in footprint; .2 m per model unit, consistent across phases.
+ // Deliberately open-cutaway frames keep the measured state visible from the gallery.
+ for(let i=0;i<waterCells.length;i++){
+  const c=waterCells[i],h=c.max*.2,x=c.x,z=c.z;
+  box(x,.28,z,12,.56,18,slate);box(x,.62,z,10.2,.12,16.2,black);
+  for(const dx of [-5.7,5.7])for(const dz of [-8.7,8.7])box(x+dx,.65+h/2,z+dz,.38,h+.5,.38,steel);
+  box(x,.65+h,z+8.7,12,.26,.36,bronze);box(x,.65+h,z-8.7,12,.26,.36,bronze);
+  box(x+5.7,.65+h/2,z,.36,h+.3,16,steel);
+  for(let y=0;y<=h+.001;y+=i<2?4:1){for(const dz of [-8.7,8.7])box(x-5.72,.65+y,z+dz,.12,.08,1.1,pale);}
+  const body=mesh(boxGeo,c.ice?iceMat:liquidMat,x,.65,z,waterGroup);body.scale.set(10,.01,16);waterBodies.push(body);
+  const top=mesh(boxGeo,c.ice?iceSurface:liquidSurface,x,.66,z,waterGroup);top.scale.set(10,.055,16);waterTops.push(top);
+  if(i<2){
+    sign(c.name,'CLOSED INVENTORY / 120 UNITS',x-5.95,h+.9,z,-Math.PI/2,13);
+    // Reference ticks remain visible even when the material is absent.
+    for(let q=0;q<=6;q++)box(x-5.91,.65+q*4,z-8.5,.16,.1,.95,signal);
+  }else{
+    // Raised instruments clear the public railing at the actual visitor eye height.
+    for(const dz of [-4.8,4.8])box(x-5.8,3.4,z+dz,.18,5.6,.18,steel);
+    sign(c.name,'SERVICE BASIN / '+c.max+' UNITS',x-6.05,6.5,z,-Math.PI/2,11);
+    const lamp=mesh(boxGeo,serviceGood,x-6.05,8,z,waterGroup);lamp.scale.set(.12,.32,3.7);serviceIndicators.push(lamp);
+  }
+ }
+ // Physical closed-loop conduits: no particles and no unsupported depiction of a living creature.
+ box(122,.45,waterZ,15,.9,13,black);
+ box(100,.33,waterZ,31,.66,2.2,steel);
+ for(const z of [waterZ-20,waterZ,waterZ+20]){
+  box(101,.33,z,16,.66,1.15,steel);box(109,.33,(z+waterZ)/2,1.15,.66,Math.abs(z-waterZ)+1.15,steel);
+ }
+ for(const z of [waterZ-27,waterZ+27]){
+  box(105,14,z,1.8,28,1.8,steel);box(105,27.7,z,3,.6,3,bronze);
+ }
+ box(105,28,waterZ,3,.9,56,steel);
+ // A calibrated reference human-height door and small platform beside the machinery.
+ box(139,2,waterZ,1.1,4,3.2,dark);box(138.35,1.3,waterZ,.2,2.6,1.9,bronze);
+ sign('CAPTURED WINTER','ISOLATED WATER-BUDGET ANALOGUE',63,15,waterZ+23,-Math.PI/2,16);
+ function setWater(values){
+  for(let i=0;i<waterBodies.length;i++){
+   const v=Math.max(0,values[i]),height=v*.2,body=waterBodies[i],top=waterTops[i];
+   body.visible=v>.001;top.visible=body.visible;body.scale.y=Math.max(.001,height);body.position.y=.65+height/2;top.position.y=.65+height+.0275;
+   if(i>=2)serviceIndicators[i-2].material=v>=WATER_SERVICES[i-2].demand-.0001?serviceGood:serviceLow;
+  }
+ }
+ function readWaterGeometry(){return waterBodies.map(b=>b.visible?b.scale.y/.2:0);}
+ setWater(waterValues(initialWater()));
  // The electrical test city is a real, isolated, inspectable graph.
  const site=SITES.find(s=>s.id==='038'),cx=-107,cz=site.z;
  const city=new T.Group();city.position.set(cx,0,cz);scene.add(city);
@@ -280,5 +545,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

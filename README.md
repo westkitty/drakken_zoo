@@ -33,3 +33,23 @@ See [current state](PROJECT_STATE.md), [feature matrix](FEATURE_MATRIX.md), [evi
 ## Monumental reserve visual uplift
 
 Read the public access record from the map. In the civic gallery, open the electrical laboratory, choose the supply budget, then select **Witness transfer from gallery**. Observe the model city lose and regain allocated service; record the transfer or return to the console. In low-stimulation mode the same result is presented without a staged blackout. The twelve precincts are architectural surveys, not completed creature exhibits.
+
+## Captured Winter (local working-tree candidate; not published)
+
+Visit Glacierthroat via the reserve map or the access archive. Walk up the 8 m gallery, open the water laboratory, choose a freeze/thaw amount, release gate and first service priority, then witness the cycle from the gallery. All 120 fictional water-equivalent units remain in five physical cells. The console can apply a cycle immediately, compare outcomes, reset and record observations; reduced-motion mode presents the result without staging. In the no-WebGL fallback, the model still works without the physical witness. This is an isolated research analogue, not an approved living Drakken habitat or a real watershed prediction.
+
+## Hadal Cathedral and Forest That Conquers (local working-tree candidates; not published)
+
+Use the map or access archive to visit Abyssoriel's 14 m hydrographic gallery or Verdgorge's 10 m ecological gallery. In Hadal Cathedral, sound individual strips and progressively build a 63-cell depth chart from the synthetic 3D relief; unknown cells stay blank. In Forest That Conquers, select plots, seed bare substrate, isolate bare plots, choose moisture, and witness twelve simulated seasons or advance one at a time. Observe the replacement and subsequent loss of vegetation. Both experiments preserve records and state, and have functional no-WebGL consoles. These are proposed laboratory analogues, not approved Drakken habitats.
+
+## Continent Engine (local candidate; not published)
+
+Use the map or access archive to visit Magma Pleuron's 16 m gallery. Select a vent and pulse, witness the release and twelve flow steps, inspect selected cell strata, advance further, and stabilize deposits. The original markers may become buried while all 120 material units remain accounted for. Journal, comparison, reset and no-WebGL console work. This is a fictional independent laboratory analogue, not a living specimen or real hazard model.
+
+## Singing Crust (local candidate; not published)
+
+Visit Fault-Tongue via the map or archive. From the 14 m gallery, select a driver, fictional mode and input, then witness a trial. Inspect separated joints and six displacement traces. Reconstruct the apparatus without erasing the last measurement, enable damping, and repeat to compare peaks and connectivity. Record, cancel, reset and renderer-independent operation are available. This independent fictional test rig is not the historical Tholus Fort or a living specimen.
+
+## Ocean Above (development branch; not published)
+
+Visit Cloudmaw from the map or archive. From the 12 m bridge, choose an evaporation source, target catchment, heat and cooling to witness transport through eighteen sample volumes. The six catchments, vapor and condensate share a 180-unit budget; rainfall is cumulative transfer, not extra water. Compare readings, cancel trials, record observations, reset or use the renderer-independent console. The experiment is a fictional independent analogue, not a living Cloudmaw or a weather forecast.

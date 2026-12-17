@@ -30,3 +30,23 @@ The existing survey circuit now has a 52 m arrival threshold, detailed industria
 ## Control overhaul
 
 Museum of Me input conventions are implemented in the reserve. Shift sprint now reaches 48 m/s; Space supports one air jump; an arrival flight pad launches into bounded survey airspace. Local model and browser checks pass. Headless pointer capture unavailable; drag fallback verified. See EVIDENCE.md.
+
+## Captured Winter candidate
+
+The local candidate adds a second operational analogue in precinct 026, Glacierthroat. Visitors can use its raised gallery and observe 120 conserved fictional water-equivalent units change storage phase and downstream service allocation. Persistent results, journal comparison and no-WebGL console access work. The current public main and Pages remain on the earlier verified controls release. The full original contract is incomplete; candidate changes are deliberately not staged or published. See OPERATIONAL_STATE.md and EVIDENCE.md for verification scope and outstanding gates.
+
+## Hadal Cathedral and Forest That Conquers candidates
+
+Four functional experimental analogues now exist in the local candidate, including the earlier electrical and freshwater laboratories. Sonar reconstructs 63 actual sampled depths; the forest model changes 30 plot states through local growth and controlled replacement. Both preserve results in the existing save and expose functional renderer-independent consoles. See EVIDENCE.md and OPERATIONAL_STATE.md. Main and public deployment remain at the prior controls release; no publication of these local candidates.
+
+## Continent Engine candidate
+
+The local candidate adds a fifth functioning research exhibit. Magma Pleuron's geology laboratory conserves a 120-unit inventory as mobile material flows over and stabilizes on a thirty-cell landscape. The 16 m gallery, measured strata, marker burial, persistent state, journal, comparison and no-WebGL console are operational. This isolated model does not reproduce actual creature anatomy or geological physics. The public site is unchanged; see EVIDENCE.md and OPERATIONAL_STATE.md.
+
+## Singing Crust candidate
+
+Six independent functional research exhibits now exist locally. Fault-Tongue's fictional coupled-plate apparatus demonstrates motion transfer, persistent joint separation, reconstructed paired trials and damping comparisons. The public deck is fixed and independent of the apparatus. Trace, journal, save, reduced motion and non-WebGL instrument are operational. The public release remains unchanged; see EVIDENCE.md and OPERATIONAL_STATE.md.
+
+## Ocean Above candidate
+
+Seven independent laboratory analogues are operational in the development candidate. Cloudmaw demonstrates bounded evaporation, atmospheric transport, condensation and precipitation. The 12 m bridge overlooks six physical catchments and eighteen sample volumes. Completed trials persist, cancellation restores the prior geometry, and fallback works. The public release is unchanged; refer to EVIDENCE.md for the additional regression limitation. The next independent system is Vortenbray.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {SITES,NAMES,initialNetwork,sanitizeNetwork,solve,routeTo,defaultSave,readSave,saveState,canWalk,siteNear,tourWaypoints,floorHeight} from '../simulation.js';
 test('12 unique catalog sites, 6 pairs, connected public paths',()=>{
  assert.equal(SITES.length,12);assert.equal(new Set(SITES.map(s=>s.id)).size,12);
- for(const s of SITES){assert.equal(siteNear(s.side*54,s.z),s);for(let x=0;x<=60;x++)assert(canWalk(x*s.side,s.z));assert(!canWalk(61*s.side,s.z));for(let z=-263;z<=274;z++)assert(canWalk(0,z));assert.deepEqual(tourWaypoints(0,0,s).at(-1),{x:s.side*54,z:s.z});}
+ for(const s of SITES){assert.equal(siteNear(s.side*54,s.z),s);for(let x=0;x<=60;x++)assert(canWalk(x*s.side,s.z));assert(!canWalk(61*s.side,s.z));for(let z=-263;z<=274;z++)assert(canWalk(0,z));assert.deepEqual(tourWaypoints(0,0,s).at(-1),{x:s.side*(["001","003"].includes(s.id)?58:54),z:s.z});}
  assert(!canWalk(30,0));assert(!canWalk(0,275));
 });
 test('both feeder graphs are connected trees and change topology',()=>{
@@ -60,4 +60,168 @@ test('flight collision prevents tunnelling and caps altitude, with safe recovery
 });
 test('guided transport can cross a flight pad without launching',()=>{
  const p=createPlayer(FLIGHT_PAD.x,FLIGHT_PAD.z);tick(p,{},60,()=>true,{autoPad:false});assert(!p.flight);
+});
+
+import {WATER_TOTAL,WATER_SERVICES,initialWater,sanitizeWater,waterValues,waterSummary,calculateCycle,interpolateWater} from '../water.js';
+test('Captured Winter: freezing preserves total inventory while downstream delivery collapses',()=>{
+ const base=initialWater(),f=calculateCycle(base,{phase:50,gate:48,priority:0});
+ assert.deepEqual(waterValues(base),[60,12,12,16,20]);
+ assert.deepEqual(waterValues(f.next),[110,0,10,0,0]);
+ assert.equal(waterSummary(waterValues(f.next)).fullyServed,0);
+ assert.equal(waterSummary(waterValues(f.next)).total,WATER_TOTAL);
+ const t=calculateCycle(f.next,{phase:-50,gate:48,priority:0});
+ assert.deepEqual(waterValues(t.next),waterValues(base));
+});
+test('water accounting conserves mass across 1200 sequential cases and all animation stages',()=>{
+ let state=initialWater();
+ for(let i=0;i<1200;i++){
+  const phase=i*37%121-60,gate=i*19%49,priority=i%3;
+  const c=calculateCycle(state,{phase,gate,priority});
+  for(const stage of c.stages)assert.equal(waterSummary(stage).total,WATER_TOTAL);
+  for(let k=1;k<c.stages.length;k++)for(const f of [0,.13,.5,.91,1])assert(Math.abs(waterSummary(interpolateWater(c.stages[k-1],c.stages[k],f)).total-WATER_TOTAL)<1e-8);
+  assert(c.next.services.every((v,i)=>v>=0&&v<=WATER_SERVICES[i].demand));
+  assert(waterSummary(waterValues(c.next)).delivered<=gate);
+  assert(c.next.ice>=0&&c.next.ice<=120&&c.next.reservoir>=0);
+  if(c.next.services[priority]<WATER_SERVICES[priority].demand)assert(c.next.services.every((v,i)=>i===priority||v===0));
+  assert.deepEqual(sanitizeWater(c.next),c.next);state=c.next;
+ }
+});
+test('closed gate, thaw saturation, priority and malformed or legacy saves',()=>{
+ const b=initialWater();assert.deepEqual(calculateCycle(b,{phase:0,gate:0}).next.services,[0,0,0]);
+ assert.equal(calculateCycle(b,{phase:-60}).next.ice,0);
+ assert.deepEqual(calculateCycle(b,{phase:50,gate:48,priority:2}).next.services,[0,0,10]);
+ assert.deepEqual(sanitizeWater({...b,reservoir:999}),b);
+ assert.deepEqual(sanitizeWater({...b,services:[100,0,0]}),b);
+ const raw=defaultSave();delete raw.water;
+ raw.visits=['038'];raw.network.capacity=36;raw.journal=[{title:'Old',note:'Preserve',date:'2026-12-14'}];
+ const saved=readSave({getItem:()=>JSON.stringify(raw)});
+ assert.deepEqual(saved.water,b);assert.deepEqual(saved.visits,raw.visits);assert.deepEqual(saved.journal,raw.journal);assert.equal(saved.network.capacity,36);
+});
+test('Glacierthroat raised deck remains a continuous public support, independent of civic deck',()=>{
+ assert.equal(floorHeight(19,42),0);assert.equal(floorHeight(47,42),8);assert.equal(floorHeight(54,42),8);assert.equal(floorHeight(54,126),0);
+ for(let x=20;x<=47;x++)assert(floorHeight(x,42)>=floorHeight(x-1,42));
+ const p=createPlayer(0,42,-Math.PI/2);tick(p,{forward:true},330);assert(p.x>50&&p.x<=60&&p.y===8&&p.grounded);
+});
+
+import {SONAR,SONAR_COUNT,soundingPoint,terrainY,modelStrip,initialSonar,sanitizeSonar,withStrip,summarizeSonar,nextStrip} from '../sonar.js';
+test('Hadal Cathedral measures bounded relief, unknown strips stay unknown',()=>{
+ const state=initialSonar();assert.equal(summarizeSonar(state).coverage,0);assert.equal(summarizeSonar(state).min,null);
+ const strip=modelStrip(3);assert.equal(strip.length,9);assert(new Set(strip).size>3);
+ const a=withStrip(state,3,strip);assert.equal(summarizeSonar(a).coverage,9);assert.equal(a.rows[2],null);assert.equal(state.rows[3],null);
+ assert.throws(()=>withStrip(a,3,strip.map(()=>0)));assert.throws(()=>soundingPoint(7,0));
+ assert.deepEqual(withStrip(a,3,strip),a);assert.equal(nextStrip(a,3),4);
+});
+test('all 63 soundings agree with physical terrain datum; coverage and range update',()=>{
+ let s=initialSonar();for(let row=0;row<SONAR.rows;row++){
+  const v=modelStrip(row);for(let c=0;c<SONAR.cols;c++){const p=soundingPoint(row,c);assert(Math.abs(v[c]-(SONAR.datum-terrainY(p.x,p.z)))<=.051);assert(v[c]>0&&v[c]<SONAR.datum);}
+  s=withStrip(s,row,v);assert.equal(summarizeSonar(s).coverage,(row+1)*9);
+ }
+ const q=summarizeSonar(s);assert.equal(q.coverage,SONAR_COUNT);assert(q.max-q.min>8);assert.deepEqual(sanitizeSonar(s),s);assert.equal(nextStrip(s,6),6);
+ const bad={...s,rows:[...s.rows]};bad.rows[3]=[0];assert.equal(summarizeSonar(bad).coverage,54);
+});
+test('sonar save migration retains water, electrical configuration and journal',()=>{
+ const old=defaultSave();delete old.sonar;old.water=calculateCycle(initialWater(),{phase:50}).next;old.network.capacity=36;old.journal=[{title:'Existing',note:'Preserve',date:'2026-12-14'}];
+ const restored=readSave({getItem:()=>JSON.stringify(old)});assert.deepEqual(restored.sonar,initialSonar());assert.deepEqual(restored.water,old.water);assert.deepEqual(restored.journal,old.journal);assert.equal(restored.network.capacity,36);
+ assert.equal(floorHeight(-54,42),14);assert.equal(floorHeight(-54,126),12);assert.equal(floorHeight(54,42),8);
+});
+
+import {FOREST,PLOTS,STAGE_HEIGHTS,initialForest,neighbors,plotPosition,sanitizeForest,editForest,advanceForest,summarizeForest} from '../forest.js';
+test('forest growth propagates locally and never cascades within one model season',()=>{
+ const base=initialForest(),a=advanceForest(base),b=advanceForest(a);assert.equal(summarizeForest(a).introduced,1);assert.equal(summarizeForest(b).introduced,4);
+ assert.equal(base.stages[12],2);assert.equal(a.stages[12],3);assert.equal(b.stages[12],4);
+ assert.deepEqual(neighbors(0),[1,6]);assert(!neighbors(5).includes(6));assert.throws(()=>plotPosition(PLOTS));
+ for(let i=0;i<PLOTS;i++)if(a.stages[i]===0&&b.stages[i]===2)assert(neighbors(i).some(j=>a.stages[j]>=3));
+});
+test('wet replacement differs from balanced growth, isolation blocks spread, dry reverses introduced growth',()=>{
+ let wet=initialForest(),balanced={...initialForest(),moisture:1},isolated=editForest(initialForest(),13,'isolate');
+ for(let i=0;i<18;i++){wet=advanceForest(wet);balanced=advanceForest(balanced);isolated=advanceForest(isolated);}
+ assert(summarizeForest(wet).existing<12);assert.equal(summarizeForest(balanced).existing,12);assert.equal(isolated.stages[13],0);assert(isolated.barriers[13]);
+ let dry={...wet,moisture:0};for(let i=0;i<3;i++)dry=advanceForest(dry);assert.equal(summarizeForest(dry).introduced,0);
+ assert.equal(summarizeForest(dry).existing,summarizeForest(wet).existing);
+ assert.equal(editForest(isolated,13,'seed').stages[13],0);assert.equal(editForest(editForest(isolated,13,'isolate'),13,'seed').stages[13],2);
+});
+test('forest accounting partitions all 30 plots over varied seasonal controls',()=>{
+ for(let variant=0;variant<36;variant++){
+  let s=initialForest();for(let t=0;t<48;t++){
+   const i=(t*17+variant*3)%PLOTS;s=editForest(s,i,t%2?'seed':'isolate');s=advanceForest({...s,moisture:(t+variant)%3});
+   const q=summarizeForest(s);assert.equal(q.bare+q.existing+q.introduced+q.isolated,PLOTS);assert(q.mature<=q.introduced);assert.deepEqual(sanitizeForest(s),s);
+  }
+ }
+ const raw=defaultSave();delete raw.forest;raw.sonar=withStrip(initialSonar(),3,modelStrip(3));raw.water=calculateCycle(initialWater(),{phase:50}).next;raw.network.capacity=36;
+ const migrated=readSave({getItem:()=>JSON.stringify(raw)});assert.deepEqual(migrated.forest,initialForest());assert.deepEqual(migrated.sonar,raw.sonar);assert.deepEqual(migrated.water,raw.water);assert.equal(migrated.network.capacity,36);
+ assert.equal(floorHeight(-54,-42),10);assert.equal(floorHeight(-54,42),14);
+});
+
+import {GEO,GEO_COUNT,BED,STATIONS,initialGeology,sanitizeGeology,geoPosition,adjacentGeo,surfaceUnits,releaseBasalt,flowBasalt,stabilizeBasalt,geoSummary,interpolateGeology} from '../geology.js';
+test('Continent Engine pulse flows downhill from a finite reserve and stabilization preserves height',()=>{
+ const base=initialGeology();let s=releaseBasalt(base);assert.equal(s.reserve,84);assert.equal(s.mobile[12],36);assert.equal(base.reserve,120);
+ const first=flowBasalt(s);assert.equal(first.mobile[13],6);assert.equal(first.mobile[12],30);assert.equal(first.mobile[14],0);
+ for(let i=0;i<12;i++)s=flowBasalt(s);
+ const q=geoSummary(s);assert.equal(q.changed,13);assert.equal(q.buried,4);assert.equal(q.mobile,36);assert.equal(q.total,120);
+ const stabilized=stabilizeBasalt(s);assert.equal(geoSummary(stabilized).solid,36);assert.equal(geoSummary(stabilized).mobile,0);assert.deepEqual(BED.map((_,i)=>surfaceUnits(s,i)),BED.map((_,i)=>surfaceUnits(stabilized,i)));assert.deepEqual(flowBasalt(stabilized).solid,stabilized.solid);
+ assert.deepEqual(adjacentGeo(0),[1,6]);assert(!adjacentGeo(5).includes(6));assert.throws(()=>geoPosition(GEO_COUNT));
+});
+test('geology preserves 120 units across varied pulses, flows, stabilization and intermediate meshes',()=>{
+ for(let variant=0;variant<48;variant++){
+  let s=initialGeology();
+  for(let step=0;step<40;step++){
+   const before={...s,vent:(variant+step)%2?12:17,pulse:(variant*7+step*11)%36+1};
+   s=step%5===0?releaseBasalt(before):step%7===0?stabilizeBasalt(before):flowBasalt(before);
+   assert.equal(geoSummary(s).total,GEO.total);assert.deepEqual(sanitizeGeology(s),s);
+   for(const t of [.1,.33,.5,.9]){const v=interpolateGeology(before,s,t);assert(Math.abs(v.reserve+v.solid.reduce((a,b)=>a+b,0)+v.mobile.reduce((a,b)=>a+b,0)-GEO.total)<1e-8);}
+  }
+ }
+ assert.deepEqual(sanitizeGeology({...initialGeology(),reserve:121}),initialGeology());
+});
+test('geology save migration retains the four existing experiments and public ramps',()=>{
+ const old=defaultSave();delete old.geology;old.forest=advanceForest(initialForest());old.sonar=withStrip(initialSonar(),3,modelStrip(3));old.water=calculateCycle(initialWater(),{phase:50}).next;old.network.capacity=36;
+ const restored=readSave({getItem:()=>JSON.stringify(old)});assert.deepEqual(restored.geology,initialGeology());for(const k of ['forest','sonar','water','network'])assert.deepEqual(restored[k],old[k]);
+ assert.equal(floorHeight(-54,-210),16);assert.equal(floorHeight(-54,-42),10);assert.equal(floorHeight(-54,42),14);
+ for(let x=-20;x>=-47;x--)assert(floorHeight(x,-210)>=floorHeight(x+1,-210));
+});
+
+import {RES,LINKS,initialResonance,sanitizeResonance,reconstructResonance,simulateResonance,summarizeResonance,restFrame} from '../resonance.js';
+test('Singing Crust: propagation, damped comparison, disconnected plates, persistent offset',()=>{
+ const base=initialResonance(),a=simulateResonance(base),s=a.next,q=summarizeResonance(s);
+ assert.equal(q.broken,2);assert.equal(q.connected,1);assert(s.peaks.slice(1).every(p=>p>0));
+ assert(s.offset.some(v=>v!==0));assert.deepEqual(a.frames.at(-1),restFrame(s));
+ const repeat=simulateResonance(s);assert(repeat.next.peaks.slice(1).every(p=>p===0));assert.equal(summarizeResonance(repeat.next).broken,2);
+ const restored=reconstructResonance(s);assert.equal(summarizeResonance(restored).broken,0);assert.deepEqual(restored.peaks,s.peaks);
+ const b=simulateResonance({...restored,damped:true}).next;assert.equal(summarizeResonance(b).connected,6);assert.equal(summarizeResonance(b).broken,0);assert(b.peaks[0]<s.peaks[0]);assert.deepEqual(b.previous,s.peaks);
+ assert.deepEqual(simulateResonance(base),a);
+});
+test('all synthetic modes and source plates produce bounded deterministic frame sequences',()=>{
+ for(let source=0;source<6;source++)for(let mode=0;mode<3;mode++)for(let drive=1;drive<=3;drive++)for(const damped of [false,true]){
+  let s={...initialResonance(),source,mode,drive,damped};for(let trial=0;trial<3;trial++){
+   const a=simulateResonance(s);assert.equal(a.frames.length,153);assert.deepEqual(sanitizeResonance(a.next),a.next);
+   let prior=s.wear;for(const f of a.frames){assert(f.displacement.every(v=>Number.isFinite(v)&&Math.abs(v)<=4.8));assert(f.peaks.every(v=>v>=0&&v<=3));assert(f.wear.every((v,i)=>v>=prior[i]-.0001&&v<=1));prior=f.wear;}
+   assert(a.next.wear.every((v,i)=>v>=s.wear[i]));s=a.next;
+  }
+ }
+});
+test('resonance save migration preserves all five prior experiments',()=>{
+ const old=defaultSave();delete old.resonance;old.geology=releaseBasalt(initialGeology());old.forest=advanceForest(initialForest());old.sonar=withStrip(initialSonar(),3,modelStrip(3));old.water=calculateCycle(initialWater(),{phase:50}).next;old.network.capacity=36;
+ const restored=readSave({getItem:()=>JSON.stringify(old)});assert.deepEqual(restored.resonance,initialResonance());for(const k of ['geology','forest','sonar','water','network'])assert.deepEqual(restored[k],old[k]);
+ assert.equal(floorHeight(58,-210),14);assert.equal(floorHeight(-58,-210),16);assert.deepEqual(sanitizeResonance({...initialResonance(),wear:[Infinity]}).wear,initialResonance().wear);
+});
+
+import {CLOUD,initialCloud,sanitizeCloud,simulateCloud,cloudTotals,cloudRest} from '../cloud.js';
+test('Ocean Above directs precipitation to a chosen catchment, with a controllable condensation boundary',()=>{
+ const b=initialCloud(),a=simulateCloud(b),q=cloudTotals(a.next);
+ assert.equal(q.total,180);assert(q.rain>0);assert(a.next.surface[b.source]<30);assert(a.next.surface[b.target]>30);assert(a.frames.some(f=>f.vapor.some(Boolean)));assert(a.frames.some(f=>f.cloud.some(Boolean)));assert(a.frames.some(f=>f.rain.some(Boolean)));
+ const hot=simulateCloud({...b,cold:0}).next;assert.equal(cloudTotals(hot).rain,0);assert(cloudTotals(hot).vapor>0);
+ const alternate=simulateCloud({...b,target:2}).next;assert(alternate.surface[2]>30);assert.notDeepEqual(alternate.surface,a.next.surface);
+ assert.deepEqual(simulateCloud(b),a);assert.equal(cloudRest(a.next).rain.reduce((x,y)=>x+y),0);
+});
+test('Cloudmaw all control combinations preserve the finite inventory at every step',()=>{
+ for(let source=0;source<6;source++)for(let target=0;target<6;target++)for(let heat=0;heat<=3;heat++)for(let cold=0;cold<=3;cold++){
+  let s={...initialCloud(),source,target,heat,cold};
+  for(let run=0;run<3;run++){const a=simulateCloud(s);assert.equal(a.frames.length,CLOUD.steps);for(const f of a.frames){assert.equal(cloudTotals(f).total,180);assert([...f.surface,...f.vapor,...f.cloud,...f.rain].every(x=>Number.isInteger(x)&&x>=0));}assert.deepEqual(a.next,sanitizeCloud(a.next));assert.deepEqual(a.next.previous,s.rain);s=a.next;}
+ }
+});
+test('Cloudmaw legacy save and corrupted inventory handling preserve six previous labs',()=>{
+ const old=defaultSave();delete old.cloud;old.resonance=simulateResonance(initialResonance()).next;old.water=calculateCycle(initialWater(),{phase:50}).next;
+ const restored=readSave({getItem:()=>JSON.stringify(old)});assert.deepEqual(restored.cloud,initialCloud());for(const k of ['resonance','geology','forest','sonar','water','network'])assert.deepEqual(restored[k],old[k]);
+ const v=simulateCloud(initialCloud()).next;restored.cloud=v;assert.deepEqual(readSave({getItem:()=>JSON.stringify(restored)}).cloud,v);
+ assert.deepEqual(sanitizeCloud({...v,surface:[180]}).surface,initialCloud().surface);assert.equal(floorHeight(-54,-126),12);assert.equal(floorHeight(-19,-126),0);
 });

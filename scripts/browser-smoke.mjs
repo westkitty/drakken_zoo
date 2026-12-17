@@ -11,7 +11,7 @@ const requests=[];
 const server=createServer(async(req,res)=>{try{let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/drakken_zoo\//,'');if(!path)path='index.html';const full=resolve(root,path);if(!full.startsWith(root+'/'))throw Error('outside');const data=await readFile(full);requests.push({path,status:200});res.writeHead(200,{'Content-Type':types[extname(full)]||'application/octet-stream'});res.end(data);}catch{requests.push({path:req.url,status:404});res.writeHead(404);res.end('not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/drakken_zoo/';
 const executable=process.env.BROWSER_BIN||'/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
-const proc=spawn(executable,['--headless=new','--no-first-run','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-extensions','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+const proc=spawn(executable,['--headless=new','--no-first-run','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-extensions',...(['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback'].includes(mode)?['--disable-webgl']:[]),'--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
 let stderr='';proc.stderr.on('data',d=>stderr+=d.toString().slice(0,5000));let ws;
 try{
  let port;for(let i=0;i<60;i++){try{port=+(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break}catch{await sleep(150)}}assert(port,'DevTools port not available: '+stderr.slice(-1000));
@@ -26,13 +26,281 @@ try{
  const key=(type,key,code)=>cmd('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:({Space:32,ShiftLeft:16,ShiftRight:16,ControlLeft:17,ControlRight:17,ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,PageUp:33,PageDown:34,Enter:13}[code]||key.toUpperCase().charCodeAt(0))});
  await cmd('Page.enable');await cmd('Runtime.enable');await cmd('Network.enable');await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url:base+'?qa=1'});await wait("document.getElementById('district')?.options.length===12 && document.getElementById('coord').textContent.includes('meters')");
- const renderer=await js("!document.getElementById('fallback').hidden ? 'fallback' : 'webgl'");assert.equal(renderer,'webgl');
+ const renderer=await js("!document.getElementById('fallback').hidden ? 'fallback' : 'webgl'");assert.equal(renderer,['water-fallback','sonar-fallback','forest-fallback','geology-fallback','resonance-fallback','cloud-fallback'].includes(mode)?'fallback':'webgl');
  const evidenceDir=resolve('.local-uplift-evidence');await mkdir(evidenceDir,{recursive:true});
  const screenshot=async(name,quality=66)=>{const shot=await cmd('Page.captureScreenshot',{format:'jpeg',quality});await writeFile(join(evidenceDir,name+'.jpg'),Buffer.from(shot.data,'base64'));};
  const collectFrames=()=>js(`new Promise(resolve=>{let last=0;const values=[];function frame(t){if(last)values.push(t-last);last=t;if(values.length<30)requestAnimationFrame(frame);else{values.sort((a,b)=>a-b);resolve({medianMs:Math.round(values[15]*100)/100,p95Ms:Math.round(values[28]*100)/100,maxMs:Math.round(values.at(-1)*100)/100,render:JSON.parse(document.getElementById('world').dataset.render||'{}')});}}requestAnimationFrame(frame);})`);
  const coords=()=>js("document.getElementById('coord').textContent");
  const goto=async(name,x,z)=>{await click('mapBtn');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes("+JSON.stringify(name)+")).click()");await wait("document.getElementById('coord').textContent.startsWith("+JSON.stringify(x+' E / '+(-z)+' N')+")",30000);await sleep(300);return coords();};
- if(mode==='mouse-lock'){
+ if(mode==='cloud-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Cloudmaw')).click()");
+   assert(await js("document.getElementById('cloudPanel').open && document.getElementById('cloudWitnessRun').disabled"));
+   await input('cloudCold','0','change');await click('cloudRun');assert.equal(await js("document.getElementById('cloudRain').textContent"),'0');assert(Number(await js("document.getElementById('cloudVapor').textContent"))>0);
+   await input('cloudCold','3','change');await click('cloudRun');assert(Number(await js("document.getElementById('cloudRain').textContent"))>0);assert.equal(await js("document.getElementById('cloudTotal').textContent"),'180 / 180');await click('cloudRecord');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,exceptions,errors},null,2));
+ } else if(mode==='cloud'){
+   await click('enter');await goto('Cloudmaw',-54,-126);assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),12);
+   const geom=()=>js("JSON.parse(document.getElementById('world').dataset.cloudGeometry||'{}')");
+   assert.deepEqual((await geom()).surface,[30,30,30,30,30,30]);await click('interact');assert(await js("document.getElementById('cloudPanel').open"));await screenshot('cloud-console');
+   await click('cloudWitnessRun');await wait("JSON.parse(document.getElementById('world').dataset.cloudGeometry).vapor.some(v=>v>0)");await screenshot('cloud-vapor');
+   await wait("JSON.parse(document.getElementById('world').dataset.cloudGeometry).rain.some(v=>v>0)",12000);await screenshot('cloud-rain');
+   await wait("!document.getElementById('cloudRepeat').disabled",15000);const first=await geom();assert(first.surface[0]<30&&first.surface[4]>30);
+   assert.equal(await js("document.getElementById('cloudTotal').textContent"),'180 / 180');await click('cloudWitnessRecord');await click('cloudConsole');
+   await click('cloudWitnessRun');await wait("!document.getElementById('cloudWitnessStop').disabled");await click('cloudWitnessStop');assert.deepEqual(await geom(),first);await click('cloudConsole');assert.equal(await js("document.getElementById('cloudTrials').textContent"),'1');await screenshot('cloud-comparison');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(250);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('cloudPanel').scrollWidth,dialogClient:document.getElementById('cloudPanel').clientWidth})");assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('cloud-mobile');
+   await cmd('Page.reload');await wait("document.getElementById('cloudSource')?.options.length===6 && document.getElementById('world').dataset.cloudGeometry");assert.deepEqual(await geom(),first);assert.equal(await js("document.getElementById('cloudTrials').textContent"),'1');await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Cloudmaw atmospheric analogue'));
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,first,overflow,exceptions,errors},null,2));
+ } else if(mode==='resonance-persist'){
+   await click('enter');await goto('Fault-Tongue',58,-210);
+   await click('settingsBtn');await js("document.getElementById('calm').checked||document.getElementById('calm').click()");await js("document.getElementById('settingsPanel').close()");
+   await click('interact');await click('resWitnessRun');
+   assert.equal(await js("document.getElementById('resWitnessRepeat').disabled"),false);
+   await wait("JSON.parse(document.getElementById('world').dataset.resonanceGeometry||'{}').broken===2");
+   const g=await js("JSON.parse(document.getElementById('world').dataset.resonanceGeometry)");
+   assert(g.displacement.some(v=>Math.abs(v)>.1));await click('resWitnessRecord');
+   await cmd('Page.reload');await wait("document.getElementById('resSource')?.options.length===6 && document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.resonanceGeometry||'{}').broken===2");
+   assert.deepEqual(await js("JSON.parse(document.getElementById('world').dataset.resonanceGeometry)"),g);
+   assert.equal(await js("document.getElementById('resTrials').textContent"),'1');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',calmImmediate:true,fracturedGeometryReloadMatched:true,exceptions,errors},null,2));
+ } else if(mode==='resonance-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Fault-Tongue')).click()");
+   assert(await js("document.getElementById('resPanel').open"));assert(await js("document.getElementById('resWitnessRun').disabled"));
+   await click('resRun');assert.equal(await js("document.getElementById('resBroken').textContent"),'2 / 7');await click('resRecord');
+   await click('resReconstruct');assert.equal(await js("document.getElementById('resBroken').textContent"),'0 / 7');
+   await click('resDamped');await click('resRun');assert.equal(await js("document.getElementById('resConnected').textContent"),'6 / 6');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,exceptions,errors},null,2));
+ } else if(mode==='resonance'){
+   await click('enter');const geom=()=>js("JSON.parse(document.getElementById('world').dataset.resonanceGeometry||'{}')");
+   await click('mapBtn');await click('archiveBtn');await click('archiveResonance');
+   await wait("document.getElementById('coord').textContent.startsWith('58 E / 210 N')",40000);await sleep(300);
+   assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),14);
+   const initial=await geom();assert.equal(initial.broken,0);assert(initial.displacement.every(v=>Math.abs(v)<.001));await screenshot('resonance-initial');
+   await click('interact');assert(await js("document.getElementById('resPanel').open"));await screenshot('resonance-console-initial');
+   await click('resWitnessRun');assert(await js("!document.getElementById('resWitness').hidden"));
+   await wait("(()=>{const g=JSON.parse(document.getElementById('world').dataset.resonanceGeometry);return g.displacement.slice(1).some(v=>Math.abs(v)>.04)})()",10000);await screenshot('resonance-moving');
+   let samples=0,moving=false,brokenWhileMoving=false,finished=false;
+   const start=Date.now();
+   while(Date.now()-start<22000){
+     const g=await geom();assert(g.displacement.every(v=>Number.isFinite(v)&&Math.abs(v)<=4.8));
+     if(g.displacement.some(v=>Math.abs(v)>.1))moving=true;
+     if(g.broken>0&&!brokenWhileMoving){brokenWhileMoving=true;await screenshot('resonance-fracture');}
+     samples++;if(await js("!document.getElementById('resWitnessRepeat').disabled")){finished=true;break;}await sleep(140);
+   }
+   assert(finished&&moving&&brokenWhileMoving);const fractured=await geom();assert.equal(fractured.broken,2);assert(fractured.displacement.some(v=>Math.abs(v)>.1));
+   assert.equal(await js("document.getElementById('resWitnessConnected').textContent"),'1 / 6 plates connected to driver');
+   await screenshot('resonance-fractured');await click('resWitnessRecord');await click('resWitnessConsole');
+   const peak=await js("Number(document.getElementById('resPeak').textContent)");assert(peak>1.4);
+   assert(await js("Array.from(document.querySelectorAll('#resTraces polyline')).every(e=>e.getAttribute('points').split(' ').length>20)"));
+   await click('resReconstruct');await wait("JSON.parse(document.getElementById('world').dataset.resonanceGeometry).broken===0");
+   assert.equal(await js("Number(document.getElementById('resPeak').textContent)"),peak);
+   await click('resDamped');await click('resWitnessRun');
+   await wait("document.getElementById('resWitnessRepeat').disabled",5000);
+   await wait("!document.getElementById('resWitnessRepeat').disabled",20000);
+   const damped=await geom();assert.equal(damped.broken,0);assert(damped.displacement.every(v=>Math.abs(v)<.001));
+   assert.equal(await js("document.getElementById('resWitnessConnected').textContent"),'6 / 6 plates connected to driver');
+   await click('resWitnessRecord');await click('resWitnessConsole');const dampedPeak=await js("Number(document.getElementById('resPeak').textContent)");assert(dampedPeak<peak);
+   assert((await js("document.querySelector('.res-peak').textContent")).endsWith(peak.toFixed(2)));
+   await screenshot('resonance-comparison');await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(250);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('resPanel').scrollWidth,dialogClient:document.getElementById('resPanel').clientWidth})");
+   assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('resonance-mobile');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+   await click('resWitnessRun');await wait("document.getElementById('resWitnessStop').disabled===false");await click('resWitnessStop');
+   await click('resWitnessConsole');assert.equal(await js("document.getElementById('resTrials').textContent"),'2');
+   await js("document.getElementById('resPanel').close()");
+   await cmd('Page.reload');await wait("document.getElementById('resSource')?.options.length===6 && document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.resonanceGeometry||'{}').broken===0");
+   assert.deepEqual(await geom(),damped);assert.equal(await js("document.getElementById('resTrials').textContent"),'2');
+   assert.equal(await js("Number(document.getElementById('resPeak').textContent)"),dampedPeak);
+   assert(await js("Array.from(document.querySelectorAll('#resTraces polyline')).every(e=>e.getAttribute('points').split(' ').length>20)"));
+   await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Fault-Tongue coupled-plate analogue'));await js("document.getElementById('journalPanel').close()");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:'PASS',samples,peak,dampedPeak,fracturedJoints:2,dampedJoints:0,connectedBefore:1,connectedDamped:6,cancelPreserved:true,reloadMatched:true,overflow,exceptions,errors,logs},null,2));
+ } else if(mode==='geology-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Magma Pleuron')).click()");
+   assert(await js("document.getElementById('geoPanel').open"));assert(await js("document.getElementById('geoWitnessRun').disabled"));
+   await click('geoRelease');for(let i=0;i<12;i++)await click('geoFlow');await click('geoStabilize');
+   assert.equal(await js("document.getElementById('geoSolid').textContent"),'36');assert.equal(await js("document.getElementById('geoBuried').textContent"),'4 / 4');await click('geoRecord');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,exceptions,errors},null,2));
+ } else if(mode==='geology'){
+   await click('enter');const geom=()=>js("JSON.parse(document.getElementById('world').dataset.geologyGeometry||'{}')");
+   const total=g=>g.reserve+g.solid.reduce((a,b)=>a+b,0)+g.mobile.reduce((a,b)=>a+b,0);
+   const count=g=>g.solid.filter((v,i)=>v+g.mobile[i]>.01).length;
+   const sum=a=>a.reduce((x,y)=>x+y,0);
+   await click('mapBtn');await click('archiveBtn');await click('archiveGeology');
+   await wait("document.getElementById('coord').textContent.startsWith('-58 E / 210 N')",40000);await sleep(300);
+   assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),16);
+   const original=await geom();assert.equal(count(original),0);assert(Math.abs(total(original)-120)<.002);
+   await screenshot('geology-initial');await click('interact');assert(await js("document.getElementById('geoPanel').open"));
+   await screenshot('geology-console-initial');await click('geoWitnessRun');
+   assert(await js("!document.getElementById('geoWitness').hidden"));
+   const samples=[],start=Date.now();let intermediate=false,done=false;
+   while(Date.now()-start<20000){
+    const g=await geom();assert(Math.abs(total(g)-120)<.003,JSON.stringify(g));samples.push(total(g));
+    if(!intermediate&&g.mobile.some(v=>v>.01&&Math.abs(v-Math.round(v))>.02)){intermediate=true;await screenshot('geology-flow');}
+    if(await js("!document.getElementById('geoWitnessCool').disabled")){done=true;break;}await sleep(150);
+   }
+   assert(done);assert(intermediate);const flowed=await geom();
+   assert.equal(count(flowed),13);assert.equal(flowed.buried.filter(Boolean).length,4);
+   assert(Math.abs(sum(flowed.mobile)-36)<.003);assert(Math.abs(flowed.reserve-84)<.003);await screenshot('geology-flowed');
+   await click('geoWitnessCool');await wait("document.getElementById('geoWitnessInventory').textContent==='84 reserve / 0 mobile / 36 solid'",8000);
+   const solid=await geom();assert(Math.abs(sum(solid.solid)-36)<.003);assert.equal(sum(solid.mobile),0);assert.equal(count(solid),13);assert.equal(solid.buried.filter(Boolean).length,4);
+   for(let i=0;i<30;i++)assert(Math.abs(solid.tops[i]-flowed.tops[i])<.003);
+   await screenshot('geology-stabilized');await click('geoWitnessRecord');await click('geoWitnessConsole');
+   assert(await js("document.getElementById('geoPanel').open"));assert.equal(await js("document.getElementById('geoTotal').textContent"),'120 / 120');
+   await js("document.querySelectorAll('#geoGrid button')[14].click()");assert((await js("document.getElementById('geoLayerValues').textContent")).includes('stabilized 1.5 m'));
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(250);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('geoPanel').scrollWidth,dialogClient:document.getElementById('geoPanel').clientWidth})");
+   assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('geology-mobile');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});await js("document.getElementById('geoPanel').close()");
+   await cmd('Page.reload');await wait("document.getElementById('geoGrid')?.children.length===30 && document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.geologyGeometry||'{}').solid?.some(v=>v>0)");
+   const reloaded=await geom();assert.deepEqual(reloaded,solid);
+   await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Magma Pleuron basalt terrain analogue'));await js("document.getElementById('journalPanel').close()");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:'PASS',samples:samples.length,conserved:true,changedCells:13,buriedMarkers:4,reserve:84,stabilized:36,topHeightsUnchanged:true,reloadMatched:true,overflow,exceptions,errors,logs},null,2));
+ } else if(mode==='forest-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Verdgorge')).click()");
+   assert(await js("document.getElementById('forestPanel').open"));assert(await js("document.getElementById('forestWitnessRun').disabled"));
+   await click('forestTwelve');assert.equal(await js("document.getElementById('forestIntroduced').textContent"),'14 / 30');await click('forestRecord');
+   assert.equal(exceptions.length,0);assert.equal(errors.length,0);console.log(JSON.stringify({mode,status:'PASS',renderer,exceptions,errors},null,2));
+ } else if(mode==='forest'){
+   await click('enter');const geom=()=>js("JSON.parse(document.getElementById('world').dataset.forestGeometry||'{}')");
+   const stats=g=>({introduced:g.heights.filter(h=>h>.001).length,existing:g.existing.filter(Boolean).length,mature:g.heights.filter(h=>Math.abs(h-12.5)<.05).length,isolated:g.isolated.filter(Boolean).length});
+   await click('mapBtn');await click('archiveBtn');await click('archiveForest');
+   await wait("document.getElementById('coord').textContent.startsWith('-54 E / 42 N')",25000);await sleep(250);
+   assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),10);
+   assert.deepEqual(stats(await geom()),{introduced:1,existing:12,mature:0,isolated:0});await screenshot('forest-initial');
+   await click('interact');assert(await js("document.getElementById('forestPanel').open"));await screenshot('forest-console-initial');
+   await click('forestWitnessRun');assert(await js("!document.getElementById('forestWitness').hidden"));
+   await wait("(()=>{const g=JSON.parse(document.getElementById('world').dataset.forestGeometry);return g.heights.some(h=>h>1.55&&h<5.15)})()",10000);await screenshot('forest-growing');
+   await wait("document.getElementById('forestWitnessSeason').textContent==='Season 12'&&!document.getElementById('forestWitnessAdvance').disabled",18000);
+   const wet=stats(await geom());assert.deepEqual(wet,{introduced:14,existing:11,mature:12,isolated:0});await screenshot('forest-wet');
+   await click('forestWitnessRecord');await click('forestWitnessConsole');assert(await js("document.getElementById('forestPanel').open"));
+   assert.equal(await js("document.getElementById('forestExisting').textContent"),'11 / 30');
+   assert((await js("document.getElementById('forestCompare').textContent")).includes('12 → 11'));
+   await input('forestMoisture','0','change');for(let j=0;j<3;j++)await click('forestStep');
+   await wait("JSON.parse(document.getElementById('world').dataset.forestGeometry).heights.every(h=>h===0)");
+   const dry=stats(await geom());assert.equal(dry.introduced,0);assert.equal(dry.existing,11);await screenshot('forest-dry-console');
+   await click('forestRecord');await js("document.getElementById('forestPanel').close()");await screenshot('forest-dry');
+   await cmd('Page.reload');await wait("document.getElementById('forestGrid')?.children.length===30 && document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.forestGeometry||'{}').existing?.filter(Boolean).length===11");
+   assert.deepEqual(stats(await geom()),dry);await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Verdgorge replacement-ecology analogue'));await js("document.getElementById('journalPanel').close()");
+   await goto('Verdgorge',-54,-42);await click('interact');await click('forestReset');await js("document.querySelectorAll('#forestGrid button')[13].click()");await click('forestIsolate');
+   await wait("JSON.parse(document.getElementById('world').dataset.forestGeometry).isolated[13]");assert(await js("document.getElementById('forestSeed').disabled"));
+   await click('forestTwelve');assert.equal((await geom()).isolated[13],true);assert.equal((await geom()).heights[13],0);
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(200);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('forestPanel').scrollWidth,dialogClient:document.getElementById('forestPanel').clientWidth})");assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('forest-mobile');
+   await click('forestReset');await wait("JSON.parse(document.getElementById('world').dataset.forestGeometry).heights.filter(h=>h>0).length===1");
+   assert.deepEqual(stats(await geom()),{introduced:1,existing:12,mature:0,isolated:0});
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:'PASS',wet,dry,reloadMatched:true,isolatedPlot:14,overflow,exceptions,errors,logs},null,2));
+ } else if(mode==='sonar-fallback'){
+   await click('enter');await click('fallbackMap');await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Abyssoriel')).click()");
+   assert(await js("document.getElementById('sonarPanel').open"));assert(await js("document.getElementById('sonarWitnessRun').disabled"));
+   await click('sonarScan');assert.equal(await js("document.getElementById('sonarCoverage').textContent"),'9 / 63');
+   assert((await js("document.getElementById('sonarMode').textContent")).includes('Model-derived'));
+   await click('sonarRecord');assert.equal(exceptions.length,0);assert.equal(errors.length,0);
+   console.log(JSON.stringify({mode,status:'PASS',renderer,coverage:9,exceptions,errors},null,2));
+ } else if(mode==='sonar'){
+   await click('enter');
+   const geom=()=>js("JSON.parse(document.getElementById('world').dataset.sonarGeometry||'{}')");
+   await click('mapBtn');await click('archiveBtn');await click('archiveSonar');
+   await wait("document.getElementById('coord').textContent.startsWith('-54 E / -42 N')",25000);await sleep(300);
+   assert.equal(await js("JSON.parse(document.getElementById('world').dataset.player).y"),14);
+   assert.equal((await geom()).count,0);await screenshot('sonar-empty-gallery');
+   await click('interact');assert(await js("document.getElementById('sonarPanel').open"));
+   assert.equal(await js("document.getElementById('sonarCoverage').textContent"),'0 / 63');await screenshot('sonar-empty-console');
+   await input('sonarStrip','3','change');await click('sonarWitnessRun');
+   assert(await js("!document.getElementById('sonarWitness').hidden"));
+   await wait("(()=>{const g=JSON.parse(document.getElementById('world').dataset.sonarGeometry);return g.count>0&&g.count<9&&g.beams>0})()",9000);
+   await screenshot('sonar-active-beams');const active=await geom();assert(active.count>0&&active.count<=9);
+   await wait("document.getElementById('sonarWitnessCoverage').textContent==='9 / 63'&&!document.getElementById('sonarWitnessNext').disabled",10000);
+   const first=await geom();assert.equal(first.count,9);assert.equal(first.points.length,27);assert.equal(first.beams,0);assert.equal(first.scannerZ,42);
+   await click('sonarWitnessNext');await wait("document.getElementById('sonarWitnessCoverage').textContent==='18 / 63'&&!document.getElementById('sonarWitnessNext').disabled",10000);
+   assert.equal((await geom()).count,18);await click('sonarWitnessConsole');
+   assert(await js("document.getElementById('sonarPanel').open"));
+   const unknown=await js("[...document.querySelectorAll('#sonarRows td')].filter(x=>x.textContent==='—').length");assert.equal(unknown,45);
+   for(const row of [0,1,2,5,6]){await input('sonarStrip',String(row),'change');await click('sonarScan');}
+   await wait("JSON.parse(document.getElementById('world').dataset.sonarGeometry).count===63");
+   const full=await geom();assert.equal(full.count,63);assert.equal(full.points.length,189);
+   assert.equal(await js("document.getElementById('sonarCoverage').textContent"),'63 / 63');
+   assert.equal(await js("document.getElementById('sonarUnknown').textContent"),'0');
+   const chart=await js("[...document.querySelectorAll('#sonarRows td')].map(x=>Number(x.textContent))");
+   for(let i=0;i<63;i++){assert(Number.isFinite(chart[i]));assert(Math.abs(26-full.points[i*3+1]+.24-chart[i])<.02);}
+   const range=await js("document.getElementById('sonarRange').textContent");await screenshot('sonar-complete-console');await click('sonarRecord');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await sleep(200);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('sonarPanel').scrollWidth,dialogClient:document.getElementById('sonarPanel').clientWidth})");
+   assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('sonar-mobile');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+   await js("document.getElementById('sonarPanel').close()");await screenshot('sonar-complete-gallery');
+   await cmd('Page.reload');await wait("document.getElementById('sonarStrip')?.options.length===7&&document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.sonarGeometry||'{}').count===63");
+   await click('enter');await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Abyssoriel vertical sounding'));await js("document.getElementById('journalPanel').close()");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:'PASS',initial:0,first:9,second:18,full:63,range,unknownAfterTwo:unknown,geometryMatchesChart:true,reloaded:63,overflow,exceptions,errors,logs},null,2));
+ } else if(mode==='water-fallback'){
+   await click('enter');await click('fallbackMap');
+   await js("[...document.querySelectorAll('#mapSites button')].find(b=>b.textContent.includes('Glacierthroat')).click()");
+   assert(await js("document.getElementById('waterPanel').open"));
+   assert(await js("document.getElementById('waterWitnessRun').disabled"));
+   await input('waterPhase','50');await click('waterRun');
+   assert.equal(await js("document.getElementById('waterDelivery').textContent"),'10 / 48');
+   assert.equal(await js("document.getElementById('waterInventory').textContent"),'120 / 120');
+   await click('waterRecord');await js("document.getElementById('waterPanel').close()");
+   await click('fallbackLab');assert(await js("document.getElementById('labPanel').open"));
+   await js("document.getElementById('labPanel').close()");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));
+   console.log(JSON.stringify({mode,status:'PASS',renderer,verified:['no-WebGL entry','water console allocation','conserved inventory','witness disabled','original electrical fallback'],exceptions,errors,logs},null,2));
+ } else if(mode==='water'){
+   await click('enter');
+   const geometry=()=>js("JSON.parse(document.getElementById('world').dataset.waterGeometry||'[]')");
+   const assertGeometry=(actual,expected)=>{assert.equal(actual.length,5);actual.forEach((v,i)=>assert(Math.abs(v-expected[i])<.01,JSON.stringify({actual,expected})));};
+   const player=()=>js("JSON.parse(document.getElementById('world').dataset.player||'{}')");
+   await click('mapBtn');await click('archiveBtn');assert(await js("document.getElementById('archivePanel').open"));
+   await click('archiveWater');await wait("document.getElementById('coord').textContent.startsWith('54 E / -42 N')",25000);await sleep(300);
+   assert.equal((await player()).y,8);assert((await player()).grounded);
+   assertGeometry(await geometry(),[60,12,12,16,20]);await screenshot('water-gallery-initial');
+   await click('interact');assert(await js("document.getElementById('waterPanel').open"));assert(await js("!document.getElementById('waterWitnessRun').disabled"));
+   await screenshot('water-console-initial');await input('waterPhase','50');await input('waterGate','48');await input('waterPriority','0','change');
+   await click('waterWitnessRun');assert(await js("!document.getElementById('waterWitness').hidden&&!document.getElementById('waterPanel').open"));
+   const samples=[],start=Date.now();let done=false,midshot=false;
+   while(Date.now()-start<17000){
+     const phase=await js("document.getElementById('waterWitnessPhase').textContent"),v=await geometry();
+     assert.equal(v.length,5);assert(Math.abs(v.reduce((a,b)=>a+b,0)-120)<.01,JSON.stringify(v));
+     samples.push({phase,v});
+     if(phase==='PHASE CONVERSION'&&!midshot){await screenshot('water-phase-conversion');midshot=true;}
+     if(phase==='INVENTORY ACCOUNTED'){done=true;break;}await sleep(180);
+   }
+   assert(done,'water witness did not complete');assert(midshot);assert(samples.some(s=>s.phase==='DOWNSTREAM ALLOCATION'));
+   assert(samples.some(s=>s.v[0]>61&&s.v[0]<109),'no intermediate visible ice geometry');
+   assertGeometry(await geometry(),[110,0,10,0,0]);
+   assert.equal(await js("document.getElementById('waterWitnessDelivery').textContent"),'10 / 48');
+   assert.equal(await js("document.getElementById('waterWitnessTotal').textContent"),'120 / 120');
+   assert((await js("document.getElementById('waterWitnessDetail').textContent")).includes('Shortfall: 38'));
+   await screenshot('water-gallery-frozen');
+   await click('waterWitnessRecord');assert(await js("document.getElementById('waterWitnessRecord').disabled"));
+   await click('waterWitnessConsole');assert(await js("document.getElementById('waterPanel').open"));await click('waterCompare');
+   assert((await js("document.getElementById('waterComparison').textContent")).includes('48 → 10'));
+   await js("document.getElementById('waterPanel').close()");
+   await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Glacierthroat water-budget analogue'));await js("document.getElementById('journalPanel').close()");
+   await cmd('Page.reload');await wait("document.getElementById('waterPriority')?.options.length===3 && document.getElementById('coord').textContent.includes('meters')");
+   await wait("JSON.parse(document.getElementById('world').dataset.waterGeometry||'[]').length===5");assertGeometry(await geometry(),[110,0,10,0,0]);
+   await click('enter');await goto('Glacierthroat',54,42);await click('settingsBtn');await js("document.getElementById('calm').checked||document.getElementById('calm').click()");await js("document.getElementById('settingsPanel').close()");
+   await click('interact');await input('waterPhase','-50');await click('waterWitnessRun');
+   assert.equal(await js("document.getElementById('waterWitnessPhase').textContent"),'INVENTORY ACCOUNTED');
+   await wait("JSON.parse(document.getElementById('world').dataset.waterGeometry||'[]')[0]===60");
+   assertGeometry(await geometry(),[60,12,12,16,20]);assert.equal(await js("document.getElementById('waterWitnessDelivery').textContent"),'48 / 48');
+   await screenshot('water-gallery-restored');await click('waterWitnessRecord');await click('waterWitnessConsole');
+   await cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});await sleep(200);
+   const overflow=await js("({document:document.documentElement.scrollWidth,viewport:innerWidth,dialog:document.getElementById('waterPanel').scrollWidth,dialogClient:document.getElementById('waterPanel').clientWidth})");
+   assert(overflow.document<=overflow.viewport+1);assert(overflow.dialog<=overflow.dialogClient+1);await screenshot('water-console-mobile');
+   await click('waterReset');await wait("JSON.parse(document.getElementById('world').dataset.waterGeometry||'[]')[0]===60");assertGeometry(await geometry(),[60,12,12,16,20]);
+   await click('waterRecord');await js("document.getElementById('waterPanel').close()");await click('journalBtn');assert((await js("document.getElementById('journalList').innerText")).includes('Test bed reset'));await js("document.getElementById('journalPanel').close()");
+   assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));assert(!requests.some(r=>r.status===404&&!String(r.path).includes('favicon')));
+   console.log(JSON.stringify({mode,status:'PASS',sampleCount:samples.length,initial:[60,12,12,16,20],frozen:[110,0,10,0,0],restored:[60,12,12,16,20],allSamplesConserved:true,overflow,verified:['archive route','8m gallery','animated volume geometry','closed inventory','service shortfall','journal and comparison','persisted water state','calm-mode thaw','mobile dialog','reset'],exceptions,errors,logs},null,2));
+ } else if(mode==='mouse-lock'){
    await click('enter');
    const player=()=>js("JSON.parse(document.getElementById('world').dataset.player||'{}')");
    await cmd('Input.dispatchMouseEvent',{type:'mousePressed',x:640,y:360,button:'left',buttons:1,clickCount:1});
@@ -73,7 +341,7 @@ try{
    assert.equal(exceptions.length,0,exceptions.join(' '));assert.equal(errors.length,0,errors.join(' '));console.log(JSON.stringify({mode,status:'PASS',sprint,verified:['arrow keys translate','shift sprint 48','release shift restores walk','Q/E yaw','Space double jump','held Space no auto jump','automatic pad launch','Space ascent','pitch-directed flight','Ctrl landing','map and journal keys','drag look','emulated touch movement'],exceptions,errors,logs},null,2));
  } else if(mode.startsWith('survey-')){
    await click('enter');await screenshot('arrival-day');
-   const all=[['Magma Pleuron',-54,-210],['Fault-Tongue',54,-210],['Cloudmaw',-54,-126],['Vortenbray',54,-126],['Verdgorge',-54,-42],['Terragullet',54,-42],['Abyssoriel',-54,42],['Glacierthroat',54,42],['Gridsaint',-54,126],['Spiremolt',54,126],['Lyriboris',-54,210],['Lexiclast',54,210]];
+   const all=[['Magma Pleuron',-58,-210],['Fault-Tongue',58,-210],['Cloudmaw',-54,-126],['Vortenbray',54,-126],['Verdgorge',-54,-42],['Terragullet',54,-42],['Abyssoriel',-54,42],['Glacierthroat',54,42],['Gridsaint',-54,126],['Spiremolt',54,126],['Lyriboris',-54,210],['Lexiclast',54,210]];
    const groups={'survey-a':all.slice(0,3),'survey-b':all.slice(3,6),'survey-c':all.slice(6,9),'survey-d':all.slice(9,12)};const part=groups[mode];assert(part,'Unknown survey group');
    const order=[...part].sort((a,b)=>b[2]-a[2]);
    const arrived=[];
@@ -81,6 +349,12 @@ try{
     await goto(name,x,z);await screenshot('bay-'+name.toLowerCase().replaceAll(' ','-'));
     await click('interact');
     if(name==='Gridsaint'){assert(await js("document.getElementById('labPanel').open"));await js("document.getElementById('labPanel').close()");}
+    else if(name==='Glacierthroat'){assert(await js("document.getElementById('waterPanel').open"));await js("document.getElementById('waterPanel').close()");}
+    else if(name==='Abyssoriel'){assert(await js("document.getElementById('sonarPanel').open"));await js("document.getElementById('sonarPanel').close()");}
+    else if(name==='Verdgorge'){assert(await js("document.getElementById('forestPanel').open"));await js("document.getElementById('forestPanel').close()");}
+    else if(name==='Magma Pleuron'){assert(await js("document.getElementById('geoPanel').open"));await js("document.getElementById('geoPanel').close()");}
+    else if(name==='Cloudmaw'){assert(await js("document.getElementById('cloudPanel').open"));await js("document.getElementById('cloudPanel').close()");}
+    else if(name==='Fault-Tongue'){assert(await js("document.getElementById('resPanel').open"));await js("document.getElementById('resPanel').close()");}
     else{assert(await js("document.getElementById('surveyPanel').open"));assert((await js("document.getElementById('surveyBody').innerText")).toLowerCase().includes('access boundary'));await click('surveyRecord');}
     arrived.push({name,position:await coords()});
    }

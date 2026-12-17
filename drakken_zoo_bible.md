@@ -25,3 +25,39 @@
 
 - Reference inspected at Museum of Me 474f4ee0974ee28082b1d26251afa16569dfa0db. WASD/arrows move; Q/E and Page Up/Down look; F/Enter interacts. DRAXIS sprint doubled to 48 m/s. Space double jump, launch pad ahead/right of arrival, pitch-directed flight with Space and Ctrl/C, auto-landing, recovery and guided-path isolation.
 - Preserved precincts, solver and storage. Runtime control scenario and original smoke/witness passed; headless mouse lock unavailable, fallback drag verified. No new creature assets or canon changes.
+
+## 2026-12-14 — Captured Winter (local candidate)
+
+- Baseline public main 3628b611ce34ced5b65092338779e46622135c76; working branch uplift/captured-winter-20261214. Original full-release gate remains incomplete; do not stage or publish under the current OMNIPROMPT until that gate is satisfied.
+- Chose functional scientific depth rather than more generic architecture. Implemented Glacierthroat's isolated water-equivalent lab with an 8 m gallery, five actual variable-height cells, reversible freeze/thaw, allocation priority, release gate, witness, comparison and journal. Fictional units; not canon creature behavior or physical watershed prediction.
+- Preserve the original civic lab, twelve public routes, Museum-style sprint/jumps/flight, saved data and calm mode. Water field is backward compatible.
+- Measured arrival rendering workload increased by 20 draw calls; civic calls unchanged. Do not interpret headless throttling as device FPS.
+- All 200 requirement IDs preserved. Four hydrological features move from fully blocked to partially implemented; no completed living habitat. Candidate verification records and screenshots are under .local-uplift-evidence; live site still points to the earlier controls release.
+
+## 2026-12-15 — Hadal Cathedral reconciliation and Forest That Conquers
+
+- Same public baseline 3628b611ce34ced5b65092338779e46622135c76 and working branch uplift/captured-winter-20261214. Preserved prior 21 changed files with manifest before continuing.
+- Hadal Cathedral: verified 63 real vertical geometric soundings, progressive reveal, 14 m gallery and saved depth survey. Reconciled missing evidence and ledger entry 038.
+- Forest That Conquers: canonical role sourced from pinned Verdgorge dossier; 30-plot hypothetical replacement ecology, 10 m gallery, growth/propagation/isolation/moisture/dry decline and persisted physical stages. 12 wet seasons produce 14 introduced, 11 existing; 3 dry steps remove introduced plants without restoring displaced cover. No assertion of organism biology, root network, or actual creature.
+- Repaired zero-scale transform readback defect and visual cover silhouettes; final forest, water, sonar, civic and movement browser checks passed. 30 automated tests passed. No new dependencies or private assets.
+- All 200 IDs preserved; five newly reconciled partial capabilities, no new completed creature-dependent capability. Full gate still blocks Git finalization; local candidate is not the public deployment.
+
+## 2026-12-15 — Continent Engine
+
+- Preserved the prior 23-file candidate with manifest before editing; continued on existing branch and public baseline. Canon basis is the pinned Magma Pleuron dossier; general flow and cooling sources recorded in EVIDENCE.md.
+- Implemented finite conservative equal-area basalt simulation, two vents, 30 physical layered cells, twelve-step witness, stabilization, cross-section, journal, save and 16 m gallery. Browser verified 13 changed cells, four buried markers, 36 stabilized units, all 120 accounted for and no height change upon stabilization.
+- Corrected gallery viewpoint and deposit contrast after screenshot inspection. 25 Node plus 8 Python tests; five laboratory browser journeys and movement regression pass. No added dependencies, creature geometry or approvals. Actual device performance not certified.
+- Four partially implemented requirements added (002–005), all 200 IDs preserved. Full original gate remains incomplete, so do not stage, commit or push; public release unchanged.
+
+## 2026-12-15 — Singing Crust
+
+- Preserved prior candidate source with manifest; retained branch and public baseline. Pinned Fault-Tongue dossier establishes seismic role and historical record, not the invented six-plate apparatus.
+- Implemented normalized coupled response, physical plate movement and joint separation, persistent offsets, recorded traces, paired damping comparison, reconstruction, cancel, journal and 14 m gallery. Default undamped trial peak 1.47 with two separated links; paired damped result 0.56 with all six connected. Actual geometry and saved damaged-state reload verified.
+- 28 Node and 8 Python tests, six laboratory browser journeys and controller regression pass. No new dependencies, unapproved creature art or canon changes. Original device/performance and asset gates remain unresolved.
+- Five partial requirement implementations added; all 200 IDs retained. Local candidate remains unstaged, not published. Prior receipt and current closure evidence under .local-uplift-evidence.
+
+## Revision 9 — Ocean Above (2026-12-17)
+
+- Cloudmaw / 009: independent closed moisture experiment; six catchments, eighteen volume samples, 180 conserved water-equivalent units, selectable source, destination, input and cooling, staged rain, persistent observations, cancellation, journal and 12 m public bridge. No canonical creature anatomy or historical assertion added.
+- 39 automated checks and two Brave journeys pass. WebGL journey observes 30 evaporated, 28 collected, 2 remaining airborne; exact state reload and mobile-emulated console validated. Additional multi-precinct regression was interrupted by remote timeout.
+- Four numbered requirements move to partial; all 200 remain tracked. Development checkpoint publication on its own branch explicitly authorized; main and Pages remain gated.

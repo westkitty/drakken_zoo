@@ -1,33 +1,33 @@
 id,requirement,status,evidence_or_limit
 001,Subsurface movement mapping,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-002,Tectonic test bed,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-003,Lavaflow transformation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-004,Geological cross-section,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-005,Basalt stabilization,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+002,Tectonic test bed,PARTIALLY IMPLEMENTED,Thirty-cell equal-area geological test bed; no tectonic organism or real fault simulation
+003,Lavaflow transformation,PARTIALLY IMPLEMENTED,Conservative mobile basalt redistribution and actual changed surface heights; simplified model
+004,Geological cross-section,PARTIALLY IMPLEMENTED,"Selectable cross-section of original strata, mobile material and stabilized deposit"
+005,Basalt stabilization,PARTIALLY IMPLEMENTED,Persistent cooled deposits retain surface height and buried-marker state; no specimen
 006,Beneath-Titan gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-007,Seismic frequency analysis,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-008,Resonance targeting,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-009,Fault propagation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-010,Geological reconstruction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-011,Structural comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+007,Seismic frequency analysis,PARTIALLY IMPLEMENTED,Three fictional excitation modes and measured response traces; no calibrated seismic frequency analysis
+008,Resonance targeting,PARTIALLY IMPLEMENTED,Selectable driver plate and abstract input modes; no creature targeting
+009,Fault propagation,PARTIALLY IMPLEMENTED,"Coupled-plate propagation, persistent joint separation and geometric disconnection; no real geological fault solver"
+010,Geological reconstruction,PARTIALLY IMPLEMENTED,Reconstruct apparatus while retaining last measurements; no historical or planetary reconstruction
+011,Structural comparison,PARTIALLY IMPLEMENTED,"Paired trial response and connectivity comparison, including damping"
 012,Deep resonance gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-013,Atmospheric moisture,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-014,Evaporation control,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-015,Directed precipitation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+013,Atmospheric moisture,PARTIALLY IMPLEMENTED,"Eighteen bounded atmospheric sample volumes; normalized moisture inventory, not calibrated weather or a creature"
+014,Evaporation control,PARTIALLY IMPLEMENTED,Selectable evaporation source and input strength; closed model conservation
+015,Directed precipitation,PARTIALLY IMPLEMENTED,"Directed transfer, condensation and collected rainfall across six catchments; no real meteorology"
 016,Floodplain transformation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 017,Storm tracking,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-018,Storm observation bridge,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+018,Storm observation bridge,PARTIALLY IMPLEMENTED,"12 m atmospheric observation bridge and animated rain analogue, not an actual specimen storm"
 019,Pressure visualization,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 020,Airflow tracers,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 021,Encoded gusts,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 022,Vortex demonstration,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 023,Atmospheric response,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 024,Weather elevator,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-025,Spore dispersal,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-026,Ecological substrate,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-027,Persistent vegetation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+025,Spore dispersal,PARTIALLY IMPLEMENTED,Local neighbor propagation of introduced seedlings; no actual Drakken spores
+026,Ecological substrate,PARTIALLY IMPLEMENTED,Selectable bare substrate and isolation partitions in 30-plot model
+027,Persistent vegetation,PARTIALLY IMPLEMENTED,Persistent physical vegetation stages and save restoration; no specimen
 028,Root network,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-029,Ecological succession,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+029,Ecological succession,PARTIALLY IMPLEMENTED,"Deterministic succession, wet-condition replacement of existing cover and drought decline"
 030,Canopy walk,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 031,Substrate delivery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 032,Ingestion,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
@@ -36,17 +36,17 @@ id,requirement,status,evidence_or_limit
 035,Germination,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 036,Processing anatomy,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 037,Hadal descent,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-038,Three-dimensional sonar,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+038,Three-dimensional sonar,PARTIALLY IMPLEMENTED,63 vertical ray soundings against actual synthetic relief; not acoustic propagation or living specimen
 039,Hydrothermal vents,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 040,Pressure instrumentation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 041,Mineral chimneys,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 042,Deepwater ecology,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 043,Glacial advance,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-044,Freshwater sequestration,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+044,Freshwater sequestration,PARTIALLY IMPLEMENTED,Closed-loop water-equivalent sequestration demonstrated; living specimen absent
 045,Meltfront monitoring,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-046,Watershed simulation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-047,Glacial gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-048,Bounded thaw,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+046,Watershed simulation,PARTIALLY IMPLEMENTED,Conserved five-cell water-budget and service allocation model; not a full watershed
+047,Glacial gallery,PARTIALLY IMPLEMENTED,Eight-meter raised hydrological observation gallery; no living specimen
+048,Bounded thaw,PARTIALLY IMPLEMENTED,Bounded reversible thaw in isolated water-budget model; actual environmental transformation pending
 049,Power lattice,PARTIALLY IMPLEMENTED,Synthetic network topology shown; living specimen absent
 050,District power routing,PARTIALLY IMPLEMENTED,Priority/load/supply controls on isolated analogue
 051,Network response,PARTIALLY IMPLEMENTED,Two feeder trees and actual reconfiguration; no creature
@@ -74,7 +74,7 @@ id,requirement,status,evidence_or_limit
 073,Arrival complex,PARTIALLY IMPLEMENTED,Monumental arrival portico; archival complex not complete
 074,Central research hub,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 075,Exterior observation loops,PARTIALLY IMPLEMENTED,Connected public axis and branches; full exterior loops pending
-076,Multilevel observation network,PARTIALLY IMPLEMENTED,Civic raised deck only
+076,Multilevel observation network,PARTIALLY IMPLEMENTED,Seven raised observation decks; broader multilevel network incomplete
 077,Panoramic towers,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 078,Three-dimensional map,PARTIALLY IMPLEMENTED,"Interactive plan and guided walk, not 3D map"
 079,Reserve transit,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -94,7 +94,7 @@ id,requirement,status,evidence_or_limit
 093,Remote cameras,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 094,Behavior tagging,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 095,Contextual interactions,PARTIALLY IMPLEMENTED,Shared contextual inspect interface for surveys and lab
-096,Scientific demonstrations,PARTIALLY IMPLEMENTED,One isolated electrical experiment
+096,Scientific demonstrations,PARTIALLY IMPLEMENTED,"Seven isolated experiments: electrical distribution, freshwater availability, hydrographic measurement, replacement ecology, geology, resonance and atmospheric moisture"
 097,Activity schedules,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 098,Distinct behavior,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 099,Persistent awareness,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
@@ -130,7 +130,7 @@ id,requirement,status,evidence_or_limit
 129,Reactive vegetation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 130,Ambient life,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 131,Persistent accumulation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-132,Recovery states,PARTIALLY IMPLEMENTED,"Electrical restoration sequence, not environmental recovery"
+132,Recovery states,PARTIALLY IMPLEMENTED,"Electrical restoration, reversible water-budget cycles and controlled ecological decline; full environmental recovery pending"
 133,Illustrated Compendium,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 134,Discovery tracking,PARTIALLY IMPLEMENTED,"Precinct visits saved, not living specimen discovery"
 135,Visitor passport,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -138,7 +138,7 @@ id,requirement,status,evidence_or_limit
 137,Photo assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 138,Scientific assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 139,Morphology comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-140,Additional observation access,PARTIALLY IMPLEMENTED,Raised civic deck; additional complete perspectives pending
+140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance and atmospheric decks; additional perspectives pending"
 141,Personal gallery,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 142,Achievements,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 143,Demonstration timetable,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -152,19 +152,19 @@ id,requirement,status,evidence_or_limit
 151,Migraine Mode,PARTIALLY IMPLEMENTED,"Persistent calm mode, reduced exposure and sequencing; full migraine audit pending"
 152,Captions/sound descriptions,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 153,Adaptive quality,PARTIALLY IMPLEMENTED,"Manual DPR quality tiers, no automatic adaptation"
-154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, preferences and journal persist; reload checked"
+154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, water, sonar, forest, geology, resonance and moisture state, preferences and journal persist; legacy save compatibility checked"
 155,Cinematic photo mode,PARTIALLY IMPLEMENTED,"Screenshot download, no cinematic camera mode"
 156,Player recovery,IMPLEMENTED BUT NOT FULLY VERIFIED,Return-to-arrival control implemented; not separately browser-tested
 157,After-hours exploration,PARTIALLY IMPLEMENTED,After-hours lighting with saved preference; no altered specimen schedules
 158,Researcher mode,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 159,Containment operator simulation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 160,Grand containment tour,PARTIALLY IMPLEMENTED,"Guided route selection, no authored complete tour"
-161,Miniature world laboratories,PARTIALLY IMPLEMENTED,One physical miniature test city
+161,Miniature world laboratories,PARTIALLY IMPLEMENTED,"Seven physical experimental test beds, including measured relief, persistent vegetation, basalt strata, coupled plates and moisture volumes"
 162,Planetary before/after archive,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 163,Transformation timelapse,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 164,Ecological consequence tracking,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 165,Material continuity,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-166,Terraforming propagation,PARTIALLY IMPLEMENTED,Electrical graph path and reconfiguration only
+166,Terraforming propagation,PARTIALLY IMPLEMENTED,"Electrical graph, conserved water, bounded ecology, mobile basalt, abstract coupled response and closed moisture transport; broader terraforming propagation pending"
 167,Controlled environmental reset,IMPLEMENTED BUT NOT FULLY VERIFIED,Isolated city reset implemented; not separately browser-tested
 168,Comparative terraforming lab,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 169,Anatomical function isolation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
@@ -174,7 +174,7 @@ id,requirement,status,evidence_or_limit
 173,Observation comparison,IMPLEMENTED AND VERIFIED,Previous/current network observation comparison in Brave
 174,Historical reconstruction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 175,Live specimen timeline,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-176,Hypothesis workbench,PARTIALLY IMPLEMENTED,Load/capacity/priority experiments; not general hypothesis system
+176,Hypothesis workbench,PARTIALLY IMPLEMENTED,Seven experimental systems with bounded controls and measurable outcomes; broader hypothesis system pending
 177,Public-information theatre,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 178,Propaganda/archival comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 179,Public/restricted records,NOT IMPLEMENTED,Not in current release scope; remains mandatory.

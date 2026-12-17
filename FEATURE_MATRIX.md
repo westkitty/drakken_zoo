@@ -4,12 +4,24 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 
 | Status | Count |
 | --- | ---: |
-| BLOCKED BY ASSET AVAILABILITY | 110 |
-| PARTIALLY IMPLEMENTED | 35 |
+| BLOCKED BY ASSET AVAILABILITY | 88 |
+| PARTIALLY IMPLEMENTED | 57 |
 | NOT IMPLEMENTED | 48 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
 | IMPLEMENTED AND VERIFIED | 4 |
 
 See [EVIDENCE.md](EVIDENCE.md) for the limits of each verified result. No full-release status is implied. The ledger script is deterministic and must be updated when features change.
 
-Monumental visual pass: the existing partially implemented 049–054, 073–076, 095–096, 109, 112, 132, 140 and 151 receive richer architecture, a real in-world civic witness and accessible evidence presentation. The full original requirements are still not satisfied; status counts intentionally remain unchanged. See EVIDENCE.md for proof scope.
+Monumental visual pass: the existing partially implemented requirements receive richer architecture, a real civic witness and accessible evidence presentation.
+
+Captured Winter candidate: requirements 044, 046, 047 and 048 have isolated model implementations, not completed specimen capabilities. Requirements 043 (glacial advance) and 045 (meltfront monitoring) remain blocked. The local candidate is not the live deployment.
+
+Hadal Cathedral candidate: requirement 038 has an idealized 63-cell geometric sounding model. Hadal descent, physical acoustics, pressure, vent activity and actual specimen ecology remain outstanding.
+
+Forest That Conquers candidate: requirements 025, 026, 027 and 029 have bounded propagation, substrate, persistent vegetation and succession analogues. Root networks and true canopy traversal remain blocked. No canon creature assets or approvals added.
+
+Continent Engine candidate: 002–005 receive a finite-material geological test bed, actual mobile/stabilized layers, selected cross-sections and persistent surface transformation. Subsurface movement mapping (001) and Beneath-Titan gallery (006) remain blocked. No new canon asset approvals.
+
+Singing Crust candidate: requirements 007–011 have fictional excitation modes, driver selection, coupled propagation, persistent joint separation, reconstruction and comparison. Deep-resonance gallery 012 and the actual specimen remain outstanding.
+
+Ocean Above candidate: 013–015 and 018 receive eighteen moisture volumes, controlled evaporation, directed condensation and rainfall, and an elevated bridge. Full floodplain transformation, storm tracking, actual specimen and meteorological simulation remain outstanding.

@@ -93,3 +93,88 @@ input[type=range],input[type=checkbox]{accent-color:#5aa9d6}
 .touch .pad [data-action="jump"],.touch .pad [data-action="descend"]{font-size:.8rem}
 .touch .pad button:active{background:#536477;border-color:#5aa9d6}
 @media(max-width:650px){#lookStatus{display:none}.bottom div:first-child{flex-wrap:wrap}.touch{bottom:10.3rem}.touch .pad{gap:.2rem}.touch .pad button{min-height:44px}}
+
+/* Hydrological console: the same material ledger drives the world and the instruments. */
+.water-meters{display:grid;gap:.5rem;margin:.8rem 0}
+.water-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;color:#c8ceda;font-size:.85rem}
+.water-row-head strong{font-family:Menlo,Consolas,monospace;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f1f3f8}
+.water-row.unserved .water-row-head strong{color:#e1b775}
+.water-track{height:8px;background:#080a12;border:1px solid #323a54;overflow:hidden}
+.water-track span{display:block;height:100%;background:#7eb5c5;max-width:100%}
+.water-track .ice{background:#c4dbe5}
+.water-track .liquid{background:#5aa9d6}
+.water-track .service{background:#8cc6a9}
+.water-row.unserved .water-track .service{background:#c6a866}
+.water-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#waterComparison{border:1px solid #323a54;padding:.8rem;margin-top:.6rem;color:#c8ceda;font-size:.88rem}
+#waterPanel .formgrid output{color:#c6a866}
+.water-witness{width:min(285px,34vw)}
+.water-witness-totals{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.55rem 0;border-block:1px solid #323a54}
+.water-witness-totals strong{display:block;color:#f1f3f8;font:1.14rem Menlo,Consolas,monospace;white-space:nowrap}
+.water-witness-totals small{color:#c8ceda;font-size:.72rem}
+.water-witness .water-meters{gap:.32rem}
+.water-witness .water-track{height:5px}
+@media(max-width:650px){.water-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.water-witness{width:min(255px,76vw);top:9rem;max-height:calc(100dvh - 17rem);overflow:auto}.water-witness .water-row-head{font-size:.76rem}.water-witness .water-witness-totals strong{font-size:1rem}}
+
+/* Measured bathymetric cells are instrument data, not a decorative heatmap. */
+.sonar-table-wrap{overflow-x:auto;margin:.85rem 0}
+.sonar-table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font:clamp(.66rem,1.5vw,.9rem) Menlo,Consolas,monospace}
+.sonar-table caption{text-align:left;color:#bfcbd0;font: .78rem system-ui;margin-bottom:.35rem}
+.sonar-table td,.sonar-table th{padding:.55rem .1rem;text-align:center;background:#161d29;color:#dbe2e7;font-variant-numeric:tabular-nums}
+.sonar-table td.selected-strip{box-shadow:inset 0 -2px #e5bd76}
+.sonar-table th:first-child{width:13%}
+.sonar-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sonar-stats strong{font-size:clamp(1rem,2.4vw,1.45rem)}
+.sonar-witness{width:min(300px,36vw)}
+.sonar-witness .witness-actions{flex-wrap:wrap}
+@media(max-width:650px){.sonar-table td,.sonar-table th{padding:.5rem .04rem;font-size:.65rem}.sonar-witness{width:min(255px,76vw);top:9rem;max-height:calc(100dvh - 17rem);overflow:auto}}
+
+/* Individual bounded plots retain both text and color state. */
+.forest-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:.7rem 0}
+.forest-grid .forest-cell{padding:.5rem .1rem;min-width:0;min-height:40px;font:600 .8rem Menlo,Consolas,monospace;white-space:nowrap}
+.forest-cell[data-stage="0"]{background:#3b3129;color:#e9dcc8}
+.forest-cell[data-stage="1"]{background:#395360;color:#e5f4f7}
+.forest-cell[data-stage="2"]{background:#354b32;color:#e3edc9}
+.forest-cell[data-stage="3"]{background:#526a36;color:#f1f5d8}
+.forest-cell[data-stage="4"]{background:#8b984e;color:#101b0e}
+.forest-cell[data-stage="isolated"]{background:#a2936e;color:#101820}
+.forest-cell[aria-pressed="true"]{outline:2px solid #f0d08c;outline-offset:-2px}
+.forest-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.forest-legend,.forest-selection{font-size:.82rem;color:#c8ceda}
+.forest-cover{font:600 .95rem Menlo,Consolas,monospace}
+.forest-witness{width:min(300px,35vw)}
+@media(max-width:650px){.forest-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.forest-grid .forest-cell{font-size:.7rem;min-height:44px}.forest-witness{width:min(255px,76vw);top:9rem;max-height:calc(100dvh - 17rem);overflow:auto}}
+
+/* Geology: equal-area material ledger, with explicit layer thickness readouts. */
+.geology-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:.7rem 0}
+.geology-grid .geology-cell{padding:.5rem .1rem;min-height:44px;min-width:0;white-space:nowrap;font:600 .8rem Menlo,Consolas,monospace}
+.geology-cell[data-stage="bed"]{background:#604b3b;color:#f2e7d9}
+.geology-cell[data-stage="mobile"]{background:#a44620;color:#fff6e7}
+.geology-cell[data-stage="solid"]{background:#343e49;color:#e1e9ef}
+.geology-cell[aria-pressed="true"]{outline:2px solid #e5bc75;outline-offset:-2px}
+.geology-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.geology-summary{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;margin:.7rem 0}
+.geology-layer-bar{display:flex;height:16px;overflow:hidden;border:1px solid #4b5763}
+#geoBedLayer{background:#96765b}#geoSolidLayer{background:#505d67}#geoMobileLayer{background:#db682e}
+.geology-witness{width:min(305px,35vw)}
+@media(max-width:650px){.geology-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.geology-grid .geology-cell{font-size:.7rem}.geology-witness{width:min(255px,76vw);top:9rem;max-height:calc(100dvh - 17rem);overflow:auto}}
+
+/* The Singing Crust instrument displays measured responses and actual connectivity. */
+.res-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.res-instrument{border:1px solid #4b5763;padding:.65rem;background:#101720;margin:1rem 0}
+.res-trace-heading{display:flex;justify-content:space-between;gap:.5rem;font-size:.78rem;color:#c8d2da;margin-bottom:.45rem}
+.res-row{display:grid;grid-template-columns:3.8rem minmax(0,1fr) 5.9rem;align-items:center;gap:.4rem;padding:.18rem 0;border-top:1px solid #293440;font:.77rem Menlo,Consolas,monospace}
+.res-row svg{width:100%;height:30px;display:block}
+.res-peak{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res-joints{display:flex;flex-wrap:wrap;gap:.3rem}
+.res-joint{font:600 .69rem Menlo,Consolas,monospace;border:1px solid #4b655e;padding:.36rem;background:#273e38;color:#d9ece5}
+.res-joint[data-broken="true"]{background:#69422b;color:#ffe3ad;border-color:#a27446}
+#resProgress{width:100%;accent-color:#a8c9c4}
+.resonance-witness{width:min(305px,35vw)}
+@media(max-width:650px){.res-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.res-row{grid-template-columns:3.3rem minmax(0,1fr) 5.2rem;gap:.2rem;font-size:.7rem}.resonance-witness{width:min(255px,76vw);top:9rem;max-height:calc(100dvh - 17rem);overflow:auto}}
+
+.cloud-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cloud-row{display:grid;grid-template-columns:minmax(5rem,1.1fr) repeat(3,minmax(0,.7fr)) minmax(6rem,1.4fr);gap:.35rem;align-items:center;padding:.28rem 0;border-bottom:1px solid #34454f;font-size:.82rem}
+.cloud-cell{background:linear-gradient(90deg,rgba(74,154,191,var(--density)),rgba(152,190,207,.12));border:1px solid #4d6573;padding:.3rem .15rem;text-align:center;font-variant-numeric:tabular-nums}
+.cloud-heading{color:#a6bac2;font-size:.72rem}.cloud-stat{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:650px){.cloud-row{grid-template-columns:minmax(3.6rem,1fr) repeat(3,minmax(0,.65fr)) minmax(4.4rem,1.2fr);gap:.16rem;font-size:.66rem}.cloud-cell{padding:.22rem .03rem}.cloud-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
