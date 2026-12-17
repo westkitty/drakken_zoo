@@ -86,3 +86,8 @@
 
 - Lexiclast / 045: independent controlled vocabulary (four intents, three actions and three isolated targets), faithful/institutional interpreter, explicit intent mutation, guard, silent isolation shutter, persistent physical gate actuators and 14 m gallery. No canonical organism, actual speech analysis or institutional semantics inferred.
 - 54 automated checks, two rendered Brave journeys, fallback and Group D guided route pass. Refusal rewritten as order opened Gate A; subsequent guard and silent trials preserved the previous gate configuration. Six original requirements 067–072 become partial; all 200 IDs retained. Twelve precincts contain research analogues; living habitats not yet implemented.
+
+## Revision 15 — Cross-precinct research passport (2026-12-17)
+
+- Twelve explicit fixed-schema evidence adapters, three thematic four-precinct circuits, two distinct retained model observations per instrument, local research passport, comparison, separate gallery stamps, ordered bookmarked route, next-unfinished continuous navigation and export.
+- 57 automated checks, full twelve-instrument Brave fallback capture and rendered two-precinct guided journey pass. All 200 IDs retained; 135, 138 and 158 become partial, 144 becomes verified. No living specimen discovery, real-world cross-model equivalence or canonical capture history asserted.

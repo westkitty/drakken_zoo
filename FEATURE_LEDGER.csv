@@ -133,16 +133,16 @@ id,requirement,status,evidence_or_limit
 132,Recovery states,PARTIALLY IMPLEMENTED,"Electrical restoration, reversible water-budget cycles and controlled ecological decline; full environmental recovery pending"
 133,Illustrated Compendium,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 134,Discovery tracking,PARTIALLY IMPLEMENTED,"Precinct visits saved, not living specimen discovery"
-135,Visitor passport,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+135,Visitor passport,PARTIALLY IMPLEMENTED,Local research passport tracks all twelve instrument observations and separate physical gallery visits; living specimen and visitor identity absent
 136,Rare encounter collection,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 137,Photo assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-138,Scientific assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+138,Scientific assignments,PARTIALLY IMPLEMENTED,"Three thematic four-precinct research circuits with explicit repeat-measurement objectives, progress and same-metric comparisons; no living specimen assignments"
 139,Morphology comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance, moisture, pressure, substrate, urban, signal and grammar decks; additional perspectives pending"
 141,Personal gallery,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 142,Achievements,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 143,Demonstration timetable,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-144,Bookmarked routes,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+144,Bookmarked routes,IMPLEMENTED AND VERIFIED,"Ordered persistent bookmarked precinct route: add, remove, reorder, follow next unfinished stop, reload and export verified in Brave"
 145,First-person exploration,IMPLEMENTED AND VERIFIED,Keyboard walk and continuous guided first-person journey in Brave
 146,Third-person scale comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 147,Keyboard and mouse,PARTIALLY IMPLEMENTED,"Museum keyboard scheme, sprint, double jump and drag look verified; desktop mouse capture unverified"
@@ -152,13 +152,13 @@ id,requirement,status,evidence_or_limit
 151,Migraine Mode,PARTIALLY IMPLEMENTED,"Persistent calm mode, reduced exposure and sequencing; full migraine audit pending"
 152,Captions/sound descriptions,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 153,Adaptive quality,PARTIALLY IMPLEMENTED,"Manual DPR quality tiers, no automatic adaptation"
-154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, water, sonar, forest, geology, resonance, moisture, pressure, substrate, urban, signal and grammar state, preferences and journal persist; legacy save compatibility checked"
+154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, water, sonar, forest, geology, resonance, moisture, pressure, substrate, urban, signal, grammar and research passport state, preferences and journal persist; legacy save compatibility checked"
 155,Cinematic photo mode,PARTIALLY IMPLEMENTED,"Screenshot download, no cinematic camera mode"
 156,Player recovery,IMPLEMENTED BUT NOT FULLY VERIFIED,Return-to-arrival control implemented; not separately browser-tested
 157,After-hours exploration,PARTIALLY IMPLEMENTED,After-hours lighting with saved preference; no altered specimen schedules
-158,Researcher mode,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+158,Researcher mode,PARTIALLY IMPLEMENTED,"Research passport interface, typed evidence, repeat comparisons, route progress and export; no separate restricted researcher access mode"
 159,Containment operator simulation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-160,Grand containment tour,PARTIALLY IMPLEMENTED,"Guided route selection, no authored complete tour"
+160,Grand containment tour,PARTIALLY IMPLEMENTED,Three thematic research circuits with next-unfinished guided movement and ordered personal bookmarks; not a complete narrated grand containment tour
 161,Miniature world laboratories,PARTIALLY IMPLEMENTED,"Twelve physical experimental test beds, including measured relief, persistent vegetation, basalt strata, coupled plates, moisture volumes, pressure chambers, substrate processing, urban growth, signal relays and isolated grammar actuators"
 162,Planetary before/after archive,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 163,Transformation timelapse,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -171,10 +171,10 @@ id,requirement,status,evidence_or_limit
 170,3D cross-sections,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 171,Multispectral observation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 172,Macro effect trace,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-173,Observation comparison,IMPLEMENTED AND VERIFIED,Previous/current network observation comparison in Brave
+173,Observation comparison,IMPLEMENTED AND VERIFIED,Previous/current network observation and per-instrument structured repeat comparisons; all twelve adapters and Brave recording verified
 174,Historical reconstruction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 175,Live specimen timeline,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-176,Hypothesis workbench,PARTIALLY IMPLEMENTED,Twelve experimental systems with bounded controls and measurable outcomes; broader hypothesis system pending
+176,Hypothesis workbench,PARTIALLY IMPLEMENTED,"Twelve bounded experimental systems with retained previous/current measurements, experiment questions and thematic circuits; general hypothesis editor pending"
 177,Public-information theatre,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 178,Propaganda/archival comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 179,Public/restricted records,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -197,5 +197,5 @@ id,requirement,status,evidence_or_limit
 196,Visual continuity comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 197,Ancient/modern exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 198,Genesis exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-199,Personal field atlas,PARTIALLY IMPLEMENTED,Persistent journal and surveyed precincts; not complete field atlas
+199,Personal field atlas,PARTIALLY IMPLEMENTED,"Persistent personal field atlas of twelve instruments, two distinct typed measurements each, context, separate gallery progress and JSON export; living specimen atlas pending"
 200,Great containment panorama,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.

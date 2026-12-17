@@ -70,3 +70,7 @@ Eleven independent research laboratories are operational in the development bran
 ## Grammar of Surrender candidate
 
 Twelve independent research laboratories are operational in the development branch; every existing precinct has an isolated test bed, not a living specimen. Lexiclast contributes a controlled three-token grammar, faithful and institutional interpretation, explicit intent mutation, integrity rejection, silent interruption, three persistent physical gate actuators, paired trial measurements, journal and 14 m gallery. No actual speech processing, canonical institution semantics or specimen. Public Pages unchanged. Next: cross-precinct integration and qualified specimen-asset/remaining-feature audit, with the original 200-requirement release gate preserved.
+
+## Research passport candidate
+
+All twelve independent precinct instruments now feed one structured field record. Three thematic repeat-measurement circuits, ordered saved bookmarks, per-instrument latest two observations with same-metric deltas, physical visit separation, map and journal links, next-unfinished guided movement and JSON export are operational. Verified actual fallback capture from all twelve and rendered navigation/recording across two precincts. This connects the experience and its evidence—not the fictional model dynamics or living specimens. Main and Pages remain unchanged. Next: complete remaining independent functionality, cross-precinct route/performance regression and qualified specimen-asset audit.

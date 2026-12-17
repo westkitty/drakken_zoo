@@ -87,3 +87,9 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - Resumed clean development branch at 9aa1cfe8319301b82df13c37f874617b5cdf99a7. All twelve precincts now have operational independent analogues. Lexiclast adds deterministic controlled grammar, visible interpretation, guard and silent shutter, physical isolated gate actuation, comparison, journal and 14 m gallery.
 - 46 Node plus 8 Python checks, build, two WebGL Brave runs including final sightline, no-WebGL fallback and Group D route pass; screenshot inspected, exact rollback/reload and mobile-emulated fit. Full physical-device/performance and other route groups require final regression.
 - Six partial requirements 067–072 added. Owner authorized branch stage, commit and push. Main/Pages remain gated; next work is cross-precinct integration and qualified asset/remaining-feature audit rather than another existing survey-only precinct.
+
+## Revision 15 — Research passport (2026-12-17)
+
+- Resumed clean development branch at 92e94ebfc50ab97f15a92f516bf3e01c65c8f85d. The twelve independent analogues now integrate through typed recorded observations, three thematic circuits, ordered bookmarks, comparison, guided route and JSON export.
+- 49 Node plus 8 Python checks, build, full twelve-instrument fallback and rendered two-precinct Brave journeys pass. Actual screenshots inspected; duplicate prevention, reload, export data and mobile-emulated fit verified. Full physical-device/all-route performance and qualified specimen-asset audit remain outstanding.
+- Three newly partial requirements 135, 138 and 158 and one verified requirement 144; 160, 176 and 199 expanded. Owner authorized branch stage/commit/push; main/Pages remain under the full-release gate. Continue remaining independent features and specimen-asset qualification without inventing approved anatomy.

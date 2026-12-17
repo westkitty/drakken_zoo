@@ -361,3 +361,26 @@ test('Grammar legacy migration retains eleven prior labs and recomputes untruste
  const corrupt={...v.grammar,gates:[false,true,true],last:{...v.grammar.last,outcome:'SILENT',after:[false,true,true]}};assert.deepEqual(sanitizeGrammar(corrupt),v.grammar);assert.deepEqual(sanitizeGrammar({...v.grammar,last:{target:99}}).gates,[false,false,false]);assert.equal(grammarRest(v.grammar).stage,4);
  assert.equal(floorHeight(19,210),0);assert.equal(floorHeight(47,210),14);assert.equal(floorHeight(54,210),14);
 });
+
+import {RESEARCH_SITES,CIRCUITS,ALL_RESEARCH_IDS,initialResearch,sanitizeResearch,captureObservation,addObservation,toggleBookmark,moveBookmark,selectResearchRoute,researchRouteIds,researchProgress,nextResearchSite,compareObservations} from '../research.js';
+test('Research circuits partition all twelve precincts and record actual model fields, not a fabricated cross-model score',()=>{
+ const s=defaultSave(),date='2026-12-17T12:00:00.000Z';
+ assert.deepEqual([...CIRCUITS.flatMap(c=>c.sites)].sort(),SITES.map(x=>x.id).sort());assert.equal(ALL_RESEARCH_IDS.length,12);
+ s.geology=releaseBasalt(s.geology);s.resonance=simulateResonance(s.resonance).next;s.cloud=simulateCloud(s.cloud).next;s.pressure=simulatePressure(s.pressure).next;s.forest=advanceForest(s.forest);s.substrate=simulateSubstrate(s.substrate).next;s.sonar=withStrip(s.sonar,0,modelStrip(0));s.water=calculateCycle(s.water).next;s.urban=simulateUrban(s.urban).next;s.frequency=simulateFrequency(s.frequency).next;s.grammar=simulateGrammar(s.grammar).next;
+ let r=initialResearch();for(const id of ALL_RESEARCH_IDS){const snap=captureObservation(id,s,solve(s.network),date);assert(snap,id);assert.equal(snap.values.length,RESEARCH_SITES[id].metrics.length);r=addObservation(r,id,snap);}
+ assert.deepEqual(researchProgress(r),{total:12,observed:12,compared:0});assert.deepEqual(r.records['032'][0].values,[7,12,7]);assert.deepEqual(r.records['045'][0].values,[1,1,1]);assert.deepEqual(r.records['039'][0].values,[45,31,10]);assert.equal(r.records['022'][0].values[0],9);
+ assert.equal(captureObservation('032',defaultSave(),null,date),null);assert.equal(captureObservation('022',defaultSave(),null,date),null);assert.equal(captureObservation('invalid',s,null,date),null);
+});
+test('Research passport deduplicates observations, retains two distinct readings, preserves typed deltas and routes',()=>{
+ let r=initialResearch();const date='2026-12-17T12:00:00.000Z',a={date,context:'Burst 1',values:[7,12,7]},b={date,context:'Burst 2',values:[7,12,12]},c={date,context:'Burst 3',values:[12,12,12]};
+ r=addObservation(r,'032',a);r=addObservation(r,'032',{...a,date:'2026-12-17T12:00:01.000Z'});assert.equal(r.records['032'].length,1);
+ r=addObservation(r,'032',b);assert.deepEqual(compareObservations(r,'032'),[0,0,5]);r=addObservation(r,'032',c);assert.deepEqual(r.records['032'],[b,c]);assert.deepEqual(compareObservations(r,'032'),[5,0,0]);
+ r=toggleBookmark(toggleBookmark(r,'032'),'045');r=moveBookmark(r,'045',-1);r=selectResearchRoute(r,'bookmarks');assert.deepEqual(researchRouteIds(r),['045','032']);assert.equal(nextResearchSite(r),'045');assert.deepEqual(researchProgress(r,researchRouteIds(r)),{total:2,observed:1,compared:1});
+ r=toggleBookmark(r,'045');assert.deepEqual(researchRouteIds(r),['032']);assert.equal(nextResearchSite(r),null);assert.deepEqual(sanitizeResearch(r),r);
+});
+test('Research storage sanitizes malformed records and preserves previous laboratory and journal data without inventing stamps',()=>{
+ const old=defaultSave();delete old.research;old.frequency=simulateFrequency(initialFrequency()).next;old.visits=['032'];old.journal=[{date:'2026-12-17T12:00:00.000Z',title:'Old observation',note:'Legacy note'}];
+ const migrated=readSave({getItem:()=>JSON.stringify(old)});assert.deepEqual(migrated.research,initialResearch());for(const k of ['network','water','sonar','forest','geology','resonance','cloud','pressure','substrate','urban','frequency','grammar','visits','journal'])assert.deepEqual(migrated[k],old[k]);
+ const good={date:'2026-12-17T12:00:00.000Z',context:'Burst 1',values:[7,12,7]},bad={...good,values:[99,12,7]};
+ const s=sanitizeResearch({version:1,route:'bad',bookmarks:['032','032','unknown','045'],records:{'032':[bad,good,{...good,date:'not-a-date'}],unknown:[good],'045':[good]}});assert.equal(s.route,'all');assert.deepEqual(s.bookmarks,['032','045']);assert.deepEqual(s.records,{'032':[good]});migrated.research=s;assert.deepEqual(readSave({getItem:()=>JSON.stringify(migrated)}).research,s);
+});

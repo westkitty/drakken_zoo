@@ -4,6 +4,8 @@ import {createWaterLab} from './water-lab.js';
 import {createSonarLab} from './sonar-lab.js';
 import {createForestLab} from './forest-lab.js';
 import {createGeologyLab} from './geology-lab.js';
+import {captureObservation,addObservation} from './research.js';
+import {createResearchUI} from './research-ui.js';
 import {createGrammarLab} from './grammar-lab.js';
 import {createFrequencyLab} from './frequency-lab.js';
 import {createUrbanLab} from './urban-lab.js';
@@ -28,7 +30,8 @@ const activePanel=()=>document.querySelector('dialog[open]');
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>{input.clear();focusWorld();});
 function visit(s){if(!state.visits.includes(s.id)){state.visits.push(s.id);persist();notify('Precinct surveyed · '+s.name);}}
-function log(title,note){state.journal.push({title,note,date:new Date().toISOString()});state.journal=state.journal.slice(-100);persist();notify('Observation recorded.');}
+function log(title,note,date=new Date().toISOString()){state.journal.push({title,note,date});state.journal=state.journal.slice(-100);persist();notify('Observation recorded.');}
+function recordLab(id,title,note){const date=new Date().toISOString(),observation=captureObservation(id,state,result,date);if(observation)state.research=addObservation(state.research,id,observation);log(title,note,date);}
 function applyPrefs(){const p=state.prefs;$('lighting').value=p.lighting;$('quality').value=p.quality;$('sensitivity').value=p.sensitivity;$('calm').checked=p.calm;$('touchEnabled').checked=p.touch;$('sound').checked=p.sound;$('touch').classList.toggle('active',p.touch);world?.quality(p.quality);world?.lighting(p.lighting,calm());if(!p.sound&&gain)gain.gain.setTargetAtTime(0,audio.currentTime,.12);}
 function updatePref(k,v){state.prefs[k]=v;applyPrefs();persist();}
 function enableAudio(){if(!state.prefs.sound)return;try{if(!audio){audio=new AudioContext();hum=audio.createOscillator();gain=audio.createGain();hum.type='sine';hum.frequency.value=52;gain.gain.value=0;hum.connect(gain).connect(audio.destination);hum.start();}audio.resume().catch(()=>{});}catch{notify('Audio is unavailable on this device.')}}
@@ -52,12 +55,15 @@ $('zoomBtn').onclick=()=>{zoom=!zoom;$('zoomBtn').setAttribute('aria-pressed',St
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('photoBtn').onclick=()=>{if(!world){notify('Photography requires the 3D renderer.');return;}try{const a=document.createElement('a');a.href=world.capture();a.download='draxis-observation-'+Date.now()+'.png';a.click();log('Photograph captured',siteNear(player.x,player.z)?.name||'Public avenue');}catch{notify('Photography could not be completed.')}};
 function renderJournal(){const box=$('journalList');box.replaceChildren();if(!state.journal.length){box.textContent='No observations recorded. Survey a precinct or record a research experiment.';return;}for(const item of [...state.journal].reverse()){const a=document.createElement('article'),h=document.createElement('b'),p=document.createElement('p'),t=document.createElement('small');h.textContent=item.title;p.textContent=item.note;t.textContent=item.date;a.append(h,p,t);box.append(a);}}
-$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure,substrate:state.substrate,urban:state.urban,frequency:state.frequency,grammar:state.grammar},null,2),'draxis-field-journal.json','application/json');
+$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure,substrate:state.substrate,urban:state.urban,frequency:state.frequency,grammar:state.grammar,research:state.research},null,2),'draxis-field-journal.json','application/json');
+const researchUI=createResearchUI({get:()=>state,save:next=>{state.research=next;persist();},sites:SITES,route:startTour,openPanel,download});
+function showResearch(){for(const id of ['mapPanel','journalPanel','archivePanel'])if($(id).open)$(id).close();researchUI.show();}
+$('researchBtn').onclick=showResearch;$('mapResearch').onclick=showResearch;$('journalResearch').onclick=showResearch;
 function renderMap(){const px=x=>210+x*1.1,pz=z=>330+z*1.08;let svg='<svg viewBox="0 0 420 640" role="img" aria-label="Map of twelve paired observation precincts, arrival at bottom"><rect width="420" height="640" fill="#0e1d1e"/><path d="M210 45 V623" stroke="#879c90" stroke-width="26" fill="none"/><path d="M210 45 V623" stroke="#d0b67b" stroke-width="1.3" stroke-dasharray="9 8"/>';
- for(const s of SITES){const x=px(s.side*112),y=pz(s.z),color='#'+s.color.toString(16).padStart(6,'0');svg+='<path d="M210 '+y+' H'+x+'" stroke="#83938a" stroke-width="10"/><rect x="'+(x-61)+'" y="'+(y-32)+'" width="122" height="64" fill="'+color+'" fill-opacity=".25" stroke="'+color+'"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="#e5e6da" font-size="12">'+s.id+' / '+s.name.split(' ')[0]+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#b9c9c3" font-size="10">'+((['038','026','022','015','001','003','009','012','019','039','032','045'].includes(s.id))?'ACTIVE LAB':state.visits.includes(s.id)?'SURVEYED':'SURVEY ONLY')+'</text>';}
+ for(const s of SITES){const x=px(s.side*112),y=pz(s.z),color='#'+s.color.toString(16).padStart(6,'0');svg+='<path d="M210 '+y+' H'+x+'" stroke="#83938a" stroke-width="10"/><rect x="'+(x-61)+'" y="'+(y-32)+'" width="122" height="64" fill="'+color+'" fill-opacity=".25" stroke="'+color+'"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="#e5e6da" font-size="12">'+s.id+' / '+s.name.split(' ')[0]+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#b9c9c3" font-size="10">'+(state.research.records[s.id]?.length===2?'COMPARED':state.research.records[s.id]?.length?'RECORDED':'ACTIVE LAB')+'</text>';}
  svg+='<circle cx="'+px(FLIGHT_PAD.x)+'" cy="'+pz(FLIGHT_PAD.z)+'" r="5" fill="#5aa9d6" stroke="#f1f3f8"/><text x="'+(px(FLIGHT_PAD.x)+11)+'" y="'+(pz(FLIGHT_PAD.z)-3)+'" fill="#c8ceda" font-size="11">FLIGHT PAD</text>';
  svg+='<circle cx="'+px(player.x)+'" cy="'+pz(player.z)+'" r="6" fill="#f6d992" stroke="#fff" stroke-width="2"/><text x="210" y="632" fill="#cbb783" text-anchor="middle" font-size="12">ARRIVAL</text></svg>';$('mapGraphic').innerHTML=svg;
- const list=$('mapSites');list.replaceChildren();for(const s of SITES){const b=document.createElement('button'),sm=document.createElement('small');b.textContent=s.id+' · '+s.name;sm.textContent=s.title+((['038','026','022','015','001','003','009','012','019','039','032','045'].includes(s.id))?' / active lab':'')+(state.visits.includes(s.id)?' / surveyed':'');b.append(sm);b.onclick=()=>startTour(s);list.append(b);}
+ const list=$('mapSites');list.replaceChildren();for(const s of SITES){const b=document.createElement('button'),sm=document.createElement('small');b.textContent=s.id+' · '+s.name;sm.textContent=s.title+((['038','026','022','015','001','003','009','012','019','039','032','045'].includes(s.id))?' / active lab':'')+(state.visits.includes(s.id)?' / surveyed':'')+(state.research.records[s.id]?.length?' / '+state.research.records[s.id].length+' recorded':'')+(state.research.bookmarks.includes(s.id)?' / bookmarked':'');b.append(sm);b.onclick=()=>startTour(s);list.append(b);}
 }
 function startTour(s){waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();if($('mapPanel').open)$('mapPanel').close();if(!world){selectedSite=s;if(s.id==='038')openLab();else if(s.id==='026')waterLab.show();else if(s.id==='022')sonarLab.show();else if(s.id==='015')forestLab.show();else if(s.id==='001')geoLab.show();else if(s.id==='003')resLab.show();else if(s.id==='009')cloudLab.show();else if(s.id==='012')airLab.show();else if(s.id==='019')earthLab.show();else if(s.id==='039')cityLab.show();else if(s.id==='032')freqLab.show();else if(s.id==='045')grammarLab.show();else openSurvey(s);return;}// A map-guided walk explicitly returns flight/jump to a valid ground route.
  if(player.flight||!player.grounded){
@@ -110,7 +116,7 @@ function renderLab(){const n=state.network,s=result,i=n.selected;$('district').v
  $('networkMap').innerHTML=svg+'</svg>';
  const dark=NAMES.filter((_,j)=>!visible[j]);$('consequence').textContent=dark.length?'Present but unserved in this analogue: '+dark.join(', ')+'. Buildings remain physically intact.':'Every district is illuminated in this analogue.';
  const path=routeTo(n,i).map(k=>NAMES[k]).join(' → ');$('dependency').textContent=NAMES[i]+': '+(n.services[i]?'service requested':'service not requested')+' · '+n.demands[i]+' units. '+(visible[i]?'Currently illuminated. ':'Currently dark. ')+'Transmission path: '+path+'. Consumer allocation is separate from transmission connectivity.';
- $('route').disabled=!!transition;$('witnessTransfer').disabled=!!transition||!world||siteNear(player.x,player.z)?.id!=='038';$('resetLab').disabled=!!transition;$('compare').disabled=!before;
+ $('record').disabled=!!transition;$('route').disabled=!!transition;$('witnessTransfer').disabled=!!transition||!world||siteNear(player.x,player.z)?.id!=='038';$('resetLab').disabled=!!transition;$('compare').disabled=!before;
  if(!transition)$('labStatus').textContent='Test bed stable. Change load or reconfigure the feeder.';
 }
 function changeNetwork(mutate){if(transition){transition=null;visible=[...result.powered];}if(witnessData){witnessData=null;$('witness').hidden=true;}before={network:structuredClone(state.network),result};mutate(state.network);result=solve(state.network);visible=[...result.powered];world?.network(result,visible);persist();renderLab();}
@@ -141,10 +147,10 @@ function beginTransfer(witness=false){
  }
  $('dismissWitness').onclick=()=>{$('witness').hidden=true;};
  $('witnessConsole').onclick=()=>{$('witness').hidden=true;if(siteNear(player.x,player.z)?.id==='038')openLab();else notify('Return to the civic gallery to operate the console.');};
- $('witnessRecord').onclick=()=>{if(!witnessData?.finished)return;log('Civic transfer witness',witnessData.before.count+' districts before; '+witnessData.after.count+' after, '+witnessData.after.used+' of '+witnessData.capacity+' units allocated. Isolated analogue.');$('witnessRecord').disabled=true;$('witnessRecord').textContent='Transfer recorded';};
+ $('witnessRecord').onclick=()=>{if(!witnessData?.finished)return;recordLab('038','Civic transfer witness',witnessData.before.count+' districts before; '+witnessData.after.count+' after, '+witnessData.after.used+' of '+witnessData.capacity+' units allocated. Isolated analogue.');$('witnessRecord').disabled=true;$('witnessRecord').textContent='Transfer recorded';};
 $('resetLab').onclick=()=>{if(transition)return;before={network:structuredClone(state.network),result};state.network=initialNetwork();result=solve(state.network);visible=[...result.powered];world?.network(result,visible);persist();renderLab();$('comparison').hidden=true;};
 $('compare').onclick=()=>{if(!before)return;const old=before.result;const changed=NAMES.filter((_,i)=>old.powered[i]!==result.powered[i]);$('comparison').hidden=false;$('comparison').textContent='Previous: '+old.count+' districts, '+old.used+' units, '+(before.network.mode?'south':'north')+' feeder. Current: '+result.count+' districts, '+result.used+' units, '+(state.network.mode?'south':'north')+' feeder. Changed consumer states: '+(changed.join(', ')||'none')+'.';};
-$('record').onclick=()=>log('Gridsaint network analogue',(state.network.mode?'South':'North')+' feeder; '+result.count+' of 12 districts allocated, '+result.used+' of '+state.network.capacity+' units; selected '+NAMES[state.network.selected]+'. No living specimen depicted.');
+$('record').onclick=()=>{if(transition)return;recordLab('038','Gridsaint network analogue',(state.network.mode?'South':'North')+' feeder; '+result.count+' of 12 districts allocated, '+result.used+' of '+state.network.capacity+' units; selected '+NAMES[state.network.selected]+'. No living specimen depicted.');};
 function updateNetwork(dt){
  if(!transition)return;
  // If low-stimulation is enabled mid-transfer, restore immediately.
@@ -245,67 +251,67 @@ waterLab=createWaterLab({
  get:()=>state.water,save:next=>{state.water=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='026',
  faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();sonarLab?.hideWitness();input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.12;$('witness').hidden=true;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('026',title,note)
 });
 sonarLab=createSonarLab({
  get:()=>state.sonar,save:next=>{state.sonar=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='022',
  faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.20;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('022',title,note)
 });
 forestLab=createForestLab({
  get:()=>state.forest,save:next=>{state.forest=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='015',
  faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();geoLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.18;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('015',title,note)
 });
 geoLab=createGeologyLab({
  get:()=>state.geology,save:next=>{state.geology=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='001',
  faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.36;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('001',title,note)
 });
 resLab=createResonanceLab({
  get:()=>state.resonance,save:next=>{state.resonance=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='003',
  faceGallery:()=>{cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.24;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('003',title,note)
 });
 cloudLab=createCloudLab({
  get:()=>state.cloud,save:next=>{state.cloud=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='009',
  faceGallery:()=>{airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=.08;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('009',title,note)
 });
 airLab=createPressureLab({
  get:()=>state.pressure,save:next=>{state.pressure=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='012',
  faceGallery:()=>{earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=.03;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('012',title,note)
 });
 earthLab=createSubstrateLab({
  get:()=>state.substrate,save:next=>{state.substrate=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='019',
  faceGallery:()=>{cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();airLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.09;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('019',title,note)
 });
 cityLab=createUrbanLab({
  get:()=>state.urban,save:next=>{state.urban=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='039',
  faceGallery:()=>{freqLab?.hideWitness();grammarLab?.hideWitness();earthLab?.hideWitness();airLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.43;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('039',title,note)
 });
 freqLab=createFrequencyLab({
  get:()=>state.frequency,save:next=>{state.frequency=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='032',
  faceGallery:()=>{grammarLab?.hideWitness();cityLab?.hideWitness();earthLab?.hideWitness();airLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=.02;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('032',title,note)
 });
 grammarLab=createGrammarLab({
  get:()=>state.grammar,save:next=>{state.grammar=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='045',
  faceGallery:()=>{freqLab?.hideWitness();cityLab?.hideWitness();earthLab?.hideWitness();airLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2-.13;player.pitch=-.05;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
- calm,notify,record:log
+ calm,notify,record:(title,note)=>recordLab('045',title,note)
 });
 try{const module=await import('./world.js');world=module.createWorld(canvas);world.network(result,visible);waterLab.syncGeometry();sonarLab.syncGeometry();forestLab.syncGeometry();geoLab.syncGeometry();resLab.syncGeometry();cloudLab.syncGeometry();airLab.syncGeometry();earthLab.syncGeometry();cityLab.syncGeometry();freqLab.syncGeometry();grammarLab.syncGeometry();window.addEventListener('resize',()=>world?.resize());}catch(e){console.warn('3D initialization unavailable',e.message);failRenderer();}
 applyPrefs();renderLab();locationUI(performance.now()+200);requestAnimationFrame(frame);

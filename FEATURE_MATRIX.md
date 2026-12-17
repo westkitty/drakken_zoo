@@ -5,10 +5,10 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 | Status | Count |
 | --- | ---: |
 | BLOCKED BY ASSET AVAILABILITY | 61 |
-| PARTIALLY IMPLEMENTED | 84 |
-| NOT IMPLEMENTED | 48 |
+| PARTIALLY IMPLEMENTED | 87 |
+| NOT IMPLEMENTED | 44 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
-| IMPLEMENTED AND VERIFIED | 4 |
+| IMPLEMENTED AND VERIFIED | 5 |
 
 See [EVIDENCE.md](EVIDENCE.md) for the limits of each verified result. No full-release status is implied. The ledger script is deterministic and must be updated when features change.
 
@@ -35,3 +35,5 @@ City That Outgrew Its People candidate: 055–060 are partial independent implem
 Last Frequency candidate: 061–065 are partial independent implementations: selectable relay paths and normalized bands, isolated signed transmissions, deterministic harmonic dust corruption and reference recovery, physical readback, 16 m gallery and paired trials. Orbital proximity 066, real RF physics and actual specimen remain outstanding.
 
 Grammar of Surrender candidate: 067–072 have partial independent controlled-vocabulary implementations, faithful versus institutional interpretation, explicit intent mutation, guard rejection, silent isolation, three physical gate actuators, paired readings and a 14 m gallery. No actual spoken-language comprehension, full silent chamber or living specimen. All twelve precincts contain independent laboratories, not completed habitats.
+
+Research passport candidate: 135, 138 and 158 become partial independent features; 144 ordered bookmarked routes is implemented and verified. 160, 176 and 199 gain thematic circuits, next-unfinished guidance, typed two-observation comparisons and field atlas export. All twelve models are connected through recorded evidence, not through fabricated physical cross-model coupling or living specimen access.
