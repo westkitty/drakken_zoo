@@ -54,3 +54,7 @@ Seven independent laboratory analogues are operational in the development candid
 ## Thinking Atmosphere candidate
 
 Eight fully functioning independent laboratory analogues now exist in the development candidate. Vortenbray adds a closed pressure lattice, pulse, alternating drive, circulation, vertical isolation, 10 m gallery, persistent distribution, journal, cancel, reset and accessible fallback. The public Pages release remains unchanged. Next independent precinct: Terragullet / The Earth Eater.
+
+## Earth Eater candidate
+
+Nine independent research laboratories are operational in the development branch. Terragullet contributes a finite three-provenance material ledger, a three-stage processing line, six soil beds, persistent growth stages, retained residue, 12 m gallery and renderer-independent trial controls. No specimen geometry or real molecular chemistry added. The public Pages release remains unchanged. Next independent precinct: Spiremolt / The City That Outgrew Its People.

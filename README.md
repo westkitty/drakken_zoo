@@ -57,3 +57,7 @@ Visit Cloudmaw from the map or archive. From the 12 m bridge, choose an evaporat
 ## Thinking Atmosphere (development branch; not published on Pages)
 
 Visit Vortenbray from the map or archive. From its 10 m gallery, operate an eighteen-chamber pressure lattice with 33 signed links. Select pulse, alternating drive or circulation, then compare redistributed pressure; closing the vertical connections separates the two layers. Model gas inventory is fixed at 360 units. Record, cancel, reset and run without WebGL. This fictional apparatus is not a specimen or real meteorological simulation.
+
+## Earth Eater (development branch; not published on Pages)
+
+Visit Terragullet from the map or archive. From the 12 m observation gallery, meter three finite feedstocks through staged hopper, intake and conversion apparatus. Choose mixture, rate, grade, moisture condition and one of six output beds. Product soil and retained residue preserve the 240-unit inventory and all three provenance stocks. Live chamber contents, persistent soil and bounded germination stages are visible on raised test-bed plinths. Record, cancel, reset and use the non-WebGL laboratory. No actual creature ingestion, molecular chemistry or biological simulation is claimed.

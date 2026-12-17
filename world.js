@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
 import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
+import {BED_POSITIONS,initialSubstrate,substrateRest} from './substrate.js';
 import {CHAMBERS,AIR_LINKS,initialPressure,pressureRest} from './pressure.js';
 import {ZONES as CLOUD_ZONES,initialCloud,cloudRest} from './cloud.js';
 import {NODES as RES_NODES,LINKS as RES_LINKS,initialResonance,restFrame} from './resonance.js';
@@ -115,8 +116,8 @@ export function createWorld(canvas){
  box(0,24,-279,70,48,12,stone);box(0,49,-279,77,2,14,slate);box(0,13,-272,20,26,1.2,black);
  for(const side of [-1,1])for(let k=0;k<4;k++){box(side*(15+k*7),23,-271.5,3.4,46,1.8,dark);box(side*(15+k*7),43,-270.3,3.8,.38,.4,signal);}
  sign('CONTAINMENT SERVICES','PUBLIC LIMIT / NO SPECIMEN ACCESS',0,31,-272.7,0,24);
- for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
- for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:0;
+ for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:s.id==='019'?13.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
+ for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:s.id==='019'?12:0;
    if(raised){
      const h=raised,angle=side*Math.atan2(h,28);
      const ramp=mesh(boxGeo,road,side*33,h/2-.27,z);ramp.scale.set(Math.hypot(28,h),.55,26);ramp.rotation.z=angle;ramp.castShadow=true;ramp.receiveShadow=true;
@@ -142,7 +143,7 @@ export function createWorld(canvas){
    if(s.family==='Atmospheric'&&s.id!=='009'&&s.id!=='012'){
      for(let k=0;k<5;k++){const h=26+k*4;cyl(cx+side*(k-2)*13,h/2,z,1.2,h,accent);cyl(cx+side*(k-2)*13,h,z,6,.7,glass);}
      for(let i=0;i<3;i++){const ring=mesh(new T.TorusGeometry(25-i*4,.55,6,48),accent,cx,9+i*12,z);ring.rotation.x=Math.PI/2;}
-   }else if(s.family==='Biosphere'&&s.id!=='015'){
+   }else if(s.family==='Biosphere'&&s.id!=='015'&&s.id!=='019'){
      for(let a=0;a<6;a++)for(let b=0;b<5;b++){const xx=cx+(a-2.5)*11,zz=z+(b-2)*10;box(xx,.35,zz,10,.7,9,a%2?accent:base);if((a+b)%3===0){cyl(xx,2,zz,.35,4,bronze);instance(sphereGeo,mat(0x576f4e),xx,5.2,zz,2.7,2.7,2.7);}}
      for(let k=0;k<4;k++){const o=mesh(new T.TorusGeometry(17,.6,6,40,Math.PI),accent,cx,0,z-24+k*16);o.rotation.y=0;}
    }else if(s.id==='039'){
@@ -168,9 +169,7 @@ export function createWorld(canvas){
     for(let q=0;q<7;q++){const zz=z-27+q*9;const h=13+(q*11%19);cyl(side*134,h/2,zz,2.2,h,steel);cyl(side*134,h,zz,2.9,.8,ceramic);for(let t=1;t<h;t+=5)cyl(side*134,t,zz,2.35,.24,bronze);}
     box(cx,37,z,4,2,60,slate);for(let k=0;k<7;k++)box(cx,33,z-27+k*9,.25,8,.25,signal);
    }else if(s.id==='019'){
-    for(let q=0;q<8;q++){const zz=z-26+q*7.5;box(cx,.32,zz,63,.64,1.1,black);box(cx,.68,zz,63,.1,.22,bronze);}
-    for(let q=0;q<5;q++){const zz=z-23+q*11.5;box(side*135,5,zz,5,10,6,steel);cyl(side*133,11,zz,2,2,ceramic);box(side*128,7.5,zz,12,1.6,1.6,oxide);}
-    for(let q=0;q<12;q++){const xx=cx+(q%6-2.5)*10,zz=z+(Math.floor(q/6)*2-1)*17;box(xx,.5,zz,8,1,4,mat(0x515647));for(let r=0;r<3;r++)instance(sphereGeo,mat(0x465d43),xx-2.5+r*2.5,1.8,zz,.75,1.3,.8);}
+    // The bounded processing test bed below supplies the active infrastructure.
    }else if(s.id==='039'){
     for(let q=0;q<8;q++){const xx=cx+(q-3.5)*8;box(xx,.25,z,6,.5,63,black);box(xx,.55,z,5,.08,63,bronze);}
     for(let q=0;q<5;q++){const zz=z-25+q*12;box(side*135,14,zz,2,28,2,steel);box(side*123,28,zz,26,1.5,2,slate);}
@@ -184,7 +183,7 @@ export function createWorld(canvas){
    }else if(s.id==='012'){
      // Pressure chambers and vector links are constructed below.
    }else if(s.id==='019'){
-     for(let q=0;q<4;q++){const zz=z-23+q*15;box(cx,3.2,zz,52,2,5,steel);for(let k=0;k<12;k++)cyl(cx-25+k*4.5,4.4,zz,1.2,.45,oxide);box(cx+26,5,zz,4,10,7,slate);}
+     // Feed, processor and output bed geometry is constructed below.
    }else if(s.id==='039'){
      for(let q=0;q<3;q++){const zz=z-22+q*22;box(cx+17,20,zz,1.6,40,1.6,steel);box(cx+3,40,zz,30,1.6,1.6,bronze);box(cx-9,32,zz,.28,16,.28,steel);box(cx-9,23,zz,2.4,2,2.4,oxide);}
    }else if(s.id==='032'){
@@ -195,6 +194,46 @@ export function createWorld(canvas){
    for(const dz of [-33,33]){box(cx,4,z+dz,82,8,2,stone);box(cx,8.3,z+dz,82,.6,3,bronze)}
    box(side*147,5,z,2,10,68,dark);if(!raised){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
  }
+ // Earth Eater: bounded material stacks, processing chambers, six soil beds and germination indicators.
+ const earthGroup=new T.Group();scene.add(earthGroup);
+ const earthFeed=[],earthLine=[],earthBeds=[],earthResidues=[];
+ const earthMats=[mat(0xc2a16e,.82),mat(0x9d8065,.86),mat(0x546f48,.9)],soilMats=[mat(0x9c764a,.95),mat(0x735c46,.95),mat(0x4e633c,.94)];
+ function earthTank(x,z,width,height,label,materials,lift=0){
+   const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(width,height,width)),new T.LineBasicMaterial({color:0xc4b593,transparent:true,opacity:.56}));frame.position.set(x,lift+height/2+.5,z);earthGroup.add(frame);
+   const baseMesh=mesh(boxGeo,steel,x,lift+.25,z,earthGroup);baseMesh.scale.set(width+.6,.5,width+.6);if(lift)box(x,lift/2,z,width+.4,lift,width+.4,slate);
+   const stocks=materials.map(m=>mesh(boxGeo,m,x,lift+.5,z,earthGroup));sign(label,'MATERIAL INVENTORY',x-width/2-.15,lift+2.7,z,-Math.PI/2,4.8);
+   return {stocks,x,z,width,height,lift};
+ }
+ for(let i=0;i<3;i++){earthFeed.push(earthTank(133,-64+i*22,7.5,14,['MINERAL','FINE MATRIX','ORGANIC'][i],[earthMats[i]]));}
+ for(let i=0;i<3;i++){const z=-64+i*22;earthLine.push(earthTank(116,z,10,12,['HOPPER','INTAKE','PROCESSOR'][i],earthMats,4));
+   const belt=mesh(boxGeo,steel,124,5.25,z,earthGroup);belt.scale.set(13,1,3.2);
+   if(i<2){const link=mesh(boxGeo,bronze,116,5.25,z+11,earthGroup);link.scale.set(2.3,1,12);}
+ }
+ earthResidues.push(earthTank(139,-31,5,10,'RESIDUE',soilMats,4));
+ for(const [i,p] of BED_POSITIONS.entries()){
+   box(p.x,2,p.z,15.4,4,15.4,slate);box(p.x,4.28,p.z,16,.54,16,black);for(const d of [-8,8]){box(p.x+d,4.65,p.z,.35,1.3,16.2,bronze);box(p.x,4.65,p.z+d,16.2,1.3,.35,bronze);}
+   const layers=soilMats.map(m=>mesh(boxGeo,m,p.x,4.52,p.z,earthGroup));
+   const plants=[];for(let k=0;k<5;k++){const g=new T.Group();g.position.set(p.x+(k%3-1)*3.8,0,p.z+(Math.floor(k/3)*2-1)*3);earthGroup.add(g);
+    const stem=mesh(cylGeo,mat(0x657c43),0,.6,0,g);stem.scale.set(.13,1.2,.13);
+    for(const d of [-1,1]){const leaf=mesh(sphereGeo,mat(0x91b166),d*.38,1.05,0,g);leaf.scale.set(.57,.19,.25);leaf.rotation.z=d*.38;}
+    plants.push(g);}
+   earthBeds.push({layers,plants,p});sign(String(i+1)+' / '+p.name,'OUTPUT BED',p.x-8.25,6.2,p.z,-Math.PI/2,6);
+ }
+ function earthStack(t,amounts,scale){
+   let at=.51;for(let i=0;i<t.stocks.length;i++){const m=t.stocks[i],v=amounts[i]||0,h=Math.min(t.height-at+.5,v*scale);m.visible=v>0&&h>0;m.scale.set(t.width-.6,Math.max(.01,h),t.width-.6);m.position.set(t.x,t.lift+at+Math.max(0,h)/2,t.z);at+=Math.max(0,h);}
+ }
+ function setSubstrate(f){
+   for(let i=0;i<3;i++)earthStack(earthFeed[i],[f.feed[i]],.13);
+   [f.hopper,f.intake,f.processor].forEach((a,i)=>earthStack(earthLine[i],a,.38));
+   earthStack(earthResidues[0],f.residue,.035);
+   for(let i=0;i<6;i++){const {layers,plants,p}=earthBeds[i];let y=4.52;for(let k=0;k<3;k++){const v=f.beds[i][k],h=v*.008;layers[k].visible=v>0;layers[k].scale.set(15.3,Math.max(.007,h),15.3);layers[k].position.y=y+h/2;y+=h;}
+    for(let k=0;k<plants.length;k++){const g=plants[k],stage=f.stage[i];g.visible=stage>0&&k<=stage;g.position.y=y;g.scale.setScalar(.45+stage*.45);}
+   }
+ }
+ function readSubstrateGeometry(){const vol=(t,s)=>t.stocks.map(m=>m.visible?Math.round(m.scale.y/s):0);
+   return {feed:earthFeed.map(t=>vol(t,.13)[0]),pipeline:earthLine.map(t=>vol(t,.38)),residue:vol(earthResidues[0],.035),beds:earthBeds.map(({layers})=>layers.map(m=>m.visible?Math.round(m.scale.y/.008):0)),plants:earthBeds.map(({plants})=>plants.filter(g=>g.visible).length)};}
+ sign('THE EARTH EATER','CLOSED SUBSTRATE PROCESSING / BIOLOGICAL INDEX',66,19,-65,-Math.PI/2,15);
+ setSubstrate(substrateRest(initialSubstrate()));
  // Thinking Atmosphere: physical pressure cylinders and signed transfer vectors.
  const airGroup=new T.Group();scene.add(airGroup);
  const airChambers=[],airArrows=[],airLow=new T.Color(0x476b9c),airHigh=new T.Color(0x81eadc);
@@ -570,5 +609,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

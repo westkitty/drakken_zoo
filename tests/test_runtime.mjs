@@ -250,3 +250,30 @@ test('Pressure save migration retains all seven previous experiments and rejects
  assert.deepEqual(v.pressure,initialPressure());v.pressure=simulatePressure(initialPressure()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).pressure,v.pressure);
  assert.deepEqual(sanitizePressure({...v.pressure,mass:[360]}).mass,initialPressure().mass);assert(pressureRest(v.pressure).flux.every(x=>x===0));assert.equal(floorHeight(54,-126),10);
 });
+
+import {SUBSTRATE,initialSubstrate,sanitizeSubstrate,substrateTotals,substrateRest,suitability,simulateSubstrate} from '../substrate.js';
+test('Earth Eater: finite feed delivery, isolated output, residue retention, suitability and germination',()=>{
+ const b=initialSubstrate(),a=simulateSubstrate(b),q=substrateTotals(a.next);
+ assert.equal(q.total,240);assert.equal(a.next.last.delivered,72);assert.equal(a.next.last.product,54);assert.equal(a.next.last.residue,18);
+ assert.deepEqual(a.next.beds[0],[18,18,18]);assert.equal(a.next.stage[0],3);assert(a.next.beds.slice(1).every(v=>v.every(x=>x===0)));
+ assert(a.frames.some(f=>f.hopper.some(Boolean))&&a.frames.some(f=>f.intake.some(Boolean))&&a.frames.some(f=>f.processor.some(Boolean)));
+ const dry=simulateSubstrate({...b,moisture:0}).next;assert.equal(dry.stage[0],0);assert.deepEqual(dry.beds,a.next.beds);assert(suitability(a.next.beds[0],1)>suitability(a.next.beds[0],0));
+ const coarse=simulateSubstrate({...b,grade:0}).next;assert(coarse.last.product<a.next.last.product);assert(coarse.last.residue>a.next.last.residue);
+ const next=simulateSubstrate({...a.next,target:4}).next;assert.deepEqual(next.beds[0],a.next.beds[0]);assert(next.beds[4].some(Boolean));assert.deepEqual(simulateSubstrate(b),a);
+});
+test('Substrate total and all three provenance stocks are conserved in all control combinations and every frame',()=>{
+ const sum=(a)=>a.reduce((x,y)=>x+y,0);
+ for(let recipe=0;recipe<3;recipe++)for(let rate=1;rate<=3;rate++)for(let grade=0;grade<3;grade++)for(let moisture=0;moisture<3;moisture++)for(let target=0;target<6;target++){
+  let s={...initialSubstrate(),recipe,rate,grade,moisture,target};
+  for(let run=0;run<3;run++){const r=simulateSubstrate(s);assert.equal(r.frames.length,SUBSTRATE.steps);
+    for(const f of r.frames){assert.equal(substrateTotals(f).total,240);for(let k=0;k<3;k++)assert.equal(f.feed[k]+f.hopper[k]+f.intake[k]+f.processor[k]+f.residue[k]+sum(f.beds.map(b=>b[k])),80);assert(f.stage.every(x=>Number.isInteger(x)&&x>=0&&x<=4));}
+    assert.equal(r.next.last.delivered,r.next.last.product+r.next.last.residue);assert.deepEqual(r.next,sanitizeSubstrate(r.next));assert.deepEqual(r.next.previous,s.stage);assert.equal(substrateTotals(r.next).total,240);s=r.next;
+  }
+ }
+});
+test('Substrate legacy save migration, malformed data and raised gallery are bounded',()=>{
+ const old=defaultSave();delete old.substrate;old.pressure=simulatePressure(initialPressure()).next;old.cloud=simulateCloud(initialCloud()).next;const v=readSave({getItem:()=>JSON.stringify(old)});
+ for(const k of ['pressure','cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);
+ assert.deepEqual(v.substrate,initialSubstrate());v.substrate=simulateSubstrate(initialSubstrate()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).substrate,v.substrate);
+ assert.deepEqual(sanitizeSubstrate({...v.substrate,feed:[240]}).feed,initialSubstrate().feed);assert.deepEqual(sanitizeSubstrate({...initialSubstrate(),feed:[81,79,80]}).feed,initialSubstrate().feed);assert(substrateRest(v.substrate).processor.every(x=>x===0));assert.equal(floorHeight(54,-42),12);
+});

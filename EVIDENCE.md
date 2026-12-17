@@ -110,3 +110,11 @@ Source: Verdgorge dossier at https://github.com/westkitty/Starsilk_Character_Dos
 - Brave WebGL pressure journey passed: guided arrival at 10 m gallery; eight circulation vectors, pulse-driven nonuniform physical chamber heights, exact cancelled-trial rollback, saved geometry and journal reload, 390 × 844 emulated mobile console without horizontal overflow. No runtime/network errors. Circulation screenshot inspected.
 - Brave no-WebGL journey passed: pressure range, inventory, circulation and journal. No physical device certification. No other full browser regression claimed this revision.
 - Five original requirements 019–023 partially implemented as fictional independent model; actual encoded gusts, vortex fluid dynamics, weather elevator 024 and living specimen remain unimplemented/blocked. Development branch checkpoint only; main/Pages release gate unchanged.
+
+## Earth Eater (2026-12-17)
+
+- Began with clean published Vortenbray commit f3ceb6e52c2f8ed37cf7093c8cc2c78da4cb10d5, tree a2cc31fc040058f6d99e350d30248a33d0e17bf2.
+- 37 Node plus 8 Python tests pass. 486 control combinations × three trials verify all 24 frames conserve the total and each of the three provenance inventories, deterministic model, selected-bed isolation, grade/moisture comparison, invalid data and legacy save migration. Production build and syntax checks pass.
+- Two rendered Brave substrate journeys pass, including final gallery sightline correction and screenshot inspection. 72 units metered; 54 output soil, 18 retained residue; target stage 3, four visible indicators, all other beds unchanged. Actual geometry rollback and reload verified, journal persisted, 390 × 844 emulated mobile dialog fits, no runtime/network errors.
+- Non-WebGL fallback passed: default and dry-condition trials, conserved inventory and journal. Physical device certification and additional full multi-precinct regression not claimed.
+- Requirements 031–035 become partial independent analogues, not actual creature biology or molecular transformation; 036 remains outstanding. Full release and Pages gate is unchanged. Owner authorized development branch checkpoint.

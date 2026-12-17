@@ -63,3 +63,9 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - Eight research analogues. Vortenbray adds conserved pressure transfer, two layers, selectable driver/alternation/circulation, visible physical changes, journal, cancel and fallback.
 - 34 Node plus 8 Python tests, production build and Brave pressure/fallback pass. Additional multi-precinct and full physical device/performance regression remain outstanding.
 - Five requirements 019–023 move to partial. User-authorized development branch checkpoint; no main merge or Pages deployment permitted by full-release gate. Continue with Terragullet.
+
+## Revision 11 — Earth Eater (2026-12-17)
+
+- Clean development branch resumed at f3ceb6e52c2f8ed37cf7093c8cc2c78da4cb10d5. Nine research analogues implemented. Material stock/provenance tests, persistent target beds, staged geometry and biological index bound the Terragullet model.
+- 37 Node plus 8 Python checks, production build, two rendered Brave trials including improved sightline, and fallback pass. No full physical-device or multi-precinct regression certification. No new canon assets or approvals.
+- Five partial requirements 031–035 added. User authorized stage, commit and push of development checkpoint. Main and Pages remain gated by the original full-release requirements. Next: Spiremolt.

@@ -66,3 +66,8 @@
 
 - Vortenbray / 012: fictional pressure lattice, 18 chambers and 33 signed transfer links, bounded pulse, alternating input and eight-edge circulation, vertical isolation, 360 conserved model units, 10 m gallery. No claimed specimen geometry or real weather calibration.
 - 42 automated tests and two Brave journeys passed, including visible flows, changed chamber heights, exact reload and mobile-emulated console. Five original requirements become partial; all 200 remain tracked. Weather elevator and real specimen remain outstanding.
+
+## Revision 11 — Earth Eater (2026-12-17)
+
+- Terragullet / 019: independent finite substrate-processing analogue, three 80-unit feedstocks, hopper/intake/processor, six selected soil beds, retained residue, 240 conserved units, bounded germination-stage index and 12 m gallery with raised instrumentation. No inferred anatomical or chemical behavior.
+- 45 automated checks and Brave rendering/fallback journeys pass; visible soil deposition, germination, cancellation, exact reload, journal and mobile-emulated console confirmed. Five original requirements 031–035 become partial; 036 remains outstanding. All 200 IDs retained.

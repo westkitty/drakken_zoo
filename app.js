@@ -4,6 +4,7 @@ import {createWaterLab} from './water-lab.js';
 import {createSonarLab} from './sonar-lab.js';
 import {createForestLab} from './forest-lab.js';
 import {createGeologyLab} from './geology-lab.js';
+import {createSubstrateLab} from './substrate-lab.js';
 import {createPressureLab} from './pressure-lab.js';
 import {createCloudLab} from './cloud-lab.js';
 import {createResonanceLab} from './resonance-lab.js';
@@ -11,7 +12,7 @@ const $=id=>document.getElementById(id);
 const qaMode=new URLSearchParams(location.search).get('qa')==='1';
 let storage;try{storage=localStorage}catch{storage={getItem:()=>null,setItem:()=>{throw Error('storage unavailable')}}}
 let state=readSave(storage),result=solve(state.network),visible=[...result.powered],before=null,transition=null,world=null,renderFailure=false,entered=false,zoom=false;
-let witnessData=null,waterLab=null,sonarLab=null,forestLab=null,geoLab=null,resLab=null,cloudLab=null,airLab=null;
+let witnessData=null,waterLab=null,sonarLab=null,forestLab=null,geoLab=null,resLab=null,cloudLab=null,airLab=null,earthLab=null;
 let player=createPlayer(),input=new InputState(),tour=[],tourTarget=null,last=0,stepCarry=0,noticeUntil=0,selectedSite=null,uiClock=0,lastLocation='',audio=null,hum=null,gain=null;
 const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
 const calm=()=>state.prefs.calm||motionMedia.matches;
@@ -43,19 +44,19 @@ $('mapBtn').onclick=()=>{renderMap();openPanel('mapPanel')};
 $('settingsBtn').onclick=()=>{applyPrefs();openPanel('settingsPanel')};
 $('journalBtn').onclick=()=>{renderJournal();openPanel('journalPanel')};
 $('fallbackMap').onclick=$('mapBtn').onclick;$('fallbackLab').onclick=()=>openLab();
-$('recoverBtn').onclick=()=>{$('witness').hidden=true;waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();player=createPlayer();input.clear();tour=[];tourTarget=null;focusWorld();notify('Returned to arrival.');};
+$('recoverBtn').onclick=()=>{$('witness').hidden=true;waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();player=createPlayer();input.clear();tour=[];tourTarget=null;focusWorld();notify('Returned to arrival.');};
 $('zoomBtn').onclick=()=>{zoom=!zoom;$('zoomBtn').setAttribute('aria-pressed',String(zoom));$('zoomBtn').textContent=zoom?'Close binoculars':'Binoculars';focusWorld();};
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('photoBtn').onclick=()=>{if(!world){notify('Photography requires the 3D renderer.');return;}try{const a=document.createElement('a');a.href=world.capture();a.download='draxis-observation-'+Date.now()+'.png';a.click();log('Photograph captured',siteNear(player.x,player.z)?.name||'Public avenue');}catch{notify('Photography could not be completed.')}};
 function renderJournal(){const box=$('journalList');box.replaceChildren();if(!state.journal.length){box.textContent='No observations recorded. Survey a precinct or record a research experiment.';return;}for(const item of [...state.journal].reverse()){const a=document.createElement('article'),h=document.createElement('b'),p=document.createElement('p'),t=document.createElement('small');h.textContent=item.title;p.textContent=item.note;t.textContent=item.date;a.append(h,p,t);box.append(a);}}
-$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure},null,2),'draxis-field-journal.json','application/json');
+$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure,substrate:state.substrate},null,2),'draxis-field-journal.json','application/json');
 function renderMap(){const px=x=>210+x*1.1,pz=z=>330+z*1.08;let svg='<svg viewBox="0 0 420 640" role="img" aria-label="Map of twelve paired observation precincts, arrival at bottom"><rect width="420" height="640" fill="#0e1d1e"/><path d="M210 45 V623" stroke="#879c90" stroke-width="26" fill="none"/><path d="M210 45 V623" stroke="#d0b67b" stroke-width="1.3" stroke-dasharray="9 8"/>';
- for(const s of SITES){const x=px(s.side*112),y=pz(s.z),color='#'+s.color.toString(16).padStart(6,'0');svg+='<path d="M210 '+y+' H'+x+'" stroke="#83938a" stroke-width="10"/><rect x="'+(x-61)+'" y="'+(y-32)+'" width="122" height="64" fill="'+color+'" fill-opacity=".25" stroke="'+color+'"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="#e5e6da" font-size="12">'+s.id+' / '+s.name.split(' ')[0]+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#b9c9c3" font-size="10">'+((['038','026','022','015','001','003','009','012'].includes(s.id))?'ACTIVE LAB':state.visits.includes(s.id)?'SURVEYED':'SURVEY ONLY')+'</text>';}
+ for(const s of SITES){const x=px(s.side*112),y=pz(s.z),color='#'+s.color.toString(16).padStart(6,'0');svg+='<path d="M210 '+y+' H'+x+'" stroke="#83938a" stroke-width="10"/><rect x="'+(x-61)+'" y="'+(y-32)+'" width="122" height="64" fill="'+color+'" fill-opacity=".25" stroke="'+color+'"/><text x="'+x+'" y="'+(y-5)+'" text-anchor="middle" fill="#e5e6da" font-size="12">'+s.id+' / '+s.name.split(' ')[0]+'</text><text x="'+x+'" y="'+(y+13)+'" text-anchor="middle" fill="#b9c9c3" font-size="10">'+((['038','026','022','015','001','003','009','012','019'].includes(s.id))?'ACTIVE LAB':state.visits.includes(s.id)?'SURVEYED':'SURVEY ONLY')+'</text>';}
  svg+='<circle cx="'+px(FLIGHT_PAD.x)+'" cy="'+pz(FLIGHT_PAD.z)+'" r="5" fill="#5aa9d6" stroke="#f1f3f8"/><text x="'+(px(FLIGHT_PAD.x)+11)+'" y="'+(pz(FLIGHT_PAD.z)-3)+'" fill="#c8ceda" font-size="11">FLIGHT PAD</text>';
  svg+='<circle cx="'+px(player.x)+'" cy="'+pz(player.z)+'" r="6" fill="#f6d992" stroke="#fff" stroke-width="2"/><text x="210" y="632" fill="#cbb783" text-anchor="middle" font-size="12">ARRIVAL</text></svg>';$('mapGraphic').innerHTML=svg;
- const list=$('mapSites');list.replaceChildren();for(const s of SITES){const b=document.createElement('button'),sm=document.createElement('small');b.textContent=s.id+' · '+s.name;sm.textContent=s.title+((['038','026','022','015','001','003','009','012'].includes(s.id))?' / active lab':'')+(state.visits.includes(s.id)?' / surveyed':'');b.append(sm);b.onclick=()=>startTour(s);list.append(b);}
+ const list=$('mapSites');list.replaceChildren();for(const s of SITES){const b=document.createElement('button'),sm=document.createElement('small');b.textContent=s.id+' · '+s.name;sm.textContent=s.title+((['038','026','022','015','001','003','009','012','019'].includes(s.id))?' / active lab':'')+(state.visits.includes(s.id)?' / surveyed':'');b.append(sm);b.onclick=()=>startTour(s);list.append(b);}
 }
-function startTour(s){waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();if($('mapPanel').open)$('mapPanel').close();if(!world){selectedSite=s;if(s.id==='038')openLab();else if(s.id==='026')waterLab.show();else if(s.id==='022')sonarLab.show();else if(s.id==='015')forestLab.show();else if(s.id==='001')geoLab.show();else if(s.id==='003')resLab.show();else if(s.id==='009')cloudLab.show();else if(s.id==='012')airLab.show();else openSurvey(s);return;}// A map-guided walk explicitly returns flight/jump to a valid ground route.
+function startTour(s){waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();if($('mapPanel').open)$('mapPanel').close();if(!world){selectedSite=s;if(s.id==='038')openLab();else if(s.id==='026')waterLab.show();else if(s.id==='022')sonarLab.show();else if(s.id==='015')forestLab.show();else if(s.id==='001')geoLab.show();else if(s.id==='003')resLab.show();else if(s.id==='009')cloudLab.show();else if(s.id==='012')airLab.show();else if(s.id==='019')earthLab.show();else openSurvey(s);return;}// A map-guided walk explicitly returns flight/jump to a valid ground route.
  if(player.flight||!player.grounded){
    const safe=world.canOccupy(player.x,floorHeight(player.x,player.z),player.z)?{x:player.x,z:player.z}:player.lastSafe;
    settlePlayer(player,safe.x,safe.z);
@@ -82,6 +83,7 @@ const SURVEY_NOTES={
  $('archiveSonar').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='022'));};
  $('archiveForest').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='015'));};
  $('archiveGeology').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='001'));};
+ $('archiveEarth').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='019'));};
  $('archiveAir').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='012'));};
  $('archiveCloud').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='009'));};
  $('archiveResonance').onclick=()=>{$('archivePanel').close();startTour(SITES.find(s=>s.id==='003'));};
@@ -89,7 +91,7 @@ $('surveyRecord').onclick=()=>{if(selectedSite)log(selectedSite.name,'Architectu
 function interact(){
  if(player.flight){player.landing=true;input.clear();notify('Descending to the public route. Move to cancel landing.');focusWorld();return;}
  if(world&&player.grounded&&padDistance(player)<4.5){if(launchPlayer(player)){tour=[];tourTarget=null;notify('Flight enabled. Look up + forward, or hold Space to climb. Ctrl / C descends.');focusWorld();}return;}
- const s=siteNear(player.x,player.z);if(s){visit(s);if(s.id==='038')openLab();else if(s.id==='026')waterLab.show();else if(s.id==='022')sonarLab.show();else if(s.id==='015')forestLab.show();else if(s.id==='001')geoLab.show();else if(s.id==='003')resLab.show();else if(s.id==='009')cloudLab.show();else if(s.id==='012')airLab.show();else openSurvey(s);}else{$('mapBtn').click();}}
+ const s=siteNear(player.x,player.z);if(s){visit(s);if(s.id==='038')openLab();else if(s.id==='026')waterLab.show();else if(s.id==='022')sonarLab.show();else if(s.id==='015')forestLab.show();else if(s.id==='001')geoLab.show();else if(s.id==='003')resLab.show();else if(s.id==='009')cloudLab.show();else if(s.id==='012')airLab.show();else if(s.id==='019')earthLab.show();else openSurvey(s);}else{$('mapBtn').click();}}
 $('interact').onclick=interact;
 for(let i=0;i<NAMES.length;i++){const o=document.createElement('option');o.value=i;o.textContent=NAMES[i];$('district').append(o);}
 function openLab(){renderLab();openPanel('labPanel');}
@@ -156,7 +158,7 @@ function moveTour(dx,dz){
 }
 const stopTour=()=>{tour=[];tourTarget=null;};
 function simulate(dt){
- updateNetwork(dt);waterLab?.update(dt);sonarLab?.update(dt);forestLab?.update(dt);geoLab?.update(dt);resLab?.update(dt);cloudLab?.update(dt);airLab?.update(dt);if(!entered||activePanel())return;
+ updateNetwork(dt);waterLab?.update(dt);sonarLab?.update(dt);forestLab?.update(dt);geoLab?.update(dt);resLab?.update(dt);cloudLab?.update(dt);airLab?.update(dt);earthLab?.update(dt);if(!entered||activePanel())return;
  if(tour.length){
    const w=tour[0],dx=w.x-player.x,dz=w.z-player.z,d=Math.hypot(dx,dz);
    if(d<.3){settlePlayer(player,w.x,w.z);tour.shift();if(!tour.length&&tourTarget){player.yaw=-tourTarget.side*Math.PI/2;player.pitch=tourTarget.id==='038'?-.13:tourTarget.id==='026'?-.12:tourTarget.id==='022'?-.20:tourTarget.id==='015'?-.18:tourTarget.id==='001'?-.36:tourTarget.id==='003'?-.24:.1;visit(tourTarget);notify('Arrived · '+tourTarget.name);tourTarget=null;}}
@@ -177,9 +179,9 @@ function locationUI(now){
  if(now-uiClock<100)return;uiClock=now;
  const s=siteNear(player.x,player.z),near=padDistance(player)<4.5;
  const label=player.flight?'Aerial survey':s?s.name:near?'Arrival flight pad':'Arrival and archive avenue';
- if(label!==lastLocation){const loc=$('location');loc.querySelector('b').textContent=label;loc.querySelector('span').textContent=player.flight?'Space climb / Ctrl or C descend · W follows view':s?s.title+' · '+(s.id==='038'?'Network analogue online':s.id==='026'?'Water-budget analogue online':s.id==='022'?'Sounding instrument online':s.id==='015'?'Ecology experiment online':s.id==='001'?'Geological test bed online':s.id==='003'?'Resonance instrument online':s.id==='009'?'Atmospheric instrument online':s.id==='012'?'Pressure instrument online':'Specimen unavailable'):near?'Step onto the illuminated pad to launch.':'Public survey paths / twelve precincts';
+ if(label!==lastLocation){const loc=$('location');loc.querySelector('b').textContent=label;loc.querySelector('span').textContent=player.flight?'Space climb / Ctrl or C descend · W follows view':s?s.title+' · '+(s.id==='038'?'Network analogue online':s.id==='026'?'Water-budget analogue online':s.id==='022'?'Sounding instrument online':s.id==='015'?'Ecology experiment online':s.id==='001'?'Geological test bed online':s.id==='003'?'Resonance instrument online':s.id==='009'?'Atmospheric instrument online':s.id==='012'?'Pressure instrument online':s.id==='019'?'Substrate instrument online':'Specimen unavailable'):near?'Step onto the illuminated pad to launch.':'Public survey paths / twelve precincts';
  $('contextText').textContent=player.flight?'Flight active':s?s.id+' · '+s.title:near?'Aerial survey / launch pad':'Explore the reserve';
- $('interact').textContent=player.flight?'Land here':s?s.id==='038'?'Open electrical lab':s.id==='026'?'Open water laboratory':s.id==='022'?'Open hydrographic lab':s.id==='015'?'Open ecology lab':s.id==='001'?'Open geology lab':s.id==='003'?'Open resonance lab':s.id==='009'?'Open atmospheric lab':s.id==='012'?'Open pressure lab':'Inspect precinct':near?'Activate flight pad':'Open map';lastLocation=label;}
+ $('interact').textContent=player.flight?'Land here':s?s.id==='038'?'Open electrical lab':s.id==='026'?'Open water laboratory':s.id==='022'?'Open hydrographic lab':s.id==='015'?'Open ecology lab':s.id==='001'?'Open geology lab':s.id==='003'?'Open resonance lab':s.id==='009'?'Open atmospheric lab':s.id==='012'?'Open pressure lab':s.id==='019'?'Open substrate lab':'Inspect precinct':near?'Activate flight pad':'Open map';lastLocation=label;}
  $('flightStatus').textContent=player.flight?'FLIGHT · '+Math.round(player.y)+' m altitude':player.grounded?(input.down('run')?'SPRINT':'WALK'):'AIR · '+(player.airJumps?'2/2 jumps':'1/2 jumps');
  $('coord').textContent=Math.round(player.x)+' E / '+Math.round(-player.z)+' N · meters';$('visits').textContent=state.visits.length+' / 12 bays surveyed';
  if(noticeUntil&&now>noticeUntil){$('notice').textContent='';noticeUntil=0;}
@@ -189,7 +191,7 @@ function frame(now){
  const delta=last?Math.min(.25,Math.max(0,(now-last)/1000)):0;last=now;stepCarry=Math.min(.25,stepCarry+delta);
  while(stepCarry+1e-9>=1/60){simulate(1/60);stepCarry-=1/60;}
  if(world){world.camera.position.set(player.x,MOVEMENT.eye+player.y,player.z);world.camera.rotation.set(player.pitch,player.yaw,0,'YXZ');const fov=zoom?26:67;if(world.camera.fov!==fov){world.camera.fov=fov;world.camera.updateProjectionMatrix();}world.render(now);
- if(qaMode){const r=world.renderer.info;canvas.dataset.waterGeometry=JSON.stringify(world.readWaterGeometry());canvas.dataset.sonarGeometry=JSON.stringify(world.readSonarGeometry());canvas.dataset.forestGeometry=JSON.stringify(world.readForestGeometry());canvas.dataset.geologyGeometry=JSON.stringify(world.readGeologyGeometry());canvas.dataset.resonanceGeometry=JSON.stringify(world.readResonanceGeometry());canvas.dataset.cloudGeometry=JSON.stringify(world.readCloudGeometry());canvas.dataset.pressureGeometry=JSON.stringify(world.readPressureGeometry());document.getElementById('world').dataset.player=JSON.stringify({...player,pointerLocked:document.pointerLockElement===canvas});if(now-uiClock>=100)document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}
+ if(qaMode){const r=world.renderer.info;canvas.dataset.waterGeometry=JSON.stringify(world.readWaterGeometry());canvas.dataset.sonarGeometry=JSON.stringify(world.readSonarGeometry());canvas.dataset.forestGeometry=JSON.stringify(world.readForestGeometry());canvas.dataset.geologyGeometry=JSON.stringify(world.readGeologyGeometry());canvas.dataset.resonanceGeometry=JSON.stringify(world.readResonanceGeometry());canvas.dataset.cloudGeometry=JSON.stringify(world.readCloudGeometry());canvas.dataset.pressureGeometry=JSON.stringify(world.readPressureGeometry());canvas.dataset.substrateGeometry=JSON.stringify(world.readSubstrateGeometry());document.getElementById('world').dataset.player=JSON.stringify({...player,pointerLocked:document.pointerLockElement===canvas});if(now-uiClock>=100)document.getElementById('world').dataset.render=JSON.stringify({calls:r.render.calls,triangles:r.render.triangles,geometries:r.memory.geometries,textures:r.memory.textures});}}
  locationUI(now);requestAnimationFrame(frame);
 }
 function textControl(target){return target instanceof Element&&!!target.closest('input,select,textarea,[contenteditable="true"]');}
@@ -236,44 +238,50 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();failRenderer()
 waterLab=createWaterLab({
  get:()=>state.water,save:next=>{state.water=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='026',
- faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();sonarLab?.hideWitness();input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.12;$('witness').hidden=true;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();sonarLab?.hideWitness();input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.12;$('witness').hidden=true;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 sonarLab=createSonarLab({
  get:()=>state.sonar,save:next=>{state.sonar=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='022',
- faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.20;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.20;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 forestLab=createForestLab({
  get:()=>state.forest,save:next=>{state.forest=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='015',
- faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();geoLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.18;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();geoLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.18;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 geoLab=createGeologyLab({
  get:()=>state.geology,save:next=>{state.geology=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='001',
- faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.36;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=-.36;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 resLab=createResonanceLab({
  get:()=>state.resonance,save:next=>{state.resonance=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='003',
- faceGallery:()=>{cloudLab?.hideWitness();airLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.24;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.24;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 cloudLab=createCloudLab({
  get:()=>state.cloud,save:next=>{state.cloud=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x<=-47&&siteNear(player.x,player.z)?.id==='009',
- faceGallery:()=>{airLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=.08;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{airLab?.hideWitness();earthLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=Math.PI/2;player.pitch=.08;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
 airLab=createPressureLab({
  get:()=>state.pressure,save:next=>{state.pressure=next;persist();},getWorld:()=>world,openPanel,
  canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='012',
- faceGallery:()=>{cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=.03;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ faceGallery:()=>{earthLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=.03;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
  calm,notify,record:log
 });
-try{const module=await import('./world.js');world=module.createWorld(canvas);world.network(result,visible);waterLab.syncGeometry();sonarLab.syncGeometry();forestLab.syncGeometry();geoLab.syncGeometry();resLab.syncGeometry();cloudLab.syncGeometry();airLab.syncGeometry();window.addEventListener('resize',()=>world?.resize());}catch(e){console.warn('3D initialization unavailable',e.message);failRenderer();}
+earthLab=createSubstrateLab({
+ get:()=>state.substrate,save:next=>{state.substrate=next;persist();},getWorld:()=>world,openPanel,
+ canWitness:()=>!!world&&player.grounded&&!player.flight&&player.x>=47&&siteNear(player.x,player.z)?.id==='019',
+ faceGallery:()=>{airLab?.hideWitness();cloudLab?.hideWitness();resLab?.hideWitness();geoLab?.hideWitness();forestLab?.hideWitness();waterLab?.hideWitness();sonarLab?.hideWitness();$('witness').hidden=true;input.clear();stopTour();player.vx=player.vz=0;player.yaw=-Math.PI/2;player.pitch=-.09;if(zoom){zoom=false;$('zoomBtn').textContent='Binoculars';$('zoomBtn').setAttribute('aria-pressed','false');}},
+ calm,notify,record:log
+});
+try{const module=await import('./world.js');world=module.createWorld(canvas);world.network(result,visible);waterLab.syncGeometry();sonarLab.syncGeometry();forestLab.syncGeometry();geoLab.syncGeometry();resLab.syncGeometry();cloudLab.syncGeometry();airLab.syncGeometry();earthLab.syncGeometry();window.addEventListener('resize',()=>world?.resize());}catch(e){console.warn('3D initialization unavailable',e.message);failRenderer();}
 applyPrefs();renderLab();locationUI(performance.now()+200);requestAnimationFrame(frame);
