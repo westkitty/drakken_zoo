@@ -13,12 +13,13 @@ function spine(u, t, out) {
 
 export function createGlacierthroatModel() {
   return residentModel('Glacierthroat', (k) => {
-    const cartilage = k.std(0xbfe4f5, { opacity: 0.82, rough: 0.25, metal: 0.05, emissive: 0x3f87b5, ei: 0.45 });
+    // Opaque with a cold inner glow: overlapping transparent segments read as stacked beads.
+    const cartilage = k.std(0xcbe9f7, { rough: 0.3, metal: 0.05, emissive: 0x5aa6d6, ei: 0.55 });
     const bone = k.std(0xf2f6f8, { rough: 0.45, metal: 0.05, emissive: 0x6a8fa8, ei: 0.15 });
     const sail = k.std(0xf4fbff, { opacity: 0.55, rough: 0.6, side: THREE.DoubleSide, emissive: 0x9fc9e6, ei: 0.3 });
     const throatGlow = k.glow(0xcff6ff, 0.9);
     const radius = (u) => 0.8 + 2.6 * Math.sin(Math.min(1, u * 1.05 + 0.06) * Math.PI) * (1 - 0.45 * u);
-    k.chain({ count: 34, geometry: new THREE.SphereGeometry(1, 12, 8), material: cartilage, path: spine, scale: (u) => v(radius(u), radius(u) * 0.9, BODY / 34 * 0.95) });
+    k.chain({ count: 64, geometry: new THREE.SphereGeometry(1, 16, 10), material: cartilage, path: spine, scale: (u) => v(radius(u), radius(u) * 0.9, BODY / 64 * 2.4) });
     k.chain({ count: 24, geometry: new THREE.ConeGeometry(0.3, 1.6, 4).translate(0, 0.8, 0), material: bone, path: (u, t, o) => spine(0.1 + u * 0.85, t, o),
       offset: (u) => v(0, radius(0.1 + u * 0.85) * 0.85, 0), scale: (u) => 0.8 + radius(0.1 + u * 0.85) * 0.4 });
     // Glowing throat: light rings pulsing down the underside of the neck.

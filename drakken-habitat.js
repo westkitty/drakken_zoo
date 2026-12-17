@@ -23,7 +23,7 @@ export const PLACEMENT={
  '032':{x:128,dz:0,y:34,scale:5,yaw:Math.PI/2},
  // Original residents are authored in metres and lie along the precinct (head toward -z).
  '003':{x:124,dz:0,y:16,scale:1,yaw:0},
- '009':{x:124,dz:0,y:16,scale:1.5,yaw:0},
+ '009':{x:116,dz:0,y:3,scale:1.6,yaw:0},
  '012':{x:125,dz:0,y:0,scale:1.15,yaw:0},
  '015':{x:124,dz:0,y:0,scale:1.25,yaw:0},
  '019':{x:124,dz:0,y:3,scale:1.2,yaw:0},

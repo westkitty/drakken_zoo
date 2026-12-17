@@ -3,7 +3,7 @@
 // boiling mist and serrated lightning that reroutes storms and raises oceans.
 import { THREE, residentModel, rng, v } from './kit.js';
 
-const LENGTH = 52, SEGMENTS = 40;
+const LENGTH = 52, SEGMENTS = 46;
 
 function spine(u, t, out) {
   return out.set(Math.sin(u * 7 - t * 0.55) * 5 * (0.3 + u), 9 + Math.sin(u * 5 - t * 0.4) * 3.5 + (1 - u) * 4, (u - 0.5) * LENGTH);
@@ -14,7 +14,7 @@ export function createCloudmawModel() {
     const mist = k.std(0xdde7ef, { rough: 1, metal: 0, emissive: 0x4f6c88, ei: 0.35, flat: true });
     const deep = k.std(0x8fa6bc, { rough: 1, metal: 0, emissive: 0x2d4560, ei: 0.3, flat: true });
     const horn = k.std(0xe9e3cf, { rough: 0.5, metal: 0.1 });
-    const radius = (u) => 0.9 + 3.6 * Math.sin(Math.min(1, u * 1.1 + 0.12) * Math.PI) * (1 - 0.5 * u);
+    const radius = (u) => 1.2 + 4.6 * Math.sin(Math.min(1, u * 1.1 + 0.12) * Math.PI) * (1 - 0.5 * u);
     const rand = rng(9009), jitter = Array.from({ length: SEGMENTS * 3 }, () => rand());
     const puff = new THREE.IcosahedronGeometry(1, 1);
     // Three interleaved billows per segment make the body read as boiling cloud.
@@ -25,6 +25,7 @@ export function createCloudmawModel() {
     }
     // Head: jaws with serrated teeth, swept horns, golden eyes.
     const head = new THREE.Group();
+    head.scale.setScalar(1.7);
     k.anatomy.add(head);
     const upper = k.mesh(new THREE.BoxGeometry(4.2, 2.2, 8), mist, head);
     upper.position.set(0, 0.9, -4);
