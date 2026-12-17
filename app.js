@@ -6,6 +6,8 @@ import {createForestLab} from './forest-lab.js';
 import {createGeologyLab} from './geology-lab.js';
 import {captureObservation,addObservation} from './research.js';
 import {createResearchUI} from './research-ui.js';
+import {createFieldUI} from './field-ui.js';
+import {photoSlot,recordPrint} from './photography.js';
 import {createGrammarLab} from './grammar-lab.js';
 import {createFrequencyLab} from './frequency-lab.js';
 import {createUrbanLab} from './urban-lab.js';
@@ -53,9 +55,12 @@ $('fallbackMap').onclick=$('mapBtn').onclick;$('fallbackLab').onclick=()=>openLa
 $('recoverBtn').onclick=()=>{$('witness').hidden=true;waterLab?.hideWitness();sonarLab?.hideWitness();forestLab?.hideWitness();geoLab?.hideWitness();resLab?.hideWitness();cloudLab?.hideWitness();airLab?.hideWitness();earthLab?.hideWitness();cityLab?.hideWitness();freqLab?.hideWitness();grammarLab?.hideWitness();player=createPlayer();input.clear();tour=[];tourTarget=null;focusWorld();notify('Returned to arrival.');};
 $('zoomBtn').onclick=()=>{zoom=!zoom;$('zoomBtn').setAttribute('aria-pressed',String(zoom));$('zoomBtn').textContent=zoom?'Close binoculars':'Binoculars';focusWorld();};
 function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('photoBtn').onclick=()=>{if(!world){notify('Photography requires the 3D renderer.');return;}try{const a=document.createElement('a');a.href=world.capture();a.download='draxis-observation-'+Date.now()+'.png';a.click();log('Photograph captured',siteNear(player.x,player.z)?.name||'Public avenue');}catch{notify('Photography could not be completed.')}};
+$('photoBtn').onclick=()=>{if(!world){notify('Photography requires the 3D renderer.');return;}try{const date=new Date().toISOString(),slot=photoSlot(siteNear(player.x,player.z),player.grounded&&!player.flight),previous=state.photos;const next=recordPrint(previous,slot,{image:world.capturePrint(),date,lighting:state.prefs.lighting});if(!next)throw Error('Invalid contact print');const a=document.createElement('a');a.href=world.capture();a.download='draxis-observation-'+Date.now()+'.png';a.click();state.photos=next;if(!saveState(storage,state)){state.photos=previous;notify('PNG requested; local gallery could not be saved.');return;}log('Photograph captured',slot==='avenue'?'Public avenue':SITES.find(s=>s.id===slot).name,date);}catch{notify('Photography could not be completed.')}};
 function renderJournal(){const box=$('journalList');box.replaceChildren();if(!state.journal.length){box.textContent='No observations recorded. Survey a precinct or record a research experiment.';return;}for(const item of [...state.journal].reverse()){const a=document.createElement('article'),h=document.createElement('b'),p=document.createElement('p'),t=document.createElement('small');h.textContent=item.title;p.textContent=item.note;t.textContent=item.date;a.append(h,p,t);box.append(a);}}
-$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure,substrate:state.substrate,urban:state.urban,frequency:state.frequency,grammar:state.grammar,research:state.research},null,2),'draxis-field-journal.json','application/json');
+$('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.visits,journal:state.journal,network:state.network,water:state.water,sonar:state.sonar,forest:state.forest,geology:state.geology,resonance:state.resonance,cloud:state.cloud,pressure:state.pressure,substrate:state.substrate,urban:state.urban,frequency:state.frequency,grammar:state.grammar,research:state.research,photoAssignments:Object.fromEntries(Object.entries(state.photos).map(([id,p])=>[id,{date:p.date,lighting:p.lighting}]))},null,2),'draxis-field-journal.json','application/json');
+const fieldUI=createFieldUI({get:()=>state,sites:SITES,route:startTour,openPanel});
+$('mapSpecimens').onclick=()=>{$('mapPanel').close();fieldUI.registry();};
+$('journalGallery').onclick=()=>{$('journalPanel').close();fieldUI.gallery();};
 const researchUI=createResearchUI({get:()=>state,save:next=>{state.research=next;persist();},sites:SITES,route:startTour,openPanel,download});
 function showResearch(){for(const id of ['mapPanel','journalPanel','archivePanel'])if($(id).open)$(id).close();researchUI.show();}
 $('researchBtn').onclick=showResearch;$('mapResearch').onclick=showResearch;$('journalResearch').onclick=showResearch;

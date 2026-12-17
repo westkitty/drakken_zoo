@@ -5,10 +5,10 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 | Status | Count |
 | --- | ---: |
 | BLOCKED BY ASSET AVAILABILITY | 61 |
-| PARTIALLY IMPLEMENTED | 87 |
-| NOT IMPLEMENTED | 44 |
+| PARTIALLY IMPLEMENTED | 89 |
+| NOT IMPLEMENTED | 41 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
-| IMPLEMENTED AND VERIFIED | 5 |
+| IMPLEMENTED AND VERIFIED | 6 |
 
 See [EVIDENCE.md](EVIDENCE.md) for the limits of each verified result. No full-release status is implied. The ledger script is deterministic and must be updated when features change.
 
@@ -37,3 +37,5 @@ Last Frequency candidate: 061–065 are partial independent implementations: sel
 Grammar of Surrender candidate: 067–072 have partial independent controlled-vocabulary implementations, faithful versus institutional interpretation, explicit intent mutation, guard rejection, silent isolation, three physical gate actuators, paired readings and a 14 m gallery. No actual spoken-language comprehension, full silent chamber or living specimen. All twelve precincts contain independent laboratories, not completed habitats.
 
 Research passport candidate: 135, 138 and 158 become partial independent features; 144 ordered bookmarked routes is implemented and verified. 160, 176 and 199 gain thematic circuits, next-unfinished guidance, typed two-observation comparisons and field atlas export. All twelve models are connected through recorded evidence, not through fabricated physical cross-model coupling or living specimen access.
+
+Specimen qualification and field photography candidate: 193 is implemented and verified against the structural register; 087, 137, 141 and 194 remain partial. Genesis nodes are separated but the exhibition is not implemented. Private reference candidates have metadata/file-header evidence only; zero living models qualified. All twelve existing precincts are independent architectural research analogues.

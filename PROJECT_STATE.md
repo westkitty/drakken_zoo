@@ -74,3 +74,7 @@ Twelve independent research laboratories are operational in the development bran
 ## Research passport candidate
 
 All twelve independent precinct instruments now feed one structured field record. Three thematic repeat-measurement circuits, ordered saved bookmarks, per-instrument latest two observations with same-metric deltas, physical visit separation, map and journal links, next-unfinished guided movement and JSON export are operational. Verified actual fallback capture from all twelve and rendered navigation/recording across two precincts. This connects the experience and its evidence—not the fictional model dynamics or living specimens. Main and Pages remain unchanged. Next: complete remaining independent functionality, cross-precinct route/performance regression and qualified specimen-asset audit.
+
+## Specimen qualification and field photography candidate
+
+The expanded 58-strain archive is searchable with eight family filters and distinct genesis nodes. Twelve existing research routes connect to the register; qualification status remains fail-closed. The local field gallery retains the latest architecture-only contact print for each precinct and the public avenue, tracks twelve photo assignments, and preserves records on reload. No published private art, approved specimen models, or canon changes. Development branch only; main and Pages remain unchanged. See EVIDENCE.md and docs/SPECIMEN_QUALIFICATION.md for verification and limitations.

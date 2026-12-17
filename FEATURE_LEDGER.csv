@@ -85,7 +85,7 @@ id,requirement,status,evidence_or_limit
 084,Capture methodology museum,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 085,Portable binoculars,IMPLEMENTED BUT NOT FULLY VERIFIED,FOV magnification control implemented; not separately browser-tested
 086,Anatomical scanner,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-087,Persistent photography,PARTIALLY IMPLEMENTED,"PNG download and journal record, no persistent image gallery"
+087,Persistent photography,PARTIALLY IMPLEMENTED,Full PNG download requested and bounded latest per-precinct architectural JPEG contact prints persist through reload; original full-resolution gallery storage not implemented
 088,Environmental samples,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 089,3D anatomical exhibits,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 090,Persistent journal,IMPLEMENTED AND VERIFIED,Record and reload journal in Brave
@@ -135,11 +135,11 @@ id,requirement,status,evidence_or_limit
 134,Discovery tracking,PARTIALLY IMPLEMENTED,"Precinct visits saved, not living specimen discovery"
 135,Visitor passport,PARTIALLY IMPLEMENTED,Local research passport tracks all twelve instrument observations and separate physical gallery visits; living specimen and visitor identity absent
 136,Rare encounter collection,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-137,Photo assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+137,Photo assignments,PARTIALLY IMPLEMENTED,Twelve actual architectural location-based photography assignments and progress; no living specimen or behavior photography objectives
 138,Scientific assignments,PARTIALLY IMPLEMENTED,"Three thematic four-precinct research circuits with explicit repeat-measurement objectives, progress and same-metric comparisons; no living specimen assignments"
 139,Morphology comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance, moisture, pressure, substrate, urban, signal and grammar decks; additional perspectives pending"
-141,Personal gallery,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
+141,Personal gallery,PARTIALLY IMPLEMENTED,"Local contact-print gallery with twelve precinct slots and one avenue slot, download and return routes; only latest image per slot, no multi-image album"
 142,Achievements,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 143,Demonstration timetable,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 144,Bookmarked routes,IMPLEMENTED AND VERIFIED,"Ordered persistent bookmarked precinct route: add, remove, reorder, follow next unfinished stop, reload and export verified in Brave"
@@ -191,8 +191,8 @@ id,requirement,status,evidence_or_limit
 190,Safe proximity,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 191,Distant event discovery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 192,Specimen acknowledgment,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-193,58-strain register,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-194,Expandable specimen data,PARTIALLY IMPLEMENTED,Structured 12-site catalog and separated world/simulation; complete specimen schema pending
+193,58-strain register,IMPLEMENTED AND VERIFIED,All 58 published operating names grouped into eight expanded archive families; two origin nodes separate; searchable filters and evidence detail verified in Brave; no canon or specimen approval implied
+194,Expandable specimen data,PARTIALLY IMPLEMENTED,"Expandable source-based 58-name identity and family register, precinct route and explicit reference/model qualification boundary; full specimen morphology, behavior and provenance schema pending"
 195,Reference art gallery,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 196,Visual continuity comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 197,Ancient/modern exhibition,NOT IMPLEMENTED,Not in current release scope; remains mandatory.

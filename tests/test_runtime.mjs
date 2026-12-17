@@ -384,3 +384,22 @@ test('Research storage sanitizes malformed records and preserves previous labora
  const good={date:'2026-12-17T12:00:00.000Z',context:'Burst 1',values:[7,12,7]},bad={...good,values:[99,12,7]};
  const s=sanitizeResearch({version:1,route:'bad',bookmarks:['032','032','unknown','045'],records:{'032':[bad,good,{...good,date:'not-a-date'}],unknown:[good],'045':[good]}});assert.equal(s.route,'all');assert.deepEqual(s.bookmarks,['032','045']);assert.deepEqual(s.records,{'032':[good]});migrated.research=s;assert.deepEqual(readSave({getItem:()=>JSON.stringify(migrated)}).research,s);
 });
+
+import {SPECIMENS,GENESIS,FAMILIES,filterSpecimens,qualification} from '../specimens.js';
+import {PHOTO_SLOTS,PHOTO_LIMIT,recordPrint,sanitizePhotos,photoSlot} from '../photography.js';
+test('expanded source register has 58 unique operating strains, eight families and two distinct genesis nodes',()=>{
+ assert.equal(SPECIMENS.length,58);assert.equal(new Set(SPECIMENS.map(s=>s.name)).size,58);assert.equal(FAMILIES.length,8);assert.equal(GENESIS.length,2);
+ assert.equal(filterSpecimens('', '',true).length,12);assert.equal(filterSpecimens('lexiclast')[0].siteId,'045');assert.equal(filterSpecimens('','Fluxborne').length,8);
+ assert.equal(SPECIMENS.filter(s=>s.reference==='header-checked').length,3);assert.equal(SPECIMENS.filter(s=>s.reference==='metadata-located').length,9);assert(SPECIMENS.every(s=>!qualification(s).eligible));
+ assert.equal(qualification({pixelsReviewed:true,approvedVisual:true,approvedModel:true,publicReleaseApproved:true}).eligible,false);
+});
+test('contact prints are bounded, scoped, migratable and reject malformed records',()=>{
+ const img='data:image/jpeg;base64,/9j/AA==',date='2026-12-17T12:00:00.000Z',record={image:img,date,lighting:'day'};
+ assert.equal(PHOTO_SLOTS.length,13);assert.deepEqual(sanitizePhotos(null),{});
+ assert.equal(photoSlot({id:'045'},true),'045');assert.equal(photoSlot({id:'045'},false),'avenue');assert.equal(photoSlot(null,true),'avenue');
+ assert.equal(recordPrint({},'intruder',record),null);assert.equal(recordPrint({},'001',{...record,image:'data:image/svg+xml;base64,AAAA'}),null);
+ assert.equal(recordPrint({},'001',{...record,image:'data:image/jpeg;base64,/9j/'+'A'.repeat(PHOTO_LIMIT)}),null);
+ assert.equal(recordPrint({},'001',{...record,date:'invalid'}),null);
+ let photos=recordPrint({},'001',record);photos=recordPrint(photos,'045',{...record,lighting:'night'});photos=recordPrint(photos,'001',{...record,lighting:'night'});
+ assert.equal(Object.keys(photos).length,2);assert.equal(photos['001'].lighting,'night');assert.deepEqual(sanitizePhotos({...photos,unknown:record}),photos);
+});

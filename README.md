@@ -2,7 +2,7 @@
 
 An exploratory Starsilk containment reserve, by Stinky Weasel Productions. Walk a connected institutional research circuit and investigate a working electrical-distribution analogue in the Obedient City. The reserve premise is hypothetical; it does not establish canonical capture history.
 
-**Current release scope: infrastructure survey and Gridsaint electrical analogue.** The 12 observation precincts have navigable public routes and distinct infrastructure, not completed creature habitats. Living specimen depictions and actual specimen-specific behavior are withheld until visual source qualification is established.
+**Development branch scope: twelve independent research analogues, research passport, strain register and field photography.** The default-branch Pages release is separate and unchanged. The 12 observation precincts have navigable public routes and distinct infrastructure, not completed creature habitats. Living specimen depictions and actual specimen-specific behavior are withheld until visual source qualification is established.
 
 ## Visit
 
@@ -12,7 +12,7 @@ Expected Pages URL: https://westkitty.github.io/drakken_zoo/ (deployment must be
 - The illuminated flight pad is just ahead and to the right of arrival. Step onto it to launch. W/S follow the camera pitch; Space climbs, Ctrl/C descends, Shift accelerates flight. Descend to the public route to land, or use F/Enter or Land here. Return to arrival always recovers normal walking. Flight is bounded to public survey airspace.
 - Select a precinct on the map for a continuous guided walk. Any movement input takes control back.
 - Visit Gridsaint, walk up the elevated survey approach, and open the electrical laboratory. Alter demand and supply, prioritize a district, change the feeder, compare network states and record observations.
-- Use the journal, binoculars, photography and preferences. The journal, visits, settings and network configuration save locally; photographs download to the device.
+- Use the journal, binoculars, photography and preferences. The journal, visits, instrument states and settings save locally. Photograph requests the original PNG download and retains a bounded JPEG contact print in the field gallery.
 
 ## Develop
 
@@ -77,3 +77,9 @@ Visit Lexiclast via the map or archive. From its 14 m gallery, compose a stateme
 ## Research passport (development branch; not published on Pages)
 
 Open Research from the main controls, map or journal. Three thematic circuits span all twelve instruments: Material & continuity, Environmental consequence, and Access & interpretation. Each precinct asks a bounded comparison question. Use its actual Record button to retain a structured observation; a second distinct observation shows previous/current values and a same-metric delta. Gallery surveys are counted separately from fallback instrument evidence. Bookmark stops, reorder the personal route, guide to the first unfinished observation and export the passport as JSON. The record contains independent fictional model readings, not a unified physical model, specimen discovery or account-based identity.
+
+## Specimen qualification and field photography (development branch; not published on Pages)
+
+Open Map → Strain register to search 58 operational names by expanded archive family, name or precinct ID; select an identity to inspect the qualification boundary and route to one of the twelve existing research precincts. The Egg and Mother are listed separately as genesis nodes. Candidate evidence is not visual approval; zero living specimens are qualified.
+
+Use Photograph while standing at a precinct's observation route to retain its latest architectural contact print; the full PNG download is requested separately. Journal → Field gallery shows the twelve assignments and one public-avenue slot, supports local JPEG download and return-to-precinct routes. Contact prints are bounded and stored in the browser, not on a server. In renderer fallback no new photo can be captured. See [specimen qualification](docs/SPECIMEN_QUALIFICATION.md).
