@@ -71,3 +71,8 @@
 
 - Terragullet / 019: independent finite substrate-processing analogue, three 80-unit feedstocks, hopper/intake/processor, six selected soil beds, retained residue, 240 conserved units, bounded germination-stage index and 12 m gallery with raised instrumentation. No inferred anatomical or chemical behavior.
 - 45 automated checks and Brave rendering/fallback journeys pass; visible soil deposition, germination, cancellation, exact reload, journal and mobile-emulated console confirmed. Five original requirements 031–035 become partial; 036 remains outstanding. All 200 IDs retained.
+
+## Revision 12 — City That Outgrew Its People (2026-12-17)
+
+- Spiremolt / 039: independent urban transformation analogue, sixteen bounded lots, twenty-four passages, 240-unit ledger, varied growth distribution, retained husks, physical blockage and reachable-floor index, material-safe reclamation and upright 24 m gallery view. No canonical creature anatomy or real urban engineering assertion added.
+- 48 automated checks, two rendered Brave journeys and fallback pass. Default demonstrated 21 → 45 built levels, 31 accessible and ten obstructed passages; reclamation restores all 45 without demolishing structures. Six original requirements 055–060 become partial; all 200 IDs retained.

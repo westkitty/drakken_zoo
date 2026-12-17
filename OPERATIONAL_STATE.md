@@ -69,3 +69,9 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - Clean development branch resumed at f3ceb6e52c2f8ed37cf7093c8cc2c78da4cb10d5. Nine research analogues implemented. Material stock/provenance tests, persistent target beds, staged geometry and biological index bound the Terragullet model.
 - 37 Node plus 8 Python checks, production build, two rendered Brave trials including improved sightline, and fallback pass. No full physical-device or multi-precinct regression certification. No new canon assets or approvals.
 - Five partial requirements 031–035 added. User authorized stage, commit and push of development checkpoint. Main and Pages remain gated by the original full-release requirements. Next: Spiremolt.
+
+## Revision 12 — City That Outgrew Its People (2026-12-17)
+
+- Resumed clean development branch at 5b1a37794221740c16ba5e45ae08512936417164. Ten operational independent analogues. Spiremolt adds deterministic finite city growth, graph access, material-conserving husk collection/reclamation, physical skyline and 24 m gallery.
+- 40 Node plus 8 Python tests, final production/syntax, WebGL and fallback journeys pass. Actual screenshot inspected after sightline correction; exact rollback, reload, journal and mobile-emulated fit. Full physical-device/performance and multi-precinct regression outstanding.
+- Six partial requirements 055–060 added; owner explicitly authorized development branch checkpoint stage, commit and push. Full 200-requirement release gate unchanged. Next: Lyriboris research analogue.

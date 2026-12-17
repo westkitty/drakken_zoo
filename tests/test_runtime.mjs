@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {SITES,NAMES,initialNetwork,sanitizeNetwork,solve,routeTo,defaultSave,readSave,saveState,canWalk,siteNear,tourWaypoints,floorHeight} from '../simulation.js';
 test('12 unique catalog sites, 6 pairs, connected public paths',()=>{
  assert.equal(SITES.length,12);assert.equal(new Set(SITES.map(s=>s.id)).size,12);
- for(const s of SITES){assert.equal(siteNear(s.side*54,s.z),s);for(let x=0;x<=60;x++)assert(canWalk(x*s.side,s.z));assert(!canWalk(61*s.side,s.z));for(let z=-263;z<=274;z++)assert(canWalk(0,z));assert.deepEqual(tourWaypoints(0,0,s).at(-1),{x:s.side*(["001","003"].includes(s.id)?58:54),z:s.z});}
+ for(const s of SITES){assert.equal(siteNear(s.side*54,s.z),s);for(let x=0;x<=60;x++)assert(canWalk(x*s.side,s.z));assert(!canWalk(61*s.side,s.z));for(let z=-263;z<=274;z++)assert(canWalk(0,z));assert.deepEqual(tourWaypoints(0,0,s).at(-1),{x:s.side*(["001","003","039"].includes(s.id)?58:54),z:s.z});}
  assert(!canWalk(30,0));assert(!canWalk(0,275));
 });
 test('both feeder graphs are connected trees and change topology',()=>{
@@ -98,7 +98,7 @@ test('closed gate, thaw saturation, priority and malformed or legacy saves',()=>
  assert.deepEqual(saved.water,b);assert.deepEqual(saved.visits,raw.visits);assert.deepEqual(saved.journal,raw.journal);assert.equal(saved.network.capacity,36);
 });
 test('Glacierthroat raised deck remains a continuous public support, independent of civic deck',()=>{
- assert.equal(floorHeight(19,42),0);assert.equal(floorHeight(47,42),8);assert.equal(floorHeight(54,42),8);assert.equal(floorHeight(54,126),0);
+ assert.equal(floorHeight(19,42),0);assert.equal(floorHeight(47,42),8);assert.equal(floorHeight(54,42),8);assert.equal(floorHeight(54,126),24);
  for(let x=20;x<=47;x++)assert(floorHeight(x,42)>=floorHeight(x-1,42));
  const p=createPlayer(0,42,-Math.PI/2);tick(p,{forward:true},330);assert(p.x>50&&p.x<=60&&p.y===8&&p.grounded);
 });
@@ -276,4 +276,34 @@ test('Substrate legacy save migration, malformed data and raised gallery are bou
  for(const k of ['pressure','cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);
  assert.deepEqual(v.substrate,initialSubstrate());v.substrate=simulateSubstrate(initialSubstrate()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).substrate,v.substrate);
  assert.deepEqual(sanitizeSubstrate({...v.substrate,feed:[240]}).feed,initialSubstrate().feed);assert.deepEqual(sanitizeSubstrate({...initialSubstrate(),feed:[81,79,80]}).feed,initialSubstrate().feed);assert(substrateRest(v.substrate).processor.every(x=>x===0));assert.equal(floorHeight(54,-42),12);
+});
+
+import {URBAN,LOTS,PASSAGES,initialUrban,sanitizeUrban,urbanSummary,urbanRest,simulateUrban,reclaimUrban} from '../urban.js';
+test('Spiremolt: skyline growth, accessible floors, passage husks and material-preserving reclamation',()=>{
+ const b=initialUrban(),a=simulateUrban(b),q=urbanSummary(a.next);
+ assert.equal(LOTS.length,16);assert.equal(PASSAGES.length,24);assert.equal(urbanSummary(b).levels,21);
+ assert.equal(q.total,240);assert.equal(q.levels,45);assert.equal(q.blocked,10);assert.equal(q.connected,13);assert.equal(q.accessible,31);assert(q.accessible<q.levels);
+ assert.equal(a.next.last.built,24);assert.equal(a.next.reserve,b.reserve-72);assert.deepEqual(simulateUrban(b),a);
+ const managed=simulateUrban({...b,collect:true}).next,m=urbanSummary(managed);assert.deepEqual(managed.levels,a.next.levels);assert.equal(m.connected,16);assert.equal(m.accessible,m.levels);assert.equal(managed.collected,24);
+ const fixed=reclaimUrban(a.next),f=urbanSummary(fixed);assert.deepEqual(fixed.levels,a.next.levels);assert.equal(f.blocked,0);assert.equal(f.accessible,q.levels);assert.equal(fixed.collected,24);assert.equal(f.total,240);
+ const distributed=simulateUrban({...b,mode:1}).next;assert.notDeepEqual(distributed.levels,a.next.levels);
+});
+test('Urban lattice maintains every material unit, bounded geometry, and independent reachability for all controls',()=>{
+ for(let target=0;target<16;target++)for(let mode=0;mode<3;mode++)for(let intensity=1;intensity<=3;intensity++)for(const collect of [false,true]){
+  let s={...initialUrban(),target,mode,intensity,collect};
+  for(let run=0;run<3;run++){const r=simulateUrban(s);assert.equal(r.frames.length,URBAN.steps);
+   for(const f of r.frames){const q=urbanSummary(f);assert.equal(q.total,240);assert(f.levels.every(x=>Number.isInteger(x)&&x>=1&&x<=7));assert(f.husk.every(x=>Number.isInteger(x)&&x>=0));assert(f.reserve>=0);assert(q.accessible<=q.levels);assert(q.connected>=2&&q.connected<=16);
+    // Independently flood-fill from the two entrances until no new lot is reachable.
+    const seen=new Set([4,8]);let changed=true;while(changed){changed=false;PASSAGES.forEach(([a,b],i)=>{if(f.husk[i]>=2)return;if(seen.has(a)&&!seen.has(b)){seen.add(b);changed=true;}else if(seen.has(b)&&!seen.has(a)){seen.add(a);changed=true;}});}
+    assert.deepEqual(q.reachable,LOTS.map((_,i)=>seen.has(i)));assert.equal(q.accessible,f.levels.reduce((n,v,i)=>n+(seen.has(i)?v:0),0));
+   }
+   assert.deepEqual(r.next,sanitizeUrban(r.next));assert.deepEqual(r.next.previous.levels,s.levels);s=r.next;
+  }
+  const fixed=reclaimUrban(s);assert.equal(urbanSummary(fixed).total,240);assert.equal(urbanSummary(fixed).connected,16);assert.deepEqual(fixed.levels,s.levels);
+ }
+});
+test('Urban save migration retains nine previous labs and rejects malformed inventory',()=>{
+ const old=defaultSave();delete old.urban;old.substrate=simulateSubstrate(initialSubstrate()).next;const v=readSave({getItem:()=>JSON.stringify(old)});
+ for(const k of ['substrate','pressure','cloud','resonance','geology','forest','sonar','water','network'])assert.deepEqual(v[k],old[k]);assert.deepEqual(v.urban,initialUrban());
+ v.urban=simulateUrban(initialUrban()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).urban,v.urban);assert.deepEqual(sanitizeUrban({...v.urban,reserve:10000}).levels,initialUrban().levels);assert.equal(urbanRest(v.urban).active,-1);assert.equal(floorHeight(54,126),24);
 });

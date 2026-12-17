@@ -58,3 +58,7 @@ Eight fully functioning independent laboratory analogues now exist in the develo
 ## Earth Eater candidate
 
 Nine independent research laboratories are operational in the development branch. Terragullet contributes a finite three-provenance material ledger, a three-stage processing line, six soil beds, persistent growth stages, retained residue, 12 m gallery and renderer-independent trial controls. No specimen geometry or real molecular chemistry added. The public Pages release remains unchanged. Next independent precinct: Spiremolt / The City That Outgrew Its People.
+
+## City That Outgrew Its People candidate
+
+Ten independent research laboratories are operational in the development branch. Spiremolt contributes a sixteen-lot persistent physical skyline, finite construction inventory, 24-link accessibility network, deposited husks, material-preserving reclaim and collection, before/current accessible-level comparison and 24 m elevated gallery. The public Pages release is unchanged. Next independent precinct: Lyriboris / The Last Frequency.

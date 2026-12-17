@@ -4,8 +4,8 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 
 | Status | Count |
 | --- | ---: |
-| BLOCKED BY ASSET AVAILABILITY | 78 |
-| PARTIALLY IMPLEMENTED | 67 |
+| BLOCKED BY ASSET AVAILABILITY | 72 |
+| PARTIALLY IMPLEMENTED | 73 |
 | NOT IMPLEMENTED | 48 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
 | IMPLEMENTED AND VERIFIED | 4 |
@@ -29,3 +29,5 @@ Ocean Above candidate: 013–015 and 018 receive eighteen moisture volumes, cont
 Thinking Atmosphere candidate: 019–023 are partial independent model implementations with pressure chambers, signed flow, alternating pulses, circulation and a vertical isolation gate. Exact encoded gusts, real vortex physics, weather elevator 024 and the living specimen remain outstanding.
 
 Earth Eater candidate: 031–035 are partial independent model implementations with conserved feed, hopper/intake/processor, retained residue, six soil beds and a germination index. Actual molecular chemistry, genuine specimen ingestion and processing anatomy 036 remain outstanding.
+
+City That Outgrew Its People candidate: 055–060 are partial independent implementations with bounded construction growth, finite material, physical husks and passage reachability, persistent skyline, 24 m raised observation gallery and before/current comparison. No actual specimen, living inhabitants or calibrated urban engineering model.

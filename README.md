@@ -61,3 +61,7 @@ Visit Vortenbray from the map or archive. From its 10 m gallery, operate an eigh
 ## Earth Eater (development branch; not published on Pages)
 
 Visit Terragullet from the map or archive. From the 12 m observation gallery, meter three finite feedstocks through staged hopper, intake and conversion apparatus. Choose mixture, rate, grade, moisture condition and one of six output beds. Product soil and retained residue preserve the 240-unit inventory and all three provenance stocks. Live chamber contents, persistent soil and bounded germination stages are visible on raised test-bed plinths. Record, cancel, reset and use the non-WebGL laboratory. No actual creature ingestion, molecular chemistry or biological simulation is claimed.
+
+## The City That Outgrew Its People (development branch; not published on Pages)
+
+Visit Spiremolt from the map or archive. From the 24 m gallery, allocate finite construction stock to sixteen lots by concentrated, distributed or peripheral growth. Each level transfers two units into the skyline and generates one husk unit; deposits obstruct passages at two units while collected material remains in the inventory. See cyan reachable and amber cut-off façades, physical barriers and before/current accessible levels. Collect existing deposits without removing towers, compare managed growth, record, cancel, reset and use the non-WebGL instrument. The model is an independent abstract analogue, not a specimen, population simulation or engineering forecast.
