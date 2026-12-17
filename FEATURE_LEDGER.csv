@@ -65,16 +65,16 @@ id,requirement,status,evidence_or_limit
 064,Harmonic dust,PARTIALLY IMPLEMENTED,"Four selectable harmonic dust levels, visible dust and bounded interference; not actual stellar matter"
 065,Signal recovery,PARTIALLY IMPLEMENTED,"Reference-phase compensation and known-interferer subtraction; paired readings, not real communications engineering"
 066,Orbital proximity,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-067,Spoken-language visualization,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-068,Vocabulary experiment,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-069,Semantic transformation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-070,Command interpretation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-071,Institutional communication,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-072,Silent chamber,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
+067,Spoken-language visualization,PARTIALLY IMPLEMENTED,"Visible staged three-token source statement, interpretation and output; no live spoken audio or natural-language analysis"
+068,Vocabulary experiment,PARTIALLY IMPLEMENTED,"Bounded four intents, three actions and three targets; three-token controlled vocabulary"
+069,Semantic transformation,PARTIALLY IMPLEMENTED,"Deterministic institutional transformation explicitly changes non-order intent to order; visible comparison, no actual linguistic power"
+070,Command interpretation,PARTIALLY IMPLEMENTED,"Isolated command evaluation, optional integrity guard and gate actuation; no real command system"
+071,Institutional communication,PARTIALLY IMPLEMENTED,"Selectable faithful reading versus institutional compression, provenance and journal; no canonical Administration semantics"
+072,Silent chamber,PARTIALLY IMPLEMENTED,Selectable silent chamber cuts delivery and renders isolation shutter; not a full walk-in chamber or actual acoustic isolation
 073,Arrival complex,PARTIALLY IMPLEMENTED,Monumental arrival portico; archival complex not complete
 074,Central research hub,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 075,Exterior observation loops,PARTIALLY IMPLEMENTED,Connected public axis and branches; full exterior loops pending
-076,Multilevel observation network,PARTIALLY IMPLEMENTED,Eleven raised observation decks; broader multilevel network incomplete
+076,Multilevel observation network,PARTIALLY IMPLEMENTED,Twelve raised observation decks; broader multilevel network incomplete
 077,Panoramic towers,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 078,Three-dimensional map,PARTIALLY IMPLEMENTED,"Interactive plan and guided walk, not 3D map"
 079,Reserve transit,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -94,7 +94,7 @@ id,requirement,status,evidence_or_limit
 093,Remote cameras,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 094,Behavior tagging,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 095,Contextual interactions,PARTIALLY IMPLEMENTED,Shared contextual inspect interface for surveys and lab
-096,Scientific demonstrations,PARTIALLY IMPLEMENTED,"Eleven isolated experiments: electrical distribution, freshwater availability, hydrographic measurement, replacement ecology, geology, resonance, moisture, pressure, substrate, urban growth and signal transmission"
+096,Scientific demonstrations,PARTIALLY IMPLEMENTED,"Twelve isolated experiments: electrical distribution, freshwater availability, hydrographic measurement, replacement ecology, geology, resonance, moisture, pressure, substrate, urban growth, signal transmission and controlled grammar"
 097,Activity schedules,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 098,Distinct behavior,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 099,Persistent awareness,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
@@ -138,7 +138,7 @@ id,requirement,status,evidence_or_limit
 137,Photo assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 138,Scientific assignments,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 139,Morphology comparison,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance, moisture, pressure, substrate, urban and signal decks; additional perspectives pending"
+140,Additional observation access,PARTIALLY IMPLEMENTED,"Raised civic, water, hydrographic, ecology, geology, resonance, moisture, pressure, substrate, urban, signal and grammar decks; additional perspectives pending"
 141,Personal gallery,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 142,Achievements,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 143,Demonstration timetable,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
@@ -152,19 +152,19 @@ id,requirement,status,evidence_or_limit
 151,Migraine Mode,PARTIALLY IMPLEMENTED,"Persistent calm mode, reduced exposure and sequencing; full migraine audit pending"
 152,Captions/sound descriptions,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 153,Adaptive quality,PARTIALLY IMPLEMENTED,"Manual DPR quality tiers, no automatic adaptation"
-154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, water, sonar, forest, geology, resonance, moisture, pressure, substrate, urban and signal state, preferences and journal persist; legacy save compatibility checked"
+154,Persistent state,IMPLEMENTED AND VERIFIED,"Network, water, sonar, forest, geology, resonance, moisture, pressure, substrate, urban, signal and grammar state, preferences and journal persist; legacy save compatibility checked"
 155,Cinematic photo mode,PARTIALLY IMPLEMENTED,"Screenshot download, no cinematic camera mode"
 156,Player recovery,IMPLEMENTED BUT NOT FULLY VERIFIED,Return-to-arrival control implemented; not separately browser-tested
 157,After-hours exploration,PARTIALLY IMPLEMENTED,After-hours lighting with saved preference; no altered specimen schedules
 158,Researcher mode,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 159,Containment operator simulation,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 160,Grand containment tour,PARTIALLY IMPLEMENTED,"Guided route selection, no authored complete tour"
-161,Miniature world laboratories,PARTIALLY IMPLEMENTED,"Eleven physical experimental test beds, including measured relief, persistent vegetation, basalt strata, coupled plates, moisture volumes, pressure chambers, substrate processing, urban growth and signal relays"
+161,Miniature world laboratories,PARTIALLY IMPLEMENTED,"Twelve physical experimental test beds, including measured relief, persistent vegetation, basalt strata, coupled plates, moisture volumes, pressure chambers, substrate processing, urban growth, signal relays and isolated grammar actuators"
 162,Planetary before/after archive,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 163,Transformation timelapse,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 164,Ecological consequence tracking,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 165,Material continuity,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
-166,Terraforming propagation,PARTIALLY IMPLEMENTED,"Electrical graph, conserved water, bounded ecology, mobile basalt, abstract coupled response, closed moisture transport, pressure redistribution, finite substrate conversion, urban growth/access and normalized signal transmission; broader terraforming propagation pending"
+166,Terraforming propagation,PARTIALLY IMPLEMENTED,"Electrical graph, conserved water, bounded ecology, mobile basalt, abstract coupled response, closed moisture transport, pressure redistribution, finite substrate conversion, urban growth/access, normalized signal transmission and controlled grammar-to-actuation; broader terraforming propagation pending"
 167,Controlled environmental reset,IMPLEMENTED BUT NOT FULLY VERIFIED,Isolated city reset implemented; not separately browser-tested
 168,Comparative terraforming lab,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 169,Anatomical function isolation,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
@@ -174,7 +174,7 @@ id,requirement,status,evidence_or_limit
 173,Observation comparison,IMPLEMENTED AND VERIFIED,Previous/current network observation comparison in Brave
 174,Historical reconstruction,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
 175,Live specimen timeline,BLOCKED BY ASSET AVAILABILITY,Full specimen-dependent capability needs qualified references/models and implementation; independent research analogue may still proceed.
-176,Hypothesis workbench,PARTIALLY IMPLEMENTED,Eleven experimental systems with bounded controls and measurable outcomes; broader hypothesis system pending
+176,Hypothesis workbench,PARTIALLY IMPLEMENTED,Twelve experimental systems with bounded controls and measurable outcomes; broader hypothesis system pending
 177,Public-information theatre,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 178,Propaganda/archival comparison,NOT IMPLEMENTED,Not in current release scope; remains mandatory.
 179,Public/restricted records,NOT IMPLEMENTED,Not in current release scope; remains mandatory.

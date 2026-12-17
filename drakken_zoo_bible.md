@@ -81,3 +81,8 @@
 
 - Lyriboris / 032: independent normalized signal apparatus, three spatial paths, three bands and three twelve-symbol bursts, four harmonic dust levels, reference compensation, physical wavefronts and correct/corrupt readback, 16 m gallery. No canonical creature anatomy, real RF or orbital model.
 - 51 automated checks and rendered/fallback Brave journeys pass. Default central relay changes from 7/12 to 12/12 correct with reference recovery. Five original requirements 061–065 become partial; 066 remains outstanding, all 200 IDs retained.
+
+## Revision 14 — Grammar of Surrender (2026-12-17)
+
+- Lexiclast / 045: independent controlled vocabulary (four intents, three actions and three isolated targets), faithful/institutional interpreter, explicit intent mutation, guard, silent isolation shutter, persistent physical gate actuators and 14 m gallery. No canonical organism, actual speech analysis or institutional semantics inferred.
+- 54 automated checks, two rendered Brave journeys, fallback and Group D guided route pass. Refusal rewritten as order opened Gate A; subsequent guard and silent trials preserved the previous gate configuration. Six original requirements 067–072 become partial; all 200 IDs retained. Twelve precincts contain research analogues; living habitats not yet implemented.

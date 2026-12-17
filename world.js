@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
 import {SITES,COORDS,NAMES,LINKS_A,LINKS_B} from './simulation.js';
 import {FLIGHT_PAD,makeCollisionQuery} from './locomotion.js';
+import {initialGrammar,grammarRest,TARGETS} from './grammar.js';
 import {FREQ,TRANSMITTER,RECEIVERS,initialFrequency,frequencyRest} from './frequency.js';
 import {URBAN,LOTS,PASSAGES,initialUrban,urbanRest,urbanSummary} from './urban.js';
 import {BED_POSITIONS,initialSubstrate,substrateRest} from './substrate.js';
@@ -119,7 +120,7 @@ export function createWorld(canvas){
  for(const side of [-1,1])for(let k=0;k<4;k++){box(side*(15+k*7),23,-271.5,3.4,46,1.8,dark);box(side*(15+k*7),43,-270.3,3.8,.38,.4,signal);}
  sign('CONTAINMENT SERVICES','PUBLIC LIMIT / NO SPECIMEN ACCESS',0,31,-272.7,0,24);
  for(const s of SITES){const yy=s.id==='038'?13.8:s.id==='026'?9.8:s.id==='022'?15.8:s.id==='015'?11.8:s.id==='001'?17.8:s.id==='003'?15.8:s.id==='009'?13.8:s.id==='012'?11.8:s.id==='019'?13.8:s.id==='039'?25.8:s.id==='032'?17.8:1.8;sign(s.id+' / '+s.name,'SURVEY ACCESS / SPECIMEN UNAVAILABLE',s.side*60.5,yy,s.z-9,-s.side*Math.PI/2,4.5);}
- for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:s.id==='019'?12:s.id==='039'?24:s.id==='032'?16:0;
+ for(const s of SITES){const side=s.side,z=s.z,cx=side*106,accent=mat(s.color,.6,.22),em=mat(s.color,.5,.2,s.color,.38),raised=s.id==='038'?12:s.id==='026'?8:s.id==='022'?14:s.id==='015'?10:s.id==='001'?16:s.id==='003'?14:s.id==='009'?12:s.id==='012'?10:s.id==='019'?12:s.id==='039'?24:s.id==='032'?16:s.id==='045'?14:0;
    if(raised){
      const h=raised,angle=side*Math.atan2(h,28);
      const ramp=mesh(boxGeo,road,side*33,h/2-.27,z);ramp.scale.set(Math.hypot(28,h),.55,26);ramp.rotation.z=angle;ramp.castShadow=true;ramp.receiveShadow=true;
@@ -150,7 +151,7 @@ export function createWorld(canvas){
      for(let k=0;k<4;k++){const o=mesh(new T.TorusGeometry(17,.6,6,40,Math.PI),accent,cx,0,z-24+k*16);o.rotation.y=0;}
    }else if(s.id==='039'){
      // Active urban model is constructed below.
-   }else if(s.family==='Special'&&s.id!=='032'){
+   }else if(s.family==='Special'&&!['032','045'].includes(s.id)){
      for(let i=0;i<5;i++){const ring=mesh(new T.TorusGeometry(13+i*2,.62,6,40),accent,cx+side*(i-2)*12,19,z);ring.rotation.y=Math.PI/2;}
      box(cx,4,z,60,8,10,black);for(let i=0;i<7;i++)box(cx+side*(i-3)*8,8.4,z,.45,.6,9,em);
    }
@@ -174,7 +175,7 @@ export function createWorld(canvas){
     // The bounded processing test bed below supplies the active infrastructure.
    }else if(s.id==='039'){
      // Active urban model is constructed below.
-   }else if(s.family==='Special'&&s.id!=='032'){
+   }else if(s.family==='Special'&&!['032','045'].includes(s.id)){
     for(let q=0;q<6;q++){const zz=z-25+q*10;cyl(side*133,7,zz,2.2,14,steel);cyl(side*133,14.6,zz,3.2,1.2,ceramic);box(side*123,14,zz,19,.6,.6,bronze);}
     box(cx,26,z,58,1.5,2,slate);for(let q=0;q<8;q++)box(cx+(q-3.5)*7,24,z,.4,4,.4,signal);
    }
@@ -190,11 +191,62 @@ export function createWorld(canvas){
    }else if(s.id==='032'){
      // Active isolated communications array is constructed below.
    }else if(s.id==='045'){
-     for(let q=0;q<9;q++){const zz=z-24+q*6;box(cx,10,zz,4,20,4.5,slate);box(cx-side*2.2,14,zz,.3,6,3.6,pale);for(let k=0;k<5;k++)box(cx-side*2.4,12+k*.8,zz,.12,.16,2.6,dark);}
+     // Active grammar instrument is constructed below.
    }
    for(const dz of [-33,33]){box(cx,4,z+dz,82,8,2,stone);box(cx,8.3,z+dz,82,.6,3,bronze)}
    box(side*147,5,z,2,10,68,dark);if(!raised){box(side*60.25,.75,z,.2,.17,26,bronze);box(side*60.25,1.45,z,.22,.2,26,pale);for(let k=-12;k<=12;k+=3)box(side*60.25,.7,z+k,.2,1.4,.2,bronze);}
  }
+ // Lexiclast: physically isolated staged interpretation and three model gate actuators.
+ const grammarGroup=new T.Group();scene.add(grammarGroup);
+ const grammarPending=new T.MeshBasicMaterial({color:0x4d5866}),grammarGood=new T.MeshBasicMaterial({color:0x89e1e4}),grammarAltered=new T.MeshBasicMaterial({color:0xf2bd70}),grammarMuted=new T.MeshBasicMaterial({color:0xb5a2d9}),grammarNeutral=new T.MeshBasicMaterial({color:0xd8ded7});
+ const grammarStations=[],grammarGates=[];
+ const grammarX=91,grammarY=22,grammarZ=[194,210,226];
+ function grammarBox(x,y,z,sx,sy,sz,m){const o=mesh(boxGeo,m,x,y,z,grammarGroup);o.scale.set(sx,sy,sz);return o;}
+ function grammarScreen(title,z){
+   grammarBox(grammarX+.65,grammarY,z,2.3,7.7,14.5,black);
+   grammarBox(grammarX+1.4,9.7,z,4.2,19.4,2.6,steel);
+   grammarBox(grammarX+.5,18.1,z,2.7,.34,14.6,bronze);
+   const c=document.createElement('canvas');c.width=768;c.height=384;const ctx=c.getContext('2d'),tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
+   const display=mesh(new T.PlaneGeometry(13.6,6.8),new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),grammarX-.54,grammarY,z,grammarGroup);display.rotation.y=-Math.PI/2;
+   const lamp=grammarBox(grammarX-.8,grammarY+4.15,z,.65,.45,9.1,grammarPending);
+   return {title,ctx,tex,display,lamp};
+ }
+ for(let i=0;i<3;i++)grammarStations.push(grammarScreen(['SOURCE STATEMENT','INSTITUTIONAL READING','DELIVERY / ACTUATOR'][i],grammarZ[i]));
+ function paintGrammar(st,lines,m){
+   const key=lines.join('|')+':'+m.color.getHex();if(st.display.userData.key===key)return;
+   st.display.userData.key=key;st.display.userData.lines=[...lines];st.lamp.material=m;
+   const c=st.ctx;c.fillStyle='#101922';c.fillRect(0,0,768,384);c.strokeStyle='#98836a';c.lineWidth=5;c.strokeRect(10,10,748,364);
+   c.fillStyle='#c5b58b';c.font='bold 32px sans-serif';c.textAlign='center';c.fillText(st.title,384,62);
+   c.fillStyle='#'+m.color.getHexString();for(let i=0;i<lines.length;i++){let size=i===0?58:40;c.font='bold '+size+'px sans-serif';while(c.measureText(lines[i]).width>700)c.font='bold '+(--size)+'px sans-serif';c.fillText(lines[i],384,136+i*77);}
+   st.tex.needsUpdate=true;
+ }
+ for(let i=0;i<3;i++){
+   const z=grammarZ[i],x=114;
+   grammarBox(x,7,z,5.2,14,14.4,black);grammarBox(x-2.9,8.3,z,.8,13.4,12.8,bronze);
+   grammarBox(x-3.35,8.3,z,.85,11.9,10.8,black);
+   const leaves=[grammarBox(x-3.9,8.3,z-2.55,.7,10.5,5.05,slate),grammarBox(x-3.9,8.3,z+2.55,.7,10.5,5.05,slate)];
+   const lamp=grammarBox(x-4,15.2,z,.65,.8,8.4,grammarPending);
+   sign(TARGETS[i].toUpperCase(),'ISOLATED ACTUATOR',x-4.15,1.7,z,-Math.PI/2,8);
+   grammarGates.push({z,leaves,lamp});
+ }
+ const grammarLinks=[];
+ for(let i=0;i<2;i++){const link=grammarBox(grammarX-1,grammarY-4.6,(grammarZ[i]+grammarZ[i+1])/2,.45,.45,16,grammarPending);grammarLinks.push(link);}
+ const grammarShutter=grammarBox(grammarX-1,grammarY-4.6,218,.9,3.3,1.05,grammarMuted);
+ const grammarPulse=mesh(sphereGeo,grammarGood,grammarX-1,grammarY-4.6,194,grammarGroup);grammarPulse.scale.setScalar(.72);
+ const grammarLabel=(v)=>v?[''+v[0],v[1]+' · '+v[2].toUpperCase()]:['NO DELIVERY'];
+ function setGrammar(f){
+   const m=f.measurement,st=f.stage,outcome=m.outcome==='SILENT'?grammarMuted:m.outcome==='REJECTED'?grammarAltered:m.outcome==='ACCEPTED'?grammarGood:grammarNeutral;
+   paintGrammar(grammarStations[0],st>=1?grammarLabel(m.source):['AWAITING','STATEMENT'],st>=1?grammarNeutral:grammarPending);
+   paintGrammar(grammarStations[1],st>=2?grammarLabel(m.rewritten):['AWAITING','INTERPRETATION'],st>=2?(m.altered?grammarAltered:grammarGood):grammarPending);
+   paintGrammar(grammarStations[2],st>=4?[m.outcome,m.delivered?m.delivered[1]+' · '+m.delivered[2].toUpperCase():'NO DELIVERY']:st>=3?grammarLabel(m.delivered):['AWAITING','DELIVERY'],st>=4?outcome:st>=3?(m.silent?grammarMuted:grammarNeutral):grammarPending);
+   grammarLinks[0].material=st>=2?grammarGood:grammarPending;grammarLinks[1].material=st>=3?(m.silent?grammarMuted:grammarGood):grammarPending;
+   grammarShutter.visible=st>=3&&m.silent;
+   grammarPulse.visible=f.active&&st<4;if(grammarPulse.visible){const z=st===1?194:st===2?194+16*f.progress:210+(m.silent?8:16)*f.progress;grammarPulse.position.set(grammarX-1,grammarY-4.6,z);grammarPulse.material=st===3&&m.silent?grammarMuted:grammarGood;}
+   for(let i=0;i<3;i++){const g=grammarGates[i],gap=f.gates[i]?5.3:2.55;g.leaves[0].position.z=g.z-gap;g.leaves[1].position.z=g.z+gap;g.lamp.material=f.gates[i]?grammarGood:grammarPending;}
+ }
+ function readGrammarGeometry(){return {screens:grammarStations.map(s=>s.display.userData.lines),lamps:grammarStations.map(s=>s.lamp.material.color.getHex()),gates:grammarGates.map(g=>Math.abs(g.leaves[1].position.z-g.z)>4),doorOffsets:grammarGates.map(g=>g.leaves[1].position.z-g.leaves[0].position.z),shutter:grammarShutter.visible,pulse:grammarPulse.visible?grammarPulse.position.toArray():null};}
+ sign('THE GRAMMAR OF SURRENDER','CONTROLLED VOCABULARY / ISOLATED GATES',66,23,187,-Math.PI/2,15);
+ setGrammar(grammarRest(initialGrammar()));
  // The Last Frequency: isolated directed relays, spatial rings, dust and actual receiver readback.
  const freqGroup=new T.Group();scene.add(freqGroup);
  const freqSource=new T.Vector3(TRANSMITTER.x,TRANSMITTER.y,TRANSMITTER.z),freqAxis=new T.Vector3(0,0,1),freqUp=new T.Vector3(0,1,0);
@@ -709,5 +761,5 @@ export function createWorld(canvas){
  hemi.intensity=night?1.55:2.12;sun.intensity=night?.65:3.3;renderer.toneMappingExposure=calm?.9:1.05;onMat.emissiveIntensity=calm?.45:night?1.55:.84;renderer.shadowMap.needsUpdate=true;}
  function network(s,visible){for(let i=0;i<12;i++)bulbs[i].material=visible[i]?onMat:offMat;for(const {a,b,line} of lineMeshes){line.visible=s.links.some(([c,d])=>a===c&&b===d||a===d&&b===c);line.material=visible.some(Boolean)?lineOn:lineOff;}}
  function quality(v){currentQuality=v;renderer.shadowMap.enabled=v!=='low';renderer.shadowMap.needsUpdate=true;resize()}
- resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,setFrequency,readFrequencyGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
+ resize();return {renderer,camera,scene,resize,quality,lighting,network,setWater,readWaterGeometry,measureStrip,setSonar,readSonarGeometry,setForest,readForestGeometry,setGeology,readGeologyGeometry,setResonance,readResonanceGeometry,setCloud,readCloudGeometry,setPressure,readPressureGeometry,setSubstrate,readSubstrateGeometry,setUrban,readUrbanGeometry,setFrequency,readFrequencyGeometry,setGrammar,readGrammarGeometry,canOccupy:makeCollisionQuery(collisionBoxes),render(t=performance.now()){animate(t);renderer.render(scene,camera)},capture(){renderer.render(scene,camera);return canvas.toDataURL('image/png')},dispose(){const geos=new Set(),ms=new Set(),textures=new Set();scene.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)geos.add(o.geometry);if(o.material)ms.add(o.material);});for(const m of ms){if(m.map)textures.add(m.map);m.dispose();}for(const t of textures)t.dispose();for(const g of geos)g.dispose();sun.shadow.map?.dispose();renderer.dispose();}};
 }

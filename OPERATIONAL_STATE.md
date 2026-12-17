@@ -81,3 +81,9 @@ Visual uplift: monumental architecture, differentiated inanimate apparatus acros
 - Resumed clean development branch at 59003f1582bea93830b6e13a3028149a754550fa. Eleven operational independent analogues. Lyriboris provides deterministic signed signal transmission, normalized interference, selectable reference recovery, physical readback, journal and 16 m gallery.
 - 43 Node plus 8 Python tests, build, WebGL and no-WebGL Brave journeys pass. Screenshot inspected; rollback, exact reload and mobile-emulated fit verified. Physical-device/performance and broad multi-precinct regression outstanding.
 - Five partial requirements 061–065 added. Owner authorized branch stage, commit and push. Full 200-requirement release gate unchanged. Next: Lexiclast.
+
+## Revision 14 — Grammar of Surrender (2026-12-17)
+
+- Resumed clean development branch at 9aa1cfe8319301b82df13c37f874617b5cdf99a7. All twelve precincts now have operational independent analogues. Lexiclast adds deterministic controlled grammar, visible interpretation, guard and silent shutter, physical isolated gate actuation, comparison, journal and 14 m gallery.
+- 46 Node plus 8 Python checks, build, two WebGL Brave runs including final sightline, no-WebGL fallback and Group D route pass; screenshot inspected, exact rollback/reload and mobile-emulated fit. Full physical-device/performance and other route groups require final regression.
+- Six partial requirements 067–072 added. Owner authorized branch stage, commit and push. Main/Pages remain gated; next work is cross-precinct integration and qualified asset/remaining-feature audit rather than another existing survey-only precinct.

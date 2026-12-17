@@ -335,3 +335,29 @@ test('Signal save migration retains ten previous labs and recomputes untrusted s
  const malformed={...v.frequency,last:{...v.frequency.last,rawCorrect:999,samples:[]}};assert.deepEqual(sanitizeFrequency(malformed).last,v.frequency.last);assert.equal(sanitizeFrequency({...v.frequency,last:{receiver:100}}).last,null);
  assert.equal(frequencyRest(v.frequency).received,12);assert.equal(frequencyRest(v.frequency).active,false);assert.equal(floorHeight(-54,210),16);
 });
+
+import {GRAMMAR,initialGrammar,sanitizeGrammar,interpretGrammar,grammarRest,simulateGrammar} from '../grammar.js';
+test('Lexiclast distinguishes source intent, interpretation and accepted command; guard and silence never actuate',()=>{
+ const start=initialGrammar(),first=simulateGrammar(start).next;
+ assert.deepEqual(first.last.source,['REFUSE','OPEN','Gate A']);assert.deepEqual(first.last.rewritten,['ORDER','OPEN','Gate A']);assert.equal(first.last.altered,1);assert.equal(first.last.outcome,'ACCEPTED');assert.deepEqual(first.gates,[true,false,false]);
+ const guarded=simulateGrammar({...first,audit:true,target:1}).next;assert.equal(guarded.last.outcome,'REJECTED');assert.deepEqual(guarded.gates,first.gates);assert.deepEqual(guarded.previous,first.last);
+ const silent=simulateGrammar({...guarded,audit:false,silent:true,intent:3,target:2}).next;assert.equal(silent.last.delivered,null);assert.equal(silent.last.outcome,'SILENT');assert.deepEqual(silent.gates,first.gates);
+ const faithful=simulateGrammar({...silent,silent:false,mode:0,action:1,intent:0}).next;assert.equal(faithful.last.outcome,'OBSERVED');assert.equal(faithful.last.altered,0);assert.deepEqual(faithful.gates,first.gates);
+ const close=simulateGrammar({...faithful,intent:3,target:0}).next;assert.equal(close.last.outcome,'ACCEPTED');assert(close.last.changedGate);assert.deepEqual(close.gates,[false,false,false]);
+});
+test('Grammar trials are deterministic and all 288 controls preserve isolated gate invariants, including all prior gate states',()=>{
+ for(let intent=0;intent<4;intent++)for(let action=0;action<3;action++)for(let target=0;target<3;target++)for(let mode=0;mode<2;mode++)for(const audit of [false,true])for(const silent of [false,true]){
+  const c={intent,action,target,mode,audit,silent},expected=silent?'SILENT':audit&&mode&&intent!==3?'REJECTED':mode||intent===3?'ACCEPTED':'OBSERVED';
+  for(let mask=0;mask<8;mask++){const before=[0,1,2].map(i=>!!(mask&(1<<i))),m=interpretGrammar(c,before);assert.equal(m.outcome,expected);assert.equal(m.altered,mode&&intent!==3?1:0);assert.equal(m.actuated,expected==='ACCEPTED');if(silent)assert.equal(m.delivered,null);
+   const after=[...before];if(expected==='ACCEPTED'&&action<2)after[target]=action===0;assert.deepEqual(m.after,after);assert.equal(m.changedGate,after[target]!==before[target]);assert.deepEqual(m,interpretGrammar(c,before));
+  }
+  const s={...initialGrammar(),...c},r=simulateGrammar(s);assert.equal(r.frames.length,GRAMMAR.steps);assert.deepEqual(r,simulateGrammar(s));for(const f of r.frames.slice(0,-1))assert.deepEqual(f.gates,s.gates);assert.deepEqual(r.frames.at(-1).gates,r.next.gates);
+ }
+});
+test('Grammar legacy migration retains eleven prior labs and recomputes untrusted gate snapshots',()=>{
+ const old=defaultSave();delete old.grammar;old.frequency=simulateFrequency(initialFrequency()).next;
+ const v=readSave({getItem:()=>JSON.stringify(old)});for(const k of ['network','water','sonar','forest','geology','resonance','cloud','pressure','substrate','urban','frequency'])assert.deepEqual(v[k],old[k]);assert.deepEqual(v.grammar,initialGrammar());
+ v.grammar=simulateGrammar(initialGrammar()).next;assert.deepEqual(readSave({getItem:()=>JSON.stringify(v)}).grammar,v.grammar);
+ const corrupt={...v.grammar,gates:[false,true,true],last:{...v.grammar.last,outcome:'SILENT',after:[false,true,true]}};assert.deepEqual(sanitizeGrammar(corrupt),v.grammar);assert.deepEqual(sanitizeGrammar({...v.grammar,last:{target:99}}).gates,[false,false,false]);assert.equal(grammarRest(v.grammar).stage,4);
+ assert.equal(floorHeight(19,210),0);assert.equal(floorHeight(47,210),14);assert.equal(floorHeight(54,210),14);
+});

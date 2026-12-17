@@ -69,3 +69,7 @@ Visit Spiremolt from the map or archive. From the 24 m gallery, allocate finite 
 ## The Last Frequency (development branch; not published on Pages)
 
 Visit Lyriboris from the map or archive. From the 16 m gallery, select one of three receiver paths, three normalized bands, three signed twelve-symbol bursts and four harmonic dust levels. Watch wavefront rings, the traveling pulse, dust and the physical correct/corrupt readback. The default central relay at medium dust receives seven of twelve symbols correctly; reference-phase recovery receives twelve. Compare completed measurements, record, cancel, reset or use the renderer-independent instrument. Fictional independent analogue, not real radio propagation, orbital proximity or a living specimen.
+
+## The Grammar of Surrender (development branch; not published on Pages)
+
+Visit Lexiclast via the map or archive. From its 14 m gallery, compose a statement from four intents, three actions and three isolated gate targets. The faithful interpreter preserves the source; the institutional compression rule rewrites non-order intent to ORDER. An integrity guard rejects an altered intent; the silent chamber blocks delivery. Three physical test gates change only on accepted commands, and saved before/current readings expose the difference between meaning and execution. Record, cancel, reset or run without WebGL. This is an independent symbolic apparatus, not actual language comprehension, an implementation of canonical institutional semantics, or a living specimen.

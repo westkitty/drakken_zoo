@@ -66,3 +66,7 @@ Ten independent research laboratories are operational in the development branch.
 ## Last Frequency candidate
 
 Eleven independent research laboratories are operational in the development branch. Lyriboris adds three relay paths, normalized bands, signed twelve-symbol transmission, selectable harmonic dust, reference recovery, physical receiver readback, paired trials, saved observations and a 16 m elevated gallery. No calibrated radio propagation, orbital proximity or specimen. Public Pages unchanged. Next independent precinct: Lexiclast / Grammar of Surrender.
+
+## Grammar of Surrender candidate
+
+Twelve independent research laboratories are operational in the development branch; every existing precinct has an isolated test bed, not a living specimen. Lexiclast contributes a controlled three-token grammar, faithful and institutional interpretation, explicit intent mutation, integrity rejection, silent interruption, three persistent physical gate actuators, paired trial measurements, journal and 14 m gallery. No actual speech processing, canonical institution semantics or specimen. Public Pages unchanged. Next: cross-precinct integration and qualified specimen-asset/remaining-feature audit, with the original 200-requirement release gate preserved.

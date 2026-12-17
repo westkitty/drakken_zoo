@@ -4,8 +4,8 @@ All 200 original numbered requirements are individually tracked in [FEATURE_LEDG
 
 | Status | Count |
 | --- | ---: |
-| BLOCKED BY ASSET AVAILABILITY | 67 |
-| PARTIALLY IMPLEMENTED | 78 |
+| BLOCKED BY ASSET AVAILABILITY | 61 |
+| PARTIALLY IMPLEMENTED | 84 |
 | NOT IMPLEMENTED | 48 |
 | IMPLEMENTED BUT NOT FULLY VERIFIED | 3 |
 | IMPLEMENTED AND VERIFIED | 4 |
@@ -33,3 +33,5 @@ Earth Eater candidate: 031–035 are partial independent model implementations w
 City That Outgrew Its People candidate: 055–060 are partial independent implementations with bounded construction growth, finite material, physical husks and passage reachability, persistent skyline, 24 m raised observation gallery and before/current comparison. No actual specimen, living inhabitants or calibrated urban engineering model.
 
 Last Frequency candidate: 061–065 are partial independent implementations: selectable relay paths and normalized bands, isolated signed transmissions, deterministic harmonic dust corruption and reference recovery, physical readback, 16 m gallery and paired trials. Orbital proximity 066, real RF physics and actual specimen remain outstanding.
+
+Grammar of Surrender candidate: 067–072 have partial independent controlled-vocabulary implementations, faithful versus institutional interpretation, explicit intent mutation, guard rejection, silent isolation, three physical gate actuators, paired readings and a 14 m gallery. No actual spoken-language comprehension, full silent chamber or living specimen. All twelve precincts contain independent laboratories, not completed habitats.
