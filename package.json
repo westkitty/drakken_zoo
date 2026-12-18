@@ -1,1 +1,1 @@
-{"name":"draxis-reserve","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/test_runtime.mjs","build":"python3 scripts/build.py"},"dependencies":{"three":"0.187.0"}}
+{"name":"draxis-reserve","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test tests/test_runtime.mjs tests/test_forge_field.mjs","build":"python3 scripts/build.py"},"dependencies":{"three":"0.187.0"}}

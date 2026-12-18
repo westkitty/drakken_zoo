@@ -18,4 +18,17 @@ vendor.mkdir(exist_ok=True)
 for name in ("three.module.js","three.core.js"):
     shutil.copyfile(root / "node_modules" / "three" / "build" / name, vendor / name)
 shutil.copyfile(root / "node_modules" / "three" / "LICENSE", vendor / "LICENSE")
+
+for name in ("forge-field.js", "forge-gallery.js"):
+    shutil.copyfile(root / name, target / name)
+for name in ("loaders/GLTFLoader.js", "utils/BufferGeometryUtils.js", "utils/SkeletonUtils.js"):
+    out = vendor / "forge-addons" / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    source = root / "node_modules" / "three" / "examples" / "jsm" / name
+    out.write_text(source.read_text().replace("from 'three';", "from '../../three.module.js';"))
+forge = target / "art" / "forge-gallery"
+forge.mkdir(parents=True)
+for name in ("framing-arch.glb", "rail-bay.glb", "service-rib.glb"):
+    shutil.copyfile(root / "art" / "forge-gallery" / name, forge / name)
+
 print("Public site built: dist-pages (only explicit runtime files)")

@@ -16,6 +16,7 @@ import {createSubstrateLab} from './substrate-lab.js';
 import {createPressureLab} from './pressure-lab.js';
 import {createCloudLab} from './cloud-lab.js';
 import {createResonanceLab} from './resonance-lab.js';
+import {createForgeFieldPanel} from './forge-field.js';
 const $=id=>document.getElementById(id);
 const qaMode=new URLSearchParams(location.search).get('qa')==='1';
 let qaWalk=null;
@@ -64,6 +65,11 @@ $('exportJournal').onclick=()=>download(JSON.stringify({version:1,visits:state.v
 const fieldUI=createFieldUI({get:()=>state,sites:SITES,route:startTour,openPanel});
 $('mapSpecimens').onclick=()=>{$('mapPanel').close();fieldUI.registry();};
 $('journalGallery').onclick=()=>{$('journalPanel').close();fieldUI.gallery();};
+const forgeField=createForgeFieldPanel({dialog:$('forgeFieldPanel'),list:$('forge-study-list'),openPanel,calm});
+$('forgeDeepwater').onclick=()=>forgeField.open(16);
+$('forgeCivic').onclick=()=>forgeField.open(11);
+$('fallbackForge').onclick=()=>forgeField.open(11);
+motionMedia.addEventListener?.('change',()=>forgeField.refresh());
 const researchUI=createResearchUI({get:()=>state,save:next=>{state.research=next;persist();},sites:SITES,route:startTour,openPanel,download});
 function showResearch(){for(const id of ['mapPanel','journalPanel','archivePanel'])if($(id).open)$(id).close();researchUI.show();}
 $('researchBtn').onclick=showResearch;$('mapResearch').onclick=showResearch;$('journalResearch').onclick=showResearch;

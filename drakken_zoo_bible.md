@@ -91,3 +91,11 @@
 
 - Twelve explicit fixed-schema evidence adapters, three thematic four-precinct circuits, two distinct retained model observations per instrument, local research passport, comparison, separate gallery stamps, ordered bookmarked route, next-unfinished continuous navigation and export.
 - 57 automated checks, full twelve-instrument Brave fallback capture and rendered two-precinct guided journey pass. All 200 IDs retained; 135, 138 and 158 become partial, 144 becomes verified. No living specimen discovery, real-world cross-model equivalence or canonical capture history asserted.
+
+## 2026-12-17 — Forge architectural studies in the reserve
+
+- Verified source: public westkitty/drakken_zoo default branch main, 9c7413d277fdfcdc9177b6f0913f484a13315576. No existing Bible entries were rewritten.
+- 10-01: The three original CC0 synthetic Gridsaint gallery modules (framing arch, rail bay, service rib) mount on the existing civic gantry. They are architectural display geometry only. The staged loader checks all three original SHA-256 values before attaching any module, and omission or corruption retains the original public route and procedural Gridsaint.
+- 50-11, 50-12, 50-19, 50-20: Optional civic field console at The Obedient City hosts scale references, layered containment, seated/standing comparison, and a maintenance hatch threshold model. These are explicitly provisional interactive illustrations, not canonical measurements, accessibility certification, safety advice, camera changes, or gate physics.
+- 50-16: The Hadal Cathedral offers a separate interactive deepwater interpretation in its existing hydrographic laboratory. The animal silhouettes are illustrative; the existing hydrographic solver and its records are unchanged.
+- Both labs and no-WebGL presentation use the same game-owned modal. Studies do not edit movement, collision, research saves, residents, route nodes, or established canon. Only the three synthetic GLBs and the scoped native code are in the release allowlist; no private references, comparison exports, or standalone bundle is copied.

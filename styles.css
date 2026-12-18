@@ -212,3 +212,16 @@ input[type=range],input[type=checkbox]{accent-color:#5aa9d6}
 .photo-card img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#111b20;border:1px solid #47615d}
 .photo-card button{white-space:normal}
 @media(max-width:600px){.field-register{grid-template-columns:1fr}#specimenList{max-height:30vh}.field-filters{align-items:start;flex-direction:column}}
+
+/* Native field study panel, scoped to its dialog. */
+#forgeFieldPanel .forge-controls,#forge-study-list{display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0}
+#forgeFieldPanel .forge-controls button,#forge-study-list button{min-height:44px}
+#forgeFieldPanel .forge-controls [aria-pressed=true]{outline:2px solid #edbe78;outline-offset:1px;background:#3a3727}
+#forgeFieldPanel .forge-picture svg{display:block;width:100%;height:auto;border:1px solid #607d7f;border-radius:12px;background:#12252d}
+#forgeFieldPanel .forge-picture text{font:600 15px system-ui;fill:#edf6ec;paint-order:stroke;stroke:#1d272e;stroke-width:2px}
+#forgeFieldPanel .forge-picture text.micro{font-size:12px}
+#forgeFieldPanel .forge-disclaimer{color:#cfba93}
+#forgeFieldPanel .forge-picture .scanline{animation:forge-sweep 2.7s linear infinite}
+#forgeFieldPanel .forge-picture .freeze *{animation:none}
+@keyframes forge-sweep{from{translate:0 -38px}to{translate:0 44px}}
+@media(prefers-reduced-motion:reduce){#forgeFieldPanel .forge-picture *{animation:none!important}}
